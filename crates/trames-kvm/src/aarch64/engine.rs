@@ -204,8 +204,12 @@ impl Writes {
 // Match the existing HVF ownership model: stopped roots retain translation
 // metadata and weak physical aliases, never the lifetime of a retired mm/RAM.
 const CACHED_SPACES: usize = 32;
-const CACHED_PAGES: usize = 32768;
+// Several original Node processes exceed a 128MiB translation working set.
+// Bound weak leaf metadata at 512MiB of guest addresses; this does not retain
+// retired guest physical RAM. Root count and ASID ownership remain unchanged.
+const CACHED_PAGES: usize = 131072;
 struct AddressSpace {
+    version: Option<(u64, u64)>,
     tables: Tables,
     pages: BTreeMap<u64, Page>,
     writes: Writes,
@@ -246,6 +250,10 @@ pub(crate) struct Executor {
     wait: Option<Arc<HardwareWait>>,
     ready: bool,
     stepping: bool,
+    #[cfg(test)]
+    mapping_inspections: usize,
+    #[cfg(test)]
+    write_frame_inspections: usize,
     run_calls: u64,
     resume_resets: u64,
     _local: PhantomData<Rc<()>>,
@@ -388,6 +396,10 @@ impl Executor {
             wait: None,
             ready: false,
             stepping: false,
+            #[cfg(test)]
+            mapping_inspections: 0,
+            #[cfg(test)]
+            write_frame_inspections: 0,
             run_calls: 0,
             resume_resets: 0,
             _local: PhantomData,
@@ -583,6 +595,7 @@ impl Executor {
                     // Architectural maintenance completes before any EL0 entry.
                     self.invalidate |= 3;
                     AddressSpace {
+                        version: None,
                         tables: Tables::new(&self.vm)?,
                         pages: BTreeMap::new(),
                         writes: Writes::default(),
@@ -598,6 +611,7 @@ impl Executor {
             )?;
             self.clock = self.clock.wrapping_add(1);
             let old = AddressSpace {
+                version: std::mem::replace(&mut self.version, next.version),
                 tables: std::mem::replace(&mut self.tables, next.tables),
                 pages: std::mem::replace(&mut self.pages, next.pages),
                 writes: std::mem::replace(&mut self.writes, next.writes),
@@ -608,9 +622,19 @@ impl Executor {
                 self.spaces.insert(self.memory_id, old);
             }
             self.memory_id = id;
-            // Retained weak aliases are always revalidated before selecting a
-            // stopped root, including owners retired while another mm ran.
-            self.version = None;
+            // A cached root keeps its own mapping/dirty-publication tokens.
+            // Retired physical owners are still withdrawn before any EL0 entry,
+            // even when no mapping-journal update was needed for this mm.
+            let retired: Vec<_> = self
+                .pages
+                .iter()
+                .filter_map(|(&va, page)| (page.owner.strong_count() == 0).then_some(va))
+                .collect();
+            for va in retired {
+                self.tables.pte(&self.vm, va, 0)?;
+                self.pages.remove(&va);
+                self.writes.replace(va, None);
+            }
             self.invalidate |= 1;
             while self.spaces.len() + 1 > CACHED_SPACES
                 || self.pages.len() + self.spaces.values().map(|s| s.pages.len()).sum::<usize>()
@@ -624,21 +648,49 @@ impl Executor {
             }
         }
         if self.version.map(|v| v.0) != Some(version.0) {
-            let changed: Vec<_> = self
-                .pages
-                .keys()
-                .copied()
-                .filter(|&va| match memory.hardware_page_info(va) {
-                    Ok(info) => {
-                        let old = &self.pages[&va].info;
-                        self.pages[&va].owner.strong_count() == 0
-                            || info.storage_id != old.storage_id
-                            || info.writable != old.writable
-                            || info.permissions != old.permissions
-                            || info.backing_version != old.backing_version
-                            || info.instruction_revision != old.instruction_revision
+            // Runtime's mapping journal covers permission, storage and code
+            // changes. Intersect its intervals with existing leaves rather than
+            // querying every mapped page after each small mmap/mprotect update.
+            // A new/retired root or expired history keeps the full revalidation.
+            let addresses: Vec<_> = if let Some(changes) = self
+                .version
+                .and_then(|v| memory.hardware_mapping_ranges(v.0))
+            {
+                let mut ranges: Vec<_> = changes.collect();
+                ranges.sort_unstable_by_key(|range| range.start);
+                let mut addresses = Vec::new();
+                let mut end = 0;
+                for range in ranges {
+                    let start = range.start.max(end);
+                    if start < range.end {
+                        addresses.extend(self.pages.range(start..range.end).map(|(&va, _)| va));
                     }
-                    Err(_) => true,
+                    end = end.max(range.end);
+                }
+                addresses
+            } else {
+                self.pages.keys().copied().collect()
+            };
+            let changed: Vec<_> = addresses
+                .iter()
+                .copied()
+                .filter(|&va| {
+                    #[cfg(test)]
+                    {
+                        self.mapping_inspections += 1;
+                    }
+                    match memory.hardware_page_info(va) {
+                        Ok(info) => {
+                            let old = &self.pages[&va].info;
+                            self.pages[&va].owner.strong_count() == 0
+                                || info.storage_id != old.storage_id
+                                || info.writable != old.writable
+                                || info.permissions != old.permissions
+                                || info.backing_version != old.backing_version
+                                || info.instruction_revision != old.instruction_revision
+                        }
+                        Err(_) => true,
+                    }
                 })
                 .collect();
             // Revoke old leaves before dropping their physical owners. Only this
@@ -646,15 +698,24 @@ impl Executor {
             for va in changed {
                 self.tables.pte(&self.vm, va, 0)?;
                 self.pages.remove(&va);
+                self.writes.replace(va, None);
                 self.invalidate |= 1;
             }
-            // Frozen snapshot indices may change even when a physical binding
-            // survives. Refresh membership at the original mapping boundary.
-            // Prepare all fallible tokens before replacing membership. An
-            // admission failure leaves retry/retirement bookkeeping coherent.
+            // Refresh existing provider/publication tokens and changed leaves.
+            // Unchanged private canonical RAM has no per-frame publication.
+            // Runtime journals publication membership/root-index changes too;
+            // expired history still supplies every cached address above.
+            let refresh: std::collections::BTreeSet<_> = addresses
+                .into_iter()
+                .chain(self.writes.bindings.keys().copied())
+                .collect();
             let mut writes = Writes::default();
-            for (&va, page) in &self.pages {
-                if page.info.writable {
+            for va in refresh {
+                if self.pages.get(&va).is_some_and(|page| page.info.writable) {
+                    #[cfg(test)]
+                    {
+                        self.write_frame_inspections += 1;
+                    }
                     writes.replace(va, Some(memory.hardware_write_frame(va)?));
                 }
             }
@@ -1008,6 +1069,280 @@ impl Drop for Executor {
 #[cfg(test)]
 mod hardware_checkpoints {
     use super::*;
+    #[test]
+    #[ignore = "requires real ARM64 Linux KVM and 4KiB host pages"]
+    fn small_mapping_changes_do_not_rebuild_untracked_private_write_frames() {
+        use trames_memory::{Memory, Permissions};
+        const BASE: u64 = 0x200000;
+        const COUNT: usize = 128;
+        let mut memory = Memory::new(trames_memory::ADDRESS_LIMIT as usize);
+        memory
+            .map(
+                BASE,
+                trames_memory::HARDWARE_MAPPING_CHUNK_SIZE,
+                Permissions::RW,
+            )
+            .unwrap();
+        memory.prepare_hardware().unwrap();
+        let mut registry = trames_memory::parallel::Registry::default();
+        registry.use_hardware();
+        let mut view = memory.parallel_view(&mut registry).unwrap();
+        view.enable_hardware();
+        let mut executor = Executor::new().unwrap();
+        executor.synchronize(&view).unwrap();
+        for index in 0..COUNT {
+            executor
+                .fault(
+                    &view,
+                    &Mailbox {
+                        syndrome: (0x24 << 26) | (1 << 6) | 4,
+                        address: BASE + index as u64 * PAGE as u64,
+                        ..Default::default()
+                    },
+                )
+                .unwrap();
+        }
+        executor.synchronize(&view).unwrap();
+        assert_eq!(executor.pages.len(), COUNT);
+        assert!(executor.pages.values().all(|p| p.info.writable));
+        assert!(executor.writes.bindings.is_empty());
+        drop(view);
+        memory.protect(BASE, PAGE as u64, Permissions::R).unwrap();
+        let mut view = memory.parallel_view(&mut registry).unwrap();
+        view.enable_hardware();
+        let before = executor.write_frame_inspections;
+        executor.synchronize(&view).unwrap();
+        assert_eq!(executor.write_frame_inspections - before, 0);
+        assert_eq!(executor.pages.len(), COUNT - 1);
+        assert!(!executor.pages.contains_key(&BASE));
+    }
+    #[test]
+    #[ignore = "requires real ARM64 Linux KVM and 4KiB host pages"]
+    fn page_borrow_does_not_stop_native_execution_on_a_neighbor_in_the_same_range() {
+        use trames_memory::{HardwareRange, Memory, Permissions};
+        const BASE: u64 = 0x200000;
+        const CODE: u64 = 0x10000;
+        let mut memory = Memory::new(trames_memory::ADDRESS_LIMIT as usize);
+        memory.map(CODE, PAGE as u64, Permissions::RW).unwrap();
+        memory
+            .write_array(CODE, 0xf9400140u32.to_le_bytes())
+            .unwrap();
+        memory
+            .write_array(CODE + 4, 0xd4000001u32.to_le_bytes())
+            .unwrap();
+        memory.protect(CODE, PAGE as u64, Permissions::RX).unwrap();
+        memory
+            .map(
+                BASE,
+                trames_memory::HARDWARE_MAPPING_CHUNK_SIZE,
+                Permissions::RW,
+            )
+            .unwrap();
+        memory.prepare_hardware().unwrap();
+        let mut registry = trames_memory::parallel::Registry::default();
+        registry.use_hardware();
+        let mut view = memory.parallel_view(&mut registry).unwrap();
+        view.enable_hardware();
+        let mut executor = Executor::new().unwrap();
+        let range = executor
+            .vm
+            .allocate(trames_memory::HARDWARE_MAPPING_CHUNK_SIZE as usize)
+            .unwrap();
+        unsafe {
+            range.pointer().add(PAGE).cast::<u64>().write(413);
+        }
+        let exported = unsafe {
+            view.export_hardware_range(BASE, || Ok(range.clone() as Arc<dyn HardwareRange>))
+        }
+        .unwrap();
+        assert!(exported.is_some());
+        let (page, _) = unsafe {
+            view.export_hardware_page_with_mapping(
+                BASE,
+                Access::Read,
+                |bytes| executor.vm.page(bytes),
+                |mapping| executor.vm.import(mapping),
+            )
+        }
+        .unwrap();
+        struct Lease(Arc<dyn HardwareStorage>);
+        impl Drop for Lease {
+            fn drop(&mut self) {
+                self.0.end_host_access();
+            }
+        }
+        page.begin_host_access();
+        let _lease = Lease(page);
+        let mut state = Aarch64State {
+            pc: CODE,
+            ..Default::default()
+        };
+        state.registers[10] = BASE + PAGE as u64;
+        let exit = executor
+            .run(&mut state, &mut view, Duration::from_secs(1))
+            .unwrap();
+        assert_eq!(exit.reason, ExitReason::Syscall);
+        assert_eq!(state.registers[0], 413);
+    }
+    #[test]
+    #[ignore = "requires real ARM64 Linux KVM and 4KiB host pages"]
+    fn small_mapping_changes_revalidate_only_affected_cached_leaves() {
+        use trames_memory::{Memory, Permissions};
+        const BASE: u64 = 0x200000;
+        const COUNT: usize = 128;
+        let mut memory = Memory::default();
+        memory
+            .map(BASE, COUNT as u64 * PAGE as u64, Permissions::RW)
+            .unwrap();
+        memory.prepare_hardware().unwrap();
+        let mut registry = trames_memory::parallel::Registry::default();
+        registry.use_hardware();
+        let mut view = memory.parallel_view(&mut registry).unwrap();
+        view.enable_hardware();
+        let mut executor = Executor::new().unwrap();
+        executor.synchronize(&view).unwrap();
+        for index in 0..COUNT {
+            executor
+                .fault(
+                    &view,
+                    &Mailbox {
+                        syndrome: (0x24 << 26) | 4,
+                        address: BASE + index as u64 * PAGE as u64,
+                        ..Default::default()
+                    },
+                )
+                .unwrap();
+        }
+        executor.synchronize(&view).unwrap();
+        assert_eq!(executor.pages.len(), COUNT);
+        drop(view);
+        memory.protect(BASE, PAGE as u64, Permissions::R).unwrap();
+        let mut view = memory.parallel_view(&mut registry).unwrap();
+        view.enable_hardware();
+        let before = executor.mapping_inspections;
+        executor.synchronize(&view).unwrap();
+        assert_eq!(executor.mapping_inspections - before, 1);
+        assert!(
+            !executor.pages.contains_key(&BASE),
+            "old writable leaf must be revoked"
+        );
+        assert_eq!(executor.pages.len(), COUNT - 1);
+        drop(view);
+        memory.unmap(BASE + PAGE as u64, PAGE as u64).unwrap();
+        let mut view = memory.parallel_view(&mut registry).unwrap();
+        view.enable_hardware();
+        let before = executor.mapping_inspections;
+        executor.synchronize(&view).unwrap();
+        assert_eq!(executor.mapping_inspections - before, 1);
+        assert!(!executor.pages.contains_key(&(BASE + PAGE as u64)));
+        assert_eq!(executor.pages.len(), COUNT - 2);
+    }
+    #[test]
+    #[ignore = "requires real ARM64 Linux KVM and 4KiB host pages"]
+    fn cached_root_return_preserves_its_version_and_revalidates_inactive_edits() {
+        use trames_memory::{Memory, Permissions};
+        const BASE: u64 = 0x200000;
+        let mut a = Memory::default();
+        a.map(BASE, 128 * PAGE as u64, Permissions::RW).unwrap();
+        a.prepare_hardware().unwrap();
+        let mut b = Memory::default();
+        b.map(BASE, PAGE as u64, Permissions::RW).unwrap();
+        b.prepare_hardware().unwrap();
+        let mut ar = trames_memory::parallel::Registry::default();
+        ar.use_hardware();
+        let mut br = trames_memory::parallel::Registry::default();
+        br.use_hardware();
+        let mut av = a.parallel_view(&mut ar).unwrap();
+        av.enable_hardware();
+        let mut bv = b.parallel_view(&mut br).unwrap();
+        bv.enable_hardware();
+        let mut executor = Executor::new().unwrap();
+        executor.synchronize(&av).unwrap();
+        for index in 0..128 {
+            executor
+                .fault(
+                    &av,
+                    &Mailbox {
+                        syndrome: (0x24 << 26) | 4,
+                        address: BASE + index * PAGE as u64,
+                        ..Default::default()
+                    },
+                )
+                .unwrap();
+        }
+        executor.synchronize(&av).unwrap();
+        executor.synchronize(&bv).unwrap();
+        let before = executor.mapping_inspections;
+        executor.synchronize(&av).unwrap();
+        assert_eq!(
+            executor.mapping_inspections - before,
+            0,
+            "unchanged cached roots must not re-query every physical binding"
+        );
+        assert_eq!(executor.pages.len(), 128);
+        executor.synchronize(&bv).unwrap();
+        drop(av);
+        a.protect(BASE, PAGE as u64, Permissions::R).unwrap();
+        let mut av = a.parallel_view(&mut ar).unwrap();
+        av.enable_hardware();
+        let before = executor.mapping_inspections;
+        executor.synchronize(&av).unwrap();
+        assert_eq!(executor.mapping_inspections - before, 1);
+        assert!(!executor.pages.contains_key(&BASE));
+        assert_eq!(executor.pages.len(), 127);
+    }
+    #[test]
+    #[ignore = "requires real ARM64 Linux KVM and 4KiB host pages"]
+    fn multiple_live_working_sets_survive_round_trips_without_translation_rebuilds() {
+        use trames_memory::{Memory, Permissions};
+        const BASE: u64 = 0x200000;
+        const COUNT: usize = 17000;
+        let mut a = Memory::default();
+        a.map(BASE, COUNT as u64 * PAGE as u64, Permissions::RW)
+            .unwrap();
+        a.prepare_hardware().unwrap();
+        let mut b = Memory::default();
+        b.map(BASE, COUNT as u64 * PAGE as u64, Permissions::RW)
+            .unwrap();
+        b.prepare_hardware().unwrap();
+        let mut ar = trames_memory::parallel::Registry::default();
+        ar.use_hardware();
+        let mut br = trames_memory::parallel::Registry::default();
+        br.use_hardware();
+        let mut av = a.parallel_view(&mut ar).unwrap();
+        av.enable_hardware();
+        let mut bv = b.parallel_view(&mut br).unwrap();
+        bv.enable_hardware();
+        let mut executor = Executor::new().unwrap();
+        for view in [&av, &bv] {
+            executor.synchronize(view).unwrap();
+            for index in 0..COUNT {
+                executor
+                    .fault(
+                        view,
+                        &Mailbox {
+                            syndrome: (0x24 << 26) | 4,
+                            address: BASE + index as u64 * PAGE as u64,
+                            ..Default::default()
+                        },
+                    )
+                    .unwrap();
+            }
+            assert_eq!(executor.pages.len(), COUNT);
+        }
+        for _ in 0..3 {
+            for view in [&av, &bv] {
+                let before = executor.mapping_inspections;
+                executor.synchronize(view).unwrap();
+                assert_eq!(
+                    executor.pages.len(),
+                    COUNT,
+                    "live root was evicted by its peer"
+                );
+                assert_eq!(executor.mapping_inspections, before);
+            }
+        }
+    }
     #[test]
     #[ignore = "requires real ARM64 Linux KVM and 4KiB host pages"]
     fn assignment_reuses_budget_and_stops_it_before_the_next_task() {
@@ -1375,11 +1710,20 @@ mod hardware_checkpoints {
         );
         let runs = executor.run_calls;
         let resets = executor.resume_resets;
-        for _ in 0..100 {
+        for index in 0..100 {
+            // Exercise unchanged live controls, then actual context/control
+            // changes. Every SVC captures the real EL0 FP/SIMD bank again.
+            if index % 2 == 0 {
+                state.fpcr = ((index / 2) % 4) << 22;
+                state.fpsr = (index / 2) & 31;
+                state.vectors = std::array::from_fn(|i| (index as u128) << 64 | i as u128);
+            }
+            let expected = (state.fpcr, state.fpsr, state.vectors);
             assert_eq!(
                 executor.run(&mut state, &mut view, quantum).unwrap().reason,
                 ExitReason::Syscall
             );
+            assert_eq!((state.fpcr, state.fpsr, state.vectors), expected);
         }
         assert_eq!(
             executor.run_calls - runs,

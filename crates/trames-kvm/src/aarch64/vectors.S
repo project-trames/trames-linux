@@ -45,10 +45,21 @@
     msr spsr_el1, x0
     ldr x0, [sp, #272]
     msr tpidr_el0, x0
+    // KVM retains the stopped vCPU's FP control bank. A normal syscall does
+    // not change it; only write when the mailbox selects a different value
+    // (task switch, signal restore or an actual control change).
     ldr w0, [sp, #288]
+    mrs x1, fpcr
+    cmp w0, w1
+    b.eq 3f
     msr fpcr, x0
+3:
     ldr w0, [sp, #292]
+    mrs x1, fpsr
+    cmp w0, w1
+    b.eq 4f
     msr fpsr, x0
+4:
     ldp q0, q1, [sp, #304]
     ldp q2, q3, [sp, #336]
     ldp q4, q5, [sp, #368]

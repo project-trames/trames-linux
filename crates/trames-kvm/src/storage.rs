@@ -16,6 +16,9 @@ use trames_memory::{HardwareRange, HardwareStorage, HardwareWait, MemoryError};
 
 pub(crate) const PAGE: usize = 4096;
 const ARENA: usize = 64 << 20;
+// At most 31 retired pages per live arena await a joined reclamation batch.
+// They stay unavailable for allocation until hole punching has zeroed them.
+const RETIRE_PAGES: usize = 32;
 const GPA_BASE: u64 = 0x4000_0000;
 mod imports;
 use imports::ImportedChunk;
@@ -210,6 +213,55 @@ impl Drop for Mapping {
 struct Pool {
     used: Vec<bool>,
     cursor: usize,
+    retired: Vec<(usize, usize)>,
+    retired_pages: usize,
+    #[cfg(test)]
+    punches: usize,
+}
+impl Pool {
+    fn reclaim(&mut self, file: &OwnedFd) {
+        self.retired.sort_unstable();
+        let mut i = 0;
+        while i < self.retired.len() {
+            let (start, length) = self.retired[i];
+            let mut end = start + length;
+            i += 1;
+            while i < self.retired.len() && self.retired[i].0 == end {
+                end += self.retired[i].1;
+                i += 1;
+            }
+            // Every extent has lost its last Allocation/PTE/host-borrow owner.
+            // Adjacent retired extents can share one synchronous MMU withdrawal.
+            if unsafe {
+                libc::fallocate(
+                    file.as_raw_fd(),
+                    libc::FALLOC_FL_PUNCH_HOLE | libc::FALLOC_FL_KEEP_SIZE,
+                    start as _,
+                    (end - start) as _,
+                )
+            } != 0
+            {
+                std::process::abort();
+            }
+            #[cfg(test)]
+            {
+                self.punches += 1;
+            }
+            self.used[start / PAGE..end / PAGE].fill(false);
+            self.cursor = self.cursor.min(start / PAGE);
+        }
+        self.retired.clear();
+        self.retired_pages = 0;
+    }
+    fn available(&self, pages: usize) -> Option<usize> {
+        if pages == 1 {
+            (self.cursor..self.used.len()).find(|&i| !self.used[i])
+        } else {
+            (0..self.used.len()).step_by(pages).find(|&i| {
+                i + pages <= self.used.len() && self.used[i..i + pages].iter().all(|&used| !used)
+            })
+        }
+    }
 }
 struct Arena {
     host: Mapping,
@@ -276,6 +328,10 @@ impl Arena {
             allocated: Mutex::new(Pool {
                 used: vec![false; ARENA / PAGE],
                 cursor: 0,
+                retired: Vec::new(),
+                retired_pages: 0,
+                #[cfg(test)]
+                punches: 0,
             }),
             executable: (0..ARENA / PAGE).map(|_| AtomicBool::new(false)).collect(),
         })
@@ -283,12 +339,14 @@ impl Arena {
     fn claim(&self, length: usize) -> Option<usize> {
         let pages = length / PAGE;
         let mut pool = self.allocated.lock().unwrap();
-        let index = if pages == 1 {
-            (pool.cursor..pool.used.len()).find(|&i| !pool.used[i])?
-        } else {
-            (0..pool.used.len()).step_by(pages).find(|&i| {
-                i + pages <= pool.used.len() && pool.used[i..i + pages].iter().all(|&used| !used)
-            })?
+        let index = match pool.available(pages) {
+            Some(index) => index,
+            None => {
+                // Pressure drains even a partial batch before allocating another
+                // arena. A dirty retired page is never returned as fresh RAM.
+                pool.reclaim(&self._file);
+                pool.available(pages)?
+            }
         };
         pool.used[index..index + pages].fill(true);
         if index == pool.cursor {
@@ -317,16 +375,21 @@ pub(crate) struct Allocation {
     arena: Arc<Arena>,
     offset: usize,
     length: usize,
-    hosts: Mutex<usize>,
+    hosts: Mutex<HostLeases>,
+}
+#[derive(Default)]
+struct HostLeases {
+    whole: usize,
+    pages: BTreeMap<usize, usize>,
 }
 impl Allocation {
     fn new(arena: Arc<Arena>, offset: usize, length: usize) -> Arc<Self> {
-        // Last owner retirement punched a hole; new memfd pages are demand-zero.
+        // claim() returns only fresh or synchronously hole-punched extents.
         Arc::new(Self {
             arena,
             offset,
             length,
-            hosts: Mutex::new(0),
+            hosts: Mutex::new(HostLeases::default()),
         })
     }
     pub fn gpa(&self) -> u64 {
@@ -337,6 +400,81 @@ impl Allocation {
     }
     pub fn publish(&self) {
         publish(self.pointer(), self.length);
+    }
+    fn protect(&self, offset: usize, length: usize, flags: i32) {
+        if length != 0 {
+            assert_eq!(
+                unsafe { libc::mprotect(self.hardware().add(offset).cast(), length, flags) },
+                0,
+                "cannot change KVM byte access"
+            );
+        }
+    }
+    fn begin_scope(&self, page: Option<usize>) {
+        let mut hosts = self.hosts.lock().unwrap();
+        let count = match page {
+            Some(offset) => hosts.pages.entry(offset).or_default(),
+            None => &mut hosts.whole,
+        };
+        let first = *count == 0;
+        *count += 1;
+        if first {
+            if let Some(vm) = self.arena.vm.upgrade() {
+                let mut leases = vm.leases.lock().unwrap();
+                leases.count += 1;
+                leases.generation = leases.generation.wrapping_add(1);
+            }
+            if page.is_none() || hosts.whole == 0 {
+                self.protect(
+                    page.unwrap_or(0),
+                    page.map_or(self.length, |_| PAGE),
+                    libc::PROT_NONE,
+                );
+            }
+        }
+    }
+    fn end_scope(&self, page: Option<usize>) {
+        let mut hosts = self.hosts.lock().unwrap();
+        let count = match page {
+            Some(offset) => hosts.pages.get_mut(&offset).expect("active page lease"),
+            None => &mut hosts.whole,
+        };
+        assert!(*count != 0);
+        *count -= 1;
+        if *count != 0 {
+            return;
+        }
+        if let Some(offset) = page {
+            hosts.pages.remove(&offset);
+            if hosts.whole == 0 {
+                self.protect(offset, PAGE, libc::PROT_READ | libc::PROT_WRITE);
+            }
+        } else {
+            // Restore only gaps. Restoring the entire alias then re-revoking
+            // pages would briefly expose bytes with a still-live Rust borrow.
+            let mut start = 0;
+            for &offset in hosts.pages.keys() {
+                self.protect(start, offset - start, libc::PROT_READ | libc::PROT_WRITE);
+                start = offset + PAGE;
+            }
+            self.protect(
+                start,
+                self.length - start,
+                libc::PROT_READ | libc::PROT_WRITE,
+            );
+        }
+        let waiters = if let Some(vm) = self.arena.vm.upgrade() {
+            let mut leases = vm.leases.lock().unwrap();
+            leases.count -= 1;
+            leases.generation = leases.generation.wrapping_add(1);
+            std::mem::take(&mut leases.waiters)
+        } else {
+            Vec::new()
+        };
+        drop(hosts);
+        for wait in waiters {
+            wait.fire();
+        }
     }
 }
 // SAFETY: same retained memfd bytes in host and hardware views. A first host
@@ -368,14 +506,22 @@ unsafe impl HardwareStorage for Allocation {
         }
     }
     fn begin_host_access(&self) {
-        begin_alias(&self.arena.vm, &self.hosts, self.hardware(), self.length);
+        self.begin_scope(None);
     }
     fn end_host_access(&self) {
-        end_alias(&self.arena.vm, &self.hosts, self.hardware(), self.length);
+        self.end_scope(None);
     }
 }
 // SAFETY: complete stable initialized range; residency is kernel metadata only.
 unsafe impl HardwareRange for Allocation {
+    fn begin_host_page(&self, offset: usize) {
+        assert!(offset.is_multiple_of(PAGE) && offset < self.length);
+        self.begin_scope(Some(offset));
+    }
+    fn end_host_page(&self, offset: usize) {
+        assert!(offset.is_multiple_of(PAGE) && offset < self.length);
+        self.end_scope(Some(offset));
+    }
     fn len(&self) -> usize {
         self.length
     }
@@ -414,23 +560,19 @@ unsafe impl HardwareRange for Allocation {
 }
 impl Drop for Allocation {
     fn drop(&mut self) {
-        assert_eq!(*self.hosts.get_mut().unwrap(), 0);
-        // No PTE/borrow owner remains. Punching the shared memfd frees physical
-        // pages and zeros both aliases before this bounded extent can be reused.
-        if unsafe {
-            libc::fallocate(
-                self.arena._file.as_raw_fd(),
-                libc::FALLOC_FL_PUNCH_HOLE | libc::FALLOC_FL_KEEP_SIZE,
-                self.offset as _,
-                self.length as _,
-            )
-        } != 0
-        {
-            std::process::abort();
-        }
+        let hosts = self.hosts.get_mut().unwrap();
+        assert_eq!(hosts.whole, 0);
+        assert!(hosts.pages.is_empty());
+        // No live frame/host-borrow owner remains. Stopped roots retain weak
+        // aliases and withdraw dead owners before reentry. Keep this extent
+        // occupied until punching it; claim() cannot expose old bytes.
+        // Dropping the last arena releases its remaining retired memfd pages.
         let mut pool = self.arena.allocated.lock().unwrap();
-        pool.used[self.offset / PAGE..(self.offset + self.length) / PAGE].fill(false);
-        pool.cursor = pool.cursor.min(self.offset / PAGE);
+        pool.retired.push((self.offset, self.length));
+        pool.retired_pages += self.length / PAGE;
+        if pool.retired_pages >= RETIRE_PAGES {
+            pool.reclaim(&self.arena._file);
+        }
     }
 }
 pub(crate) fn publish(pointer: *mut u8, length: usize) {
@@ -497,5 +639,112 @@ fn end_alias(weak: &Weak<Vm>, hosts: &Mutex<usize>, pointer: *mut u8, length: us
                 wait.fire();
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod retirement_tests {
+    use super::*;
+    fn protection(pointer: *mut u8) -> String {
+        let address = pointer as usize;
+        let maps = std::fs::read_to_string("/proc/self/maps").unwrap();
+        for line in maps.lines() {
+            let mut words = line.split_whitespace();
+            let (start, end) = words.next().unwrap().split_once('-').unwrap();
+            if (usize::from_str_radix(start, 16).unwrap()..usize::from_str_radix(end, 16).unwrap())
+                .contains(&address)
+            {
+                return words.next().unwrap().to_owned();
+            }
+        }
+        panic!("missing hardware alias");
+    }
+    #[test]
+    #[ignore = "requires real ARM64 Linux KVM and 4KiB host pages"]
+    fn page_leases_exclude_only_the_borrowed_page_and_preserve_overlapping_whole_leases() {
+        let vm = Vm::shared().unwrap();
+        let allocation = vm.allocate(4 * PAGE).unwrap();
+        let base = allocation.hardware();
+        let third = unsafe { base.add(2 * PAGE) };
+        allocation.begin_host_page(PAGE);
+        allocation.begin_host_page(PAGE);
+        assert!(protection(unsafe { base.add(PAGE) }).starts_with("---"));
+        assert!(protection(base).starts_with("rw"));
+        assert!(protection(third).starts_with("rw"));
+        allocation.begin_host_access();
+        assert!(protection(base).starts_with("---"));
+        allocation.begin_host_page(3 * PAGE);
+        allocation.end_host_access();
+        assert!(protection(base).starts_with("rw"));
+        assert!(protection(third).starts_with("rw"));
+        assert!(protection(unsafe { base.add(PAGE) }).starts_with("---"));
+        assert!(protection(unsafe { base.add(3 * PAGE) }).starts_with("---"));
+        allocation.end_host_page(PAGE);
+        assert!(protection(unsafe { base.add(PAGE) }).starts_with("---"));
+        allocation.end_host_page(PAGE);
+        assert!(protection(unsafe { base.add(PAGE) }).starts_with("rw"));
+        allocation.begin_host_access();
+        allocation.end_host_page(3 * PAGE);
+        assert!(protection(unsafe { base.add(3 * PAGE) }).starts_with("---"));
+        allocation.end_host_access();
+        assert!(protection(base).starts_with("rw"));
+        assert!(protection(unsafe { base.add(3 * PAGE) }).starts_with("rw"));
+        assert!(vm.wait_for_lease().0.is_none());
+    }
+
+    #[test]
+    #[ignore = "requires real ARM64 Linux KVM and 4KiB host pages"]
+    fn retired_pages_coalesce_and_pressure_reuse_is_zero_in_both_aliases() {
+        let vm = Vm::shared().unwrap();
+        let slot = vm.slots.lock().unwrap().pop_first().unwrap();
+        let arena = Arc::new(Arena::new(&vm, slot).unwrap());
+        let anchor = Allocation::new(arena.clone(), arena.claim(PAGE).unwrap(), PAGE);
+        let mut pages = Vec::new();
+        for _ in 0..RETIRE_PAGES {
+            let page = Allocation::new(arena.clone(), arena.claim(PAGE).unwrap(), PAGE);
+            unsafe {
+                page.pointer().write_bytes(0xa5, PAGE);
+            }
+            pages.push(page);
+        }
+        let first = pages[0].gpa();
+        // Reverse retirement still coalesces all adjacent physical extents.
+        while let Some(page) = pages.pop() {
+            drop(page);
+        }
+        {
+            let pool = arena.allocated.lock().unwrap();
+            assert_eq!(pool.punches, 1);
+            assert_eq!(pool.retired_pages, 0);
+        }
+        let page = Allocation::new(arena.clone(), arena.claim(PAGE).unwrap(), PAGE);
+        assert_eq!(page.gpa(), first);
+        unsafe {
+            assert!(std::slice::from_raw_parts(page.pointer(), PAGE)
+                .iter()
+                .all(|&b| b == 0));
+            assert!(std::slice::from_raw_parts(page.hardware(), PAGE)
+                .iter()
+                .all(|&b| b == 0));
+            page.pointer().write_bytes(0x5a, PAGE);
+        }
+        // Simulate pressure on all other slots. A partial batch must drain,
+        // rather than returning dirty bytes or needlessly growing a new arena.
+        arena.allocated.lock().unwrap().used.fill(true);
+        drop(page);
+        assert_eq!(arena.allocated.lock().unwrap().retired_pages, 1);
+        let reused = Allocation::new(arena.clone(), arena.claim(PAGE).unwrap(), PAGE);
+        assert_eq!(reused.gpa(), first);
+        unsafe {
+            assert!(std::slice::from_raw_parts(reused.pointer(), PAGE)
+                .iter()
+                .all(|&b| b == 0));
+            assert!(std::slice::from_raw_parts(reused.hardware(), PAGE)
+                .iter()
+                .all(|&b| b == 0));
+        }
+        assert_eq!(arena.allocated.lock().unwrap().punches, 2);
+        drop(reused);
+        drop(anchor);
     }
 }

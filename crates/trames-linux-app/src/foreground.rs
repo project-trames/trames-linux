@@ -42,7 +42,10 @@ impl GuestOutput for Output<'_> {
     fn host_memory_source(
         &self,
     ) -> Option<Arc<dyn Fn() -> trames_linux_abi::HostMemoryInfo + Send + Sync>> {
-        self.managed.as_ref().map(|_| Arc::new(host_memory) as _)
+        // Explicit rootfs/store runs use the same host memory reporting as
+        // named environments. --memory-mib auto must not require a managed
+        // service merely to obtain the existing synchronous host statistics.
+        Some(Arc::new(host_memory))
     }
     fn host_spawn(&mut self) -> Option<trames_linux_abi::HostSpawn> {
         self.exec.as_mut()?.spawn()
@@ -585,59 +588,61 @@ fn run_inner(
     } else {
         None
     };
-    let (bytes, guest_name, resolved_login) = if store.is_some() || command.rootfs.is_some() || named.is_some() {
-        if store.is_none() && named.is_none() {
-            // Retain the runtime pseudo mounts before entering the host grant.
-            // Replacing / directly hides their original attachment points.
-            vfs.mkdir_at(trames_vfs::AT_FDCWD, b"/guest", 0o755)?;
-            vfs.mount_host(b"/guest", command.rootfs.as_ref().unwrap(), false)?;
-            for name in ["proc", "sys", "dev"] {
-                match vfs.mkdir_at(
-                    trames_vfs::AT_FDCWD,
-                    format!("/guest/{name}").as_bytes(),
-                    0o755,
-                ) {
-                    Ok(()) | Err(trames_vfs::Errno(17)) => (),
-                    Err(e) => return Err(e.into()),
+    let (bytes, guest_name, resolved_login) =
+        if store.is_some() || command.rootfs.is_some() || named.is_some() {
+            if store.is_none() && named.is_none() {
+                // Retain the runtime pseudo mounts before entering the host grant.
+                // Replacing / directly hides their original attachment points.
+                vfs.mkdir_at(trames_vfs::AT_FDCWD, b"/guest", 0o755)?;
+                vfs.mount_host(b"/guest", command.rootfs.as_ref().unwrap(), false)?;
+                for name in ["proc", "sys", "dev"] {
+                    match vfs.mkdir_at(
+                        trames_vfs::AT_FDCWD,
+                        format!("/guest/{name}").as_bytes(),
+                        0o755,
+                    ) {
+                        Ok(()) | Err(trames_vfs::Errno(17)) => (),
+                        Err(e) => return Err(e.into()),
+                    }
                 }
+                for name in ["proc", "sys"] {
+                    vfs.mount(
+                        Some(format!("/{name}").as_bytes()),
+                        format!("/guest/{name}").as_bytes(),
+                        None,
+                        4096 | 16384,
+                        None,
+                    )?;
+                }
+                vfs.mount(Some(b"tmpfs"), b"/guest/dev", Some(b"tmpfs"), 2, None)?;
+                for (name, major, minor) in [
+                    ("null", 1, 3),
+                    ("zero", 1, 5),
+                    ("full", 1, 7),
+                    ("random", 1, 8),
+                    ("urandom", 1, 9),
+                    ("tty", 5, 0),
+                ] {
+                    vfs.mknod_at(
+                        trames_vfs::AT_FDCWD,
+                        format!("/guest/dev/{name}").as_bytes(),
+                        0o20666,
+                        major * 256 + minor,
+                    )?;
+                }
+                // Keep the shared runtime's FUSE device and connection semantics.
+                // A recreated character node alone does not retain that provider.
+                vfs.mknod_at(trames_vfs::AT_FDCWD, b"/guest/dev/fuse", 0o100666, 0)?;
+                vfs.mount(Some(b"/dev/fuse"), b"/guest/dev/fuse", None, 4096, None)?;
+                vfs.mkdir_at(trames_vfs::AT_FDCWD, b"/guest/dev/pts", 0o755)?;
+                vfs.mount(Some(b"/dev/pts"), b"/guest/dev/pts", None, 4096, None)?;
+                vfs.symlink_at(b"pts/ptmx", trames_vfs::AT_FDCWD, b"/guest/dev/ptmx")?;
+                vfs.symlink_at(b"/proc/self/fd", trames_vfs::AT_FDCWD, b"/guest/dev/fd")?;
+                vfs.chroot(b"/guest")?;
+                vfs.chdir(b"/")?;
             }
-            for name in ["proc", "sys"] {
-                vfs.mount(
-                    Some(format!("/{name}").as_bytes()),
-                    format!("/guest/{name}").as_bytes(),
-                    None,
-                    4096 | 16384,
-                    None,
-                )?;
-            }
-            vfs.mount(Some(b"tmpfs"), b"/guest/dev", Some(b"tmpfs"), 2, None)?;
-            for (name, major, minor) in [
-                ("null", 1, 3),
-                ("zero", 1, 5),
-                ("full", 1, 7),
-                ("random", 1, 8),
-                ("urandom", 1, 9),
-                ("tty", 5, 0),
-            ] {
-                vfs.mknod_at(
-                    trames_vfs::AT_FDCWD,
-                    format!("/guest/dev/{name}").as_bytes(),
-                    0o20666,
-                    major * 256 + minor,
-                )?;
-            }
-            // Keep the shared runtime's FUSE device and connection semantics.
-            // A recreated character node alone does not retain that provider.
-            vfs.mknod_at(trames_vfs::AT_FDCWD, b"/guest/dev/fuse", 0o100666, 0)?;
-            vfs.mount(Some(b"/dev/fuse"), b"/guest/dev/fuse", None, 4096, None)?;
-            vfs.mkdir_at(trames_vfs::AT_FDCWD, b"/guest/dev/pts", 0o755)?;
-            vfs.mount(Some(b"/dev/pts"), b"/guest/dev/pts", None, 4096, None)?;
-            vfs.symlink_at(b"pts/ptmx", trames_vfs::AT_FDCWD, b"/guest/dev/ptmx")?;
-            vfs.symlink_at(b"/proc/self/fd", trames_vfs::AT_FDCWD, b"/guest/dev/fd")?;
-            vfs.chroot(b"/guest")?;
-            vfs.chdir(b"/")?;
-        }
-        let resolved_login = if auto_login_shell {
+            // Explicit programs need the same login environment as the selected
+            // shell. Resolve once for both paths; only automatic shells replace argv.
             let session = trames_distro::environment::Session {
                 user: command
                     .request
@@ -648,22 +653,21 @@ fn run_inner(
                 cwd: command.request.cwd.clone().unwrap_or_default(),
             };
             let info = trames_distro::environment::resolve_login(&mut vfs, &session);
-            command.request.argv = info.argv.clone();
-            program = info.argv[0].clone();
-            if command.request.cwd.is_none() {
-                command.request.cwd = Some(info.cwd.clone());
+            if auto_login_shell {
+                command.request.argv = info.argv.clone();
+                program = info.argv[0].clone();
+                if command.request.cwd.is_none() {
+                    command.request.cwd = Some(info.cwd.clone());
+                }
             }
-            Some(info)
+            let resolved_login = Some(info);
+            let file = vfs.executable_file_at(trames_vfs::AT_FDCWD, program.as_bytes(), 0)?;
+            (file.bytes()?, program, resolved_login)
         } else {
-            None
+            let bytes = std::fs::read(&program)?;
+            vfs.import_executable(b"/program", bytes.clone())?;
+            (bytes, "/program".into(), None)
         };
-        let file = vfs.executable_file_at(trames_vfs::AT_FDCWD, program.as_bytes(), 0)?;
-        (file.bytes()?, program, resolved_login)
-    } else {
-        let bytes = std::fs::read(&program)?;
-        vfs.import_executable(b"/program", bytes.clone())?;
-        (bytes, "/program".into(), None)
-    };
     if let Some(cwd) = command.request.cwd.as_deref().filter(|s| !s.is_empty()) {
         vfs.chdir(cwd.as_bytes())?;
     }
