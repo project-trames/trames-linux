@@ -34,7 +34,7 @@ libc = "=0.2.190"
 unsafe_op_in_unsafe_fn = "deny"
 
 [profile.release]
-overflow-checks = true
+overflow-checks = false
 lto = "thin"
 
 [patch.crates-io]
