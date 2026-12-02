@@ -15,6 +15,7 @@ import statistics
 import subprocess
 import sys
 import time
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'runtime/tests/acceptance'))
@@ -240,6 +241,7 @@ def main():
     p.add_argument('--baseline-receipt', type=Path)
     p.add_argument('--native-only', action='store_true')
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--work-root', type=Path, help='fresh VM-local work directory; default is a temporary directory in /var/tmp')
     p.add_argument('--audit', action='store_true')
     p.add_argument('--workload', choices=list(WORK), action='append')
     p.add_argument('--workers', type=int, choices=(1, 2, 4), nargs='+', default=[1, 2, 4])
@@ -267,7 +269,26 @@ def main():
     modes = a.workload or list(WORK)
     if len(set(modes)) != len(modes) or len(set(a.workers)) != len(a.workers):
         p.error('duplicate workloads or worker counts')
-    out.mkdir(parents=True, exist_ok=False); root = out / 'rootfs'
+    out.mkdir(parents=True, exist_ok=False)
+    workspace = a.work_root.resolve() if a.work_root else Path(tempfile.mkdtemp(prefix='trames-performance-', dir='/var/tmp'))
+    if a.work_root:
+        workspace.mkdir(parents=True, exist_ok=False)
+    filesystem = subprocess.check_output(['stat', '-f', '-c', '%T', workspace], text=True).strip()
+    if filesystem in ('virtiofs', '9p', 'nfs', 'nfs4', 'cifs') or filesystem.startswith('fuse'):
+        raise ValueError('performance work must use VM-local storage; pass --work-root on ext4/xfs/btrfs')
+    clock_probe = workspace / 'clock-preflight'
+    future = 0
+    with clock_probe.open('wb') as stream:
+        for index in range(16):
+            stream.seek(0); stream.write(bytes([index])); stream.flush(); os.fsync(stream.fileno())
+            stamp = os.fstat(stream.fileno()).st_mtime_ns
+            future = max(future, stamp - time.time_ns())
+    clock_probe.unlink()
+    save(out / 'filesystem.json', dict(workspace=str(workspace), filesystem=filesystem, max_future_ns=future,
+        receipt_filesystem=subprocess.check_output(['stat', '-f', '-c', '%T', out], text=True).strip()))
+    if future > 1000000:
+        raise ValueError('native workspace inode timestamps exceed the VM clock by more than 1 ms')
+    root = workspace / 'rootfs'
     (root / 'test').mkdir(parents=True); (root / 'work').mkdir()
     (root / 'tmp').mkdir(mode=0o1777)
     binary = root / 'test/performance'; source = ROOT / 'tests/fixtures/performance.c'
@@ -275,6 +296,7 @@ def main():
                '-Wl,-z,max-page-size=4096', '-Wl,-z,common-page-size=4096', str(source), '-o', str(binary)]
     with (out / 'fixture.build.log').open('wb') as log:
         subprocess.run(command, check=True, stdout=log, stderr=subprocess.STDOUT)
+    shutil.copy2(binary, out / 'original-performance-elf')
     headers = subprocess.check_output(['readelf', '--wide', '-l', binary], text=True)
     (out / 'elf-segments.txt').write_text(headers)
     loads = [line.split() for line in headers.splitlines() if line.strip().startswith('LOAD ')]
@@ -334,6 +356,7 @@ def main():
                                   workers=workers, iterations=count, phase=phase, repeat=repeat, lane=lane))
     environment = dict(PATH='/usr/bin:/bin', HOME='/tmp', LANG='C', LC_ALL='C', TZ='UTC')
     save(out / 'inputs.json', dict(schema_version=1, host=host(), build=build, baseline_build=baseline_build, lanes=lanes,
+        workspace=str(workspace), work_filesystem=filesystem, receipt_filesystem=subprocess.check_output(['stat', '-f', '-c', '%T', out], text=True).strip(),
         workloads=modes, workers=a.workers, repeats=a.repeats, scale=a.scale, seed=a.seed,
         affinity=cpus, allowed_cpus=allowed, compiler_command=command,
         compiler_version=subprocess.check_output([command[0], '--version'], text=True), versions=versions,
@@ -384,7 +407,10 @@ def main():
         os.sched_setaffinity(0, allowed)
     if immutable_files(root) != immutable:
         raise ValueError('original application/library bytes changed during measurement')
-    return audit(out)
+    result = audit(out)
+    if not a.work_root:
+        shutil.rmtree(workspace)
+    return result
 
 
 if __name__ == '__main__':

@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import time
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'runtime/tests/acceptance'))
@@ -70,6 +71,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--duration-ms', type=int, default=45000)
     parser.add_argument('--audit', action='store_true')
+    parser.add_argument('--shared-work', action='store_true', help='explicit cross-host filesystem diagnostic; default uses VM-local clock domain')
     args = parser.parse_args(); out = args.output.resolve()
     if args.audit:
         result = audit(out)
@@ -93,7 +95,10 @@ def main():
                '-Wl,-z,max-page-size=4096', '-Wl,-z,common-page-size=4096', str(source), '-o', str(binary)]
     with (out / 'fixture.build.log').open('wb') as log:
         subprocess.run(command, check=True, stdout=log, stderr=subprocess.STDOUT)
-    root = out / 'rootfs'; (root / 'test').mkdir(parents=True); (root / 'work').mkdir()
+    workspace = out if args.shared_work else Path(tempfile.mkdtemp(prefix='trames-clock-', dir='/var/tmp'))
+    root = workspace / 'rootfs'; (root / 'test').mkdir(parents=True); (root / 'work').mkdir()
+    save(out / 'filesystem.json', dict(workspace=str(workspace), shared_diagnostic=args.shared_work,
+        filesystem=subprocess.check_output(['stat', '-f', '-c', '%T', root], text=True).strip()))
     shutil.copy2(binary, root / 'test/clock-probe')
     commands = {}
     for lane in LANES:
@@ -107,7 +112,7 @@ def main():
         commands[lane] = dict(argv=[str(v) for v in argv], environment=environment)
     save(out / 'inputs.json', dict(schema_version=1, host=host(), build=build,
          fixture_binary_sha256=digest(binary), compiler_command=command, sources=sources,
-         commands=commands, duration_ms=args.duration_ms, started_realtime_ns=time.time_ns()))
+         workspace=str(workspace), shared_diagnostic=args.shared_work, commands=commands, duration_ms=args.duration_ms, started_realtime_ns=time.time_ns()))
 
     def run(lane):
         folder = out / lane; folder.mkdir(); spec = commands[lane]
@@ -126,6 +131,8 @@ def main():
     if digest(root / 'test/clock-probe') != digest(binary):
         raise ValueError('guest fixture changed during execution')
     result = audit(out)
+    if not args.shared_work and result['passed'] == 5:
+        shutil.rmtree(workspace)
     print(f"Clock consistency: {result['passed']}/5 passed", flush=True)
     return 0 if result['passed'] == 5 else 1
 
