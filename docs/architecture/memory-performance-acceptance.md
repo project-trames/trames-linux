@@ -52,6 +52,28 @@ An interruption before its acknowledgement must carry those flags to the next
 restore. The stopped-root checkpoint now preserves them, including permission
 revocations. Normal completed syscall entry still uses the existing path.
 
+## Canonical anonymous blocks and cached roots
+
+The production worker may use a 2 MiB stage-1 block only for an already admitted,
+uniform private RW anonymous range. Runtime owns the canonical allocation and
+records its COW generation at admission. A later fork, partial protection/unmap,
+quota or userfault transition withdraws eligibility; the stopped worker clears
+the block and retries through ordinary 4 KiB leaves. Installing a block touches
+no guest bytes and consumes no residency for untouched pages. File/shared/code
+mappings and per-page publication requirements retain their existing path.
+
+Range admission precedes the ordinary operand check, which can otherwise create
+a separate canonical page and exclude the range. Cached roots retain weak page
+and range owners. Runtime's mapping/COW/source-retirement token and interval
+journal drive revalidation before reentry, including expired owners. Returning
+to an unchanged root does not scan its whole working set. Dirty epoch publication
+and ASID/TLB maintenance remain in the existing stopped-worker contract.
+
+On ARM64 kernels with `KVM_CAP_COUNTER_OFFSET`, every VM fixes its counter offset
+to zero before creating vCPUs. Guest CNTVCT/CNTFRQ then share the host sample
+used by Runtime's vDSO. Unsupported kernels keep the original SVC fallback.
+No application instructions, syscall sites or libraries are patched.
+
 ## Paired performance gate
 
 Run the clock gate before collecting timings; it is also required by the

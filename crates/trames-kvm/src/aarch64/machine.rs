@@ -29,9 +29,10 @@ unsafe extern "C" {
     static trames_kvm_loop_end: u8;
 }
 const FUNCTION_ID: u32 = 0x8600_5452;
-// Linux UAPI _IO(KVMIO, 0x80). Only RUN needs a raw wrapper: the reserved
+// Linux UAPI _IO(KVMIO, 0x80). RUN needs a raw wrapper: the reserved
 // signal may write immediate_exit, so we never hold a Rust &mut kvm_run while
-// it is active. kvm-ioctls owns the mapping and all other ioctl interfaces.
+// it is active. kvm-ioctls owns the mapping; clock.rs wraps the cold counter
+// offset setter not yet exposed by this version of the crate.
 const KVM_RUN_IOCTL: libc::c_ulong = 0xae80;
 struct Ram(NonNull<u8>);
 impl Ram {

@@ -136,6 +136,7 @@ mod native {
             ("pacg", KVM_CAP_ARM_PTRAUTH_GENERIC),
             ("mte", KVM_CAP_ARM_MTE),
             ("guest_debug", KVM_CAP_SET_GUEST_DEBUG),
+            ("counter_offset", kvm_bindings::KVM_CAP_COUNTER_OFFSET),
         ] {
             capabilities.insert(name.to_owned(), kvm.check_extension_raw(cap.into()) > 0);
         }

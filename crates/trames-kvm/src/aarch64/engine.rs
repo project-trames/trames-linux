@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! Worker-local vCPU and sparse 4KiB stage-1 tables, with canonical runtime RAM.
+//! Worker-local vCPU and sparse stage-1 tables, with canonical runtime RAM.
 use super::machine::{core_register, set, system_register};
 use crate::{
     deadline::{Deadline, Timer},
@@ -20,10 +20,11 @@ use std::{
 };
 use trames_execution::{ExecutionExit, ExitReason, InstructionCount};
 use trames_memory::{
-    parallel::View, Access, CpuMemory, HardwarePageInfo, HardwareStorage, HardwareWait,
-    HardwareWriteFrame, MemoryError,
+    parallel::View, Access, CpuMemory, HardwarePageInfo, HardwareRange, HardwareStorage,
+    HardwareWait, HardwareWriteFrame, MemoryError,
 };
 
+const BLOCK: u64 = trames_memory::HARDWARE_MAPPING_CHUNK_SIZE;
 const VECTOR: u64 = 0xffff_ffff_ffff_8000;
 const MAILBOX: u64 = 0xffff_ffff_ffff_a000;
 const DOORBELL: u64 = 0xffff_ffff_ffff_d000;
@@ -49,6 +50,7 @@ pub(crate) fn configure_vm(
     fd: &kvm_ioctls::VmFd,
     requested: crate::Transport,
 ) -> Result<(bool, u64)> {
+    super::clock::configure(fd)?;
     let attr = kvm_device_attr {
         group: KVM_ARM_VM_SMCCC_CTRL,
         attr: KVM_ARM_VM_SMCCC_FILTER as u64,
@@ -107,9 +109,16 @@ impl Tables {
         })
     }
     fn pte(&mut self, vm: &Arc<Vm>, va: u64, descriptor: u64) -> Result<()> {
+        self.leaf(vm, va, descriptor, false)
+    }
+    fn block(&mut self, vm: &Arc<Vm>, va: u64, descriptor: u64) -> Result<()> {
+        self.leaf(vm, va, descriptor, true)
+    }
+    fn leaf(&mut self, vm: &Arc<Vm>, va: u64, descriptor: u64, block: bool) -> Result<()> {
         let mut table = self.root.clone();
         let mut path = Vec::with_capacity(3);
-        for (level, shift) in [39, 30, 21].into_iter().enumerate() {
+        let shifts: &[u32] = if block { &[39, 30] } else { &[39, 30, 21] };
+        for (level, &shift) in shifts.iter().enumerate() {
             let key = (level as u8, va >> shift);
             let child = if let Some(a) = self.children.get(&key) {
                 a.clone()
@@ -125,7 +134,11 @@ impl Tables {
             path.push((table, key, ((va >> shift) & 511) as usize * 8));
             table = child;
         }
-        write(&table, ((va >> 12) & 511) as usize * 8, descriptor);
+        write(
+            &table,
+            ((va >> if block { 21 } else { 12 }) & 511) as usize * 8,
+            descriptor,
+        );
         if descriptor == 0 {
             for (parent, key, index) in path.into_iter().rev() {
                 if (0..512).any(|i| read::<u64>(&table, i * 8) != 0) {
@@ -212,6 +225,7 @@ struct AddressSpace {
     version: Option<(u64, u64)>,
     tables: Tables,
     pages: BTreeMap<u64, Page>,
+    blocks: BTreeMap<u64, Weak<dyn HardwareRange>>,
     writes: Writes,
     asid: u16,
     used: u64,
@@ -231,6 +245,7 @@ pub(crate) struct Executor {
     mailbox: Arc<Allocation>,
     _vectors: Arc<Allocation>,
     pages: BTreeMap<u64, Page>,
+    blocks: BTreeMap<u64, Weak<dyn HardwareRange>>,
     writes: Writes,
     vm: Arc<Vm>,
     id: u64,
@@ -377,6 +392,7 @@ impl Executor {
             mailbox,
             _vectors: vectors,
             pages: BTreeMap::new(),
+            blocks: BTreeMap::new(),
             writes: Writes::default(),
             vm,
             id,
@@ -598,6 +614,7 @@ impl Executor {
                         version: None,
                         tables: Tables::new(&self.vm)?,
                         pages: BTreeMap::new(),
+                        blocks: BTreeMap::new(),
                         writes: Writes::default(),
                         asid,
                         used: 0,
@@ -614,6 +631,7 @@ impl Executor {
                 version: std::mem::replace(&mut self.version, next.version),
                 tables: std::mem::replace(&mut self.tables, next.tables),
                 pages: std::mem::replace(&mut self.pages, next.pages),
+                blocks: std::mem::replace(&mut self.blocks, next.blocks),
                 writes: std::mem::replace(&mut self.writes, next.writes),
                 asid: std::mem::replace(&mut self.asid, next.asid),
                 used: self.clock,
@@ -622,22 +640,19 @@ impl Executor {
                 self.spaces.insert(self.memory_id, old);
             }
             self.memory_id = id;
-            // A cached root keeps its own mapping/dirty-publication tokens.
-            // Retired physical owners are still withdrawn before any EL0 entry,
-            // even when no mapping-journal update was needed for this mm.
-            let retired: Vec<_> = self
-                .pages
-                .iter()
-                .filter_map(|(&va, page)| (page.owner.strong_count() == 0).then_some(va))
-                .collect();
-            for va in retired {
-                self.tables.pte(&self.vm, va, 0)?;
-                self.pages.remove(&va);
-                self.writes.replace(va, None);
-            }
+            // Mapping/COW/source retirement advances Runtime's mapping token.
+            // Revalidate its journal below, including expired weak owners. An
+            // unchanged cached root still has the same canonical bindings;
+            // scanning every leaf here makes each task switch O(working set).
             self.invalidate |= 1;
             while self.spaces.len() + 1 > CACHED_SPACES
-                || self.pages.len() + self.spaces.values().map(|s| s.pages.len()).sum::<usize>()
+                || self.pages.len()
+                    + self.blocks.len() * (BLOCK as usize / PAGE)
+                    + self
+                        .spaces
+                        .values()
+                        .map(|s| s.pages.len() + s.blocks.len() * (BLOCK as usize / PAGE))
+                        .sum::<usize>()
                     > CACHED_PAGES
             {
                 let Some((&oldest, _)) = self.spaces.iter().min_by_key(|(_, space)| space.used)
@@ -648,6 +663,25 @@ impl Executor {
             }
         }
         if self.version.map(|v| v.0) != Some(version.0) {
+            // A partial protection/unmap or COW/budget transition withdraws the
+            // whole optional block. Subsequent faults recover ordinary 4KiB
+            // leaves; no neighboring permission or storage is inferred.
+            let changed: Vec<_> = self
+                .blocks
+                .iter()
+                .filter_map(|(&va, old)| {
+                    let same = old
+                        .upgrade()
+                        .zip(memory.hardware_block_range(va))
+                        .is_some_and(|(old, now)| Arc::ptr_eq(&old, &now));
+                    (!same).then_some(va)
+                })
+                .collect();
+            for va in changed {
+                self.tables.block(&self.vm, va, 0)?;
+                self.blocks.remove(&va);
+                self.invalidate |= 1;
+            }
             // Runtime's mapping journal covers permission, storage and code
             // changes. Intersect its intervals with existing leaves rather than
             // querying every mapped page after each small mmap/mprotect update.
@@ -757,14 +791,51 @@ impl Executor {
         } else {
             Access::Read
         };
-        memory.check(m.address, 1, access)?;
         let va = m.address & 0x0000_ffff_ffff_f000;
-        let vm = &self.vm;
         if access != Access::Execute && memory.hardware_ranges_enabled() {
-            // SAFETY: all views use runtime hardware ownership, and the range
-            // allocator supplies stable fresh zero bytes under the same gate.
-            unsafe { memory.export_hardware_range(va, || vm.range()) }?;
+            // SAFETY: the existing admission proves an entire uniform private
+            // RW anonymous extent with canonical demand-zero physical storage.
+            unsafe { memory.export_hardware_range(va, || self.vm.range()) }?;
         }
+        // Range admission must precede the ordinary operand check: that check
+        // materializes a standalone page, which permanently excludes admitting
+        // a canonical native extent over the same bytes. Admission itself
+        // validates the complete uniform RW VMA without reaching its pages.
+        memory.check(m.address, 1, access)?;
+        let base = va & !(BLOCK - 1);
+        if access != Access::Execute && self.pages.range(base..base + BLOCK).next().is_none() {
+            if let Some(range) = memory.hardware_block_range(base) {
+                let physical = range.physical_address();
+                if physical & (BLOCK - 1) == 0 {
+                    // Only an existing canonical private, uniform RW extent
+                    // without per-page COW/accounting obligations qualifies.
+                    // A block allocates no guest pages and touches no bytes.
+                    memory.mark_hardware_private_writes();
+                    self.tables.block(
+                        &self.vm,
+                        base,
+                        physical | NORMAL | PXN | UXN | 1 | (1 << 6),
+                    )?;
+                    self.blocks.insert(base, Arc::downgrade(&range));
+                    self.invalidate |= 1;
+                    return Ok(());
+                }
+            }
+        }
+        if self.blocks.remove(&base).is_some() {
+            self.tables.block(&self.vm, base, 0)?;
+            self.invalidate |= 1;
+        }
+        self.map_page(memory, va, access)?;
+        Ok(())
+    }
+    fn map_page(
+        &mut self,
+        memory: &View,
+        va: u64,
+        access: Access,
+    ) -> std::result::Result<(), super::EngineError> {
+        let vm = &self.vm;
         let (owner, info) = unsafe {
             memory.export_hardware_page_with_mapping(
                 va,
@@ -775,7 +846,7 @@ impl Executor {
         }?;
         if !info.permissions.read {
             return Err(MemoryError::Permission {
-                address: m.address,
+                address: va,
                 access: Access::Read,
             }
             .into());
@@ -1071,10 +1142,64 @@ mod hardware_checkpoints {
     use super::*;
     #[test]
     #[ignore = "requires real ARM64 Linux KVM and 4KiB host pages"]
-    fn small_mapping_changes_do_not_rebuild_untracked_private_write_frames() {
+    fn virtual_counter_matches_host_across_workers_and_vm_recreation() {
+        use trames_memory::{Memory, Permissions};
+        if super::super::clock::sample().is_none() {
+            assert!(!super::super::clock::supported());
+            return; // Unsupported kernels retain the existing syscall path.
+        }
+        let mut memory = Memory::new(trames_memory::ADDRESS_LIMIT as usize);
+        memory.map(0x10000, PAGE as u64, Permissions::RW).unwrap();
+        memory.map(0x20000, PAGE as u64, Permissions::RW).unwrap();
+        // ISB; MRS x0,CNTVCT; MRS x1,CNTFRQ; getpid SVC. Counter reads
+        // execute unchanged at EL0; the trap only captures their result.
+        for (i, word) in [
+            0xd5033fdfu32,
+            0xd53be040,
+            0xd53be001,
+            0xd2801588,
+            0xd4000001,
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            memory
+                .write(0x10000 + i as u64 * 4, &word.to_le_bytes())
+                .unwrap();
+        }
+        memory
+            .protect(0x10000, PAGE as u64, Permissions::RX)
+            .unwrap();
+        memory.prepare_hardware().unwrap();
+        let mut registry = trames_memory::parallel::Registry::default();
+        registry.use_hardware();
+        let mut view = memory.parallel_view(&mut registry).unwrap();
+        view.enable_hardware();
+        for _ in 0..2 {
+            let mut first = Executor::new().unwrap();
+            let mut second = Executor::new().unwrap();
+            for executor in [&mut first, &mut second] {
+                let mut state = Aarch64State {
+                    pc: 0x10000,
+                    sp: 0x21000,
+                    ..Default::default()
+                };
+                let before = super::super::clock::sample().unwrap();
+                let exit = executor
+                    .run(&mut state, &mut view, Duration::from_millis(100))
+                    .unwrap();
+                let after = super::super::clock::sample().unwrap();
+                assert_eq!(exit.reason, ExitReason::Syscall);
+                assert!(before.ticks <= state.registers[0] && state.registers[0] <= after.ticks);
+                assert_eq!(state.registers[1], before.frequency);
+            }
+        }
+    }
+    #[test]
+    #[ignore = "requires real ARM64 Linux KVM and 4KiB host pages"]
+    fn anonymous_blocks_keep_four_kib_permission_revocation() {
         use trames_memory::{Memory, Permissions};
         const BASE: u64 = 0x200000;
-        const COUNT: usize = 128;
         let mut memory = Memory::new(trames_memory::ADDRESS_LIMIT as usize);
         memory
             .map(
@@ -1082,6 +1207,138 @@ mod hardware_checkpoints {
                 trames_memory::HARDWARE_MAPPING_CHUNK_SIZE,
                 Permissions::RW,
             )
+            .unwrap();
+        memory.prepare_hardware().unwrap();
+        let mut registry = trames_memory::parallel::Registry::default();
+        registry.use_hardware();
+        let mut view = memory.parallel_view(&mut registry).unwrap();
+        view.enable_hardware();
+        let mut executor = Executor::new().unwrap();
+        executor.synchronize(&view).unwrap();
+        let fault = |address, write| Mailbox {
+            syndrome: (0x24 << 26) | if write { 1 << 6 } else { 0 } | 4,
+            address,
+            ..Default::default()
+        };
+        executor.fault(&view, &fault(BASE, true)).unwrap();
+        assert_eq!(executor.blocks.len(), 1);
+        assert!(executor.pages.is_empty());
+        assert!(view.hardware_block_range(BASE).is_some());
+        drop(view);
+        let protected = BASE + 8 * PAGE as u64;
+        memory
+            .protect(protected, PAGE as u64, Permissions::R)
+            .unwrap();
+        let mut view = memory.parallel_view(&mut registry).unwrap();
+        view.enable_hardware();
+        executor.synchronize(&view).unwrap();
+        assert!(!executor.pages.contains_key(&protected));
+        assert!(executor.blocks.is_empty());
+        assert!(view.hardware_block_range(BASE).is_none());
+        assert!(executor.fault(&view, &fault(protected, true)).is_err());
+        executor.fault(&view, &fault(protected, false)).unwrap();
+        assert!(!executor.pages[&protected].info.writable);
+        executor
+            .fault(&view, &fault(protected - PAGE as u64, true))
+            .unwrap();
+        executor
+            .fault(&view, &fault(protected + PAGE as u64, true))
+            .unwrap();
+        assert!(executor.pages[&(protected - PAGE as u64)].info.writable);
+        assert!(executor.pages[&(protected + PAGE as u64)].info.writable);
+    }
+    #[test]
+    #[ignore = "requires real ARM64 Linux KVM and 4KiB host pages"]
+    fn block_writes_to_unwrapped_pages_survive_fork_and_remain_private() {
+        use trames_memory::{Memory, Permissions};
+        const BASE: u64 = 0x200000;
+        const CODE: u64 = 0x10000;
+        let mut parent = Memory::new(trames_memory::ADDRESS_LIMIT as usize);
+        parent.map(BASE, BLOCK, Permissions::RW).unwrap();
+        parent.map(CODE, PAGE as u64, Permissions::RW).unwrap();
+        // Original STR x0,[x10]; SVC, through the real EL0 block translation.
+        parent
+            .write_array(CODE, 0xf9000140u32.to_le_bytes())
+            .unwrap();
+        parent
+            .write_array(CODE + 4, 0xd4000001u32.to_le_bytes())
+            .unwrap();
+        parent.protect(CODE, PAGE as u64, Permissions::RX).unwrap();
+        // A previous fork must not disable fresh canonical extents forever.
+        let older_child = parent.clone();
+        parent.prepare_hardware().unwrap();
+        let mut registry = trames_memory::parallel::Registry::default();
+        registry.use_hardware();
+        let mut executor = Executor::new().unwrap();
+        let target = BASE + BLOCK - PAGE as u64;
+        let mut view = parent.parallel_view(&mut registry).unwrap();
+        view.enable_hardware();
+        executor.synchronize(&view).unwrap();
+        executor
+            .fault(
+                &view,
+                &Mailbox {
+                    syndrome: (0x24 << 26) | (1 << 6) | 4,
+                    address: BASE,
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        assert_eq!(executor.blocks.len(), 1);
+        assert_eq!(
+            view.hardware_block_range(BASE).unwrap().resident_bytes(),
+            0,
+            "installing a block must not reach its pages"
+        );
+        let mut state = Aarch64State {
+            pc: CODE,
+            ..Default::default()
+        };
+        state.registers[0] = 71;
+        state.registers[10] = target;
+        assert_eq!(
+            executor
+                .run(&mut state, &mut view, Duration::from_secs(1))
+                .unwrap()
+                .reason,
+            ExitReason::Syscall
+        );
+        assert!(
+            executor.pages.get(&target).is_none(),
+            "the far page was written through the block"
+        );
+        drop(view);
+        parent.commit_parallel().unwrap();
+        assert_eq!(older_child.read_u64(target).unwrap(), 0);
+        let mut child = parent.clone();
+        assert_eq!(child.read_u64(target).unwrap(), 71);
+        let mut view = parent.parallel_view(&mut registry).unwrap();
+        view.enable_hardware();
+        state.pc = CODE;
+        state.registers[0] = 97;
+        assert_eq!(
+            executor
+                .run(&mut state, &mut view, Duration::from_secs(1))
+                .unwrap()
+                .reason,
+            ExitReason::Syscall
+        );
+        drop(view);
+        parent.commit_parallel().unwrap();
+        assert_eq!(parent.read_u64(target).unwrap(), 97);
+        assert_eq!(child.read_u64(target).unwrap(), 71);
+        child.write_array(target, 113u64.to_le_bytes()).unwrap();
+        assert_eq!(parent.read_u64(target).unwrap(), 97);
+    }
+    #[test]
+    #[ignore = "requires real ARM64 Linux KVM and 4KiB host pages"]
+    fn small_mapping_changes_do_not_rebuild_untracked_private_write_frames() {
+        use trames_memory::{Memory, Permissions};
+        const BASE: u64 = 0x200000;
+        const COUNT: usize = 128;
+        let mut memory = Memory::new(trames_memory::ADDRESS_LIMIT as usize);
+        memory
+            .map(BASE, COUNT as u64 * PAGE as u64, Permissions::RW)
             .unwrap();
         memory.prepare_hardware().unwrap();
         let mut registry = trames_memory::parallel::Registry::default();
@@ -1290,6 +1547,19 @@ mod hardware_checkpoints {
         assert_eq!(executor.mapping_inspections - before, 1);
         assert!(!executor.pages.contains_key(&BASE));
         assert_eq!(executor.pages.len(), 127);
+        executor.synchronize(&bv).unwrap();
+        drop(av);
+        a.discard(BASE + PAGE as u64, PAGE as u64).unwrap();
+        a.write_array(BASE + PAGE as u64, 97u64.to_le_bytes())
+            .unwrap();
+        let mut av = a.parallel_view(&mut ar).unwrap();
+        av.enable_hardware();
+        executor.synchronize(&av).unwrap();
+        assert!(
+            !executor.pages.contains_key(&(BASE + PAGE as u64)),
+            "inactive discard/replacement must withdraw the old physical leaf"
+        );
+        assert_eq!(executor.pages.len(), 126);
     }
     #[test]
     #[ignore = "requires real ARM64 Linux KVM and 4KiB host pages"]

@@ -8,6 +8,8 @@ const USER_SCTLR: u64 =
     0x30d0_0800 | 1 | (1 << 2) | (1 << 12) | (1 << 14) | (1 << 15) | (1 << 18) | (1 << 26);
 
 #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+pub(crate) mod clock;
+#[cfg(all(target_os = "linux", target_arch = "aarch64"))]
 pub(crate) mod engine;
 pub(crate) mod features;
 #[cfg(all(target_os = "linux", target_arch = "aarch64"))]

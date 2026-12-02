@@ -210,6 +210,16 @@ impl Cpu {
 impl trames_engine::Cpu for Cpu {
     const NATIVE_POINTER_IMPORTS: bool = false;
     type Engine = Engine;
+    fn clock_sample() -> Option<trames_engine::ClockSample> {
+        #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+        {
+            crate::aarch64::clock::sample()
+        }
+        #[cfg(not(all(target_os = "linux", target_arch = "aarch64")))]
+        {
+            None
+        }
+    }
     const FEATURES: Features = Features {
         hwcap: 3,
         hwcap2: 0,
