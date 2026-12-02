@@ -26,7 +26,7 @@ start_daemon
 docker import /acceptance/container.tar trames-acceptance:local
 docker volume create acceptance-data
 docker network create acceptance-net
-docker run -d --name acceptance-app --network acceptance-net -v acceptance-data:/data -p 18080:8080 trames-acceptance:local /bin/sh -ec '
+docker run -d --name acceptance-app --network acceptance-net -v acceptance-data:/data -p 0:8080 trames-acceptance:local /bin/sh -ec '
  test "$$" = 1
  grep -Eq "^Seccomp:[[:space:]]+2$" /proc/self/status
  printf persistent >/data/value
@@ -35,8 +35,14 @@ docker run -d --name acceptance-app --network acceptance-net -v acceptance-data:
  server=$!
  trap "kill $server 2>/dev/null || :; wait $server || :; exit 0" TERM INT
  wait "$server"'
+# Host networking shares the host port space; let Docker allocate a port rather
+# than hitting an unrelated host service on a fixed acceptance port.
+host_port=$(docker inspect --format '{{(index (index .NetworkSettings.Ports "8080/tcp") 0).HostPort}}' acceptance-app)
+case "$host_port" in ''|*[!0-9]*) exit 1 ;; esac
+test "$host_port" -gt 0 && test "$host_port" -le 65535
+printf 'published HTTP port: %s\n' "$host_port"
 for i in $(seq 1 60); do
-  if curl --fail --silent http://127.0.0.1:18080/ > /work/http.actual; then break; fi
+  if curl --fail --silent "http://127.0.0.1:$host_port/" > /work/http.actual; then break; fi
   test "$(docker inspect --format '{{.State.Running}}' acceptance-app)" = true
   sleep 1
 done
