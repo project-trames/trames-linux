@@ -1,6 +1,8 @@
 # KVM counter, anonymous mappings and cached roots — 2026-12-02
 
-This batch pairs Runtime `23fbc2a75343be6491774be5847b3c5744f69921` with
+This batch uses the block API introduced in Runtime
+`23fbc2a75343be6491774be5847b3c5744f69921`, followed by CI-only
+portable test/notice cleanup `5c0f3ffe37e7a212368004a3c32abb1bd1f41f04`, with
 optional canonical anonymous block leaves and journal-based cached-root
 revalidation. The VM counter offset is fixed before vCPU creation when supported,
 so Runtime can sample the same counter domain as guest vDSO code.
