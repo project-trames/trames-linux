@@ -35,6 +35,7 @@ if args.llvm_ar:
 elif sys.platform == 'darwin' and 'AR_x86_64_unknown_linux_musl' not in env:
     parser.error('macOS cross builds require --llvm-ar (BSD ar cannot index ELF)')
 result = subprocess.run(['cargo', 'test', '-p', 'trames-kvm', '--lib', '--no-run', '--locked',
+                         '--features', 'guest-amd64',
                          '--offline', '--target', 'x86_64-unknown-linux-musl',
                          '--message-format=json-render-diagnostics'], cwd=root, env=env,
                         check=True, stdout=subprocess.PIPE, text=True)
@@ -44,6 +45,7 @@ executables = [Path(item['executable']) for line in result.stdout.splitlines()
 assert len(executables) == 1, executables
 shutil.copy2(executables[0], bundle / 'kvm-tests')
 result = subprocess.run(['cargo', 'build', '-p', 'trames-kvm', '--example', 'amd64-runtime',
+                         '--features', 'guest-amd64',
                          '--locked', '--offline', '--target', 'x86_64-unknown-linux-musl',
                          '--message-format=json-render-diagnostics'], cwd=root, env=env,
                         check=True, stdout=subprocess.PIPE, text=True)
@@ -65,10 +67,10 @@ run_case() {
   "$@" --list | awk '/: test$/{found=1} END{exit !found}'
   "$@" --test-threads=1 --nocapture
 }
-if [ "${1-}" != "--support-only" ]; then
+if [ "${1-}" != "--support-only" ] && [ "${1-}" != "--runtime-only" ]; then
   run_case ./kvm-tests x86_64:: --ignored
 fi
-if [ "${1-}" != "--backend-only" ]; then
+if [ "${1-}" != "--backend-only" ] && [ "${1-}" != "--runtime-only" ]; then
   run_case ./kvm-tests storage::retirement_tests:: --ignored
   run_case ./kvm-tests deadline::tests::
 fi
@@ -80,7 +82,7 @@ checksums = {name: hashlib.sha256((bundle / name).read_bytes()).hexdigest()
 (bundle / 'SHA256SUMS').write_text(''.join(digest + '  ' + name + '\n'
                                          for name, digest in checksums.items()))
 (out / 'build.json').write_text(json.dumps({'target': 'x86_64-unknown-linux-musl',
-    'built_on': host, 'runtime_commit': subprocess.check_output(
+    'built_on': host, 'guest_task_profile': 'amd64', 'runtime_commit': subprocess.check_output(
         ['git', '-C', 'runtime', 'rev-parse', 'HEAD'], cwd=root, text=True).strip(),
     'sha256': checksums}, indent=2) + '\n')
 print(f'Built {bundle}; run only inside a bounded test service on Linux/amd64 KVM.')

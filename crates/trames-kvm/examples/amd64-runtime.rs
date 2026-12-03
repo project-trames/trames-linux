@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Real Runtime ELF/syscalls/signals through the product Cpu<X86_64Abi> backend.
+#![recursion_limit = "512"]
 #[cfg(not(all(target_os = "linux", target_arch = "x86_64")))]
 fn main() {
     eprintln!("requires Linux/amd64 KVM");
@@ -16,13 +17,66 @@ fn main() {
 fn run() -> Result<(), Box<dyn std::error::Error>> {
     use trames_engine::{Cpu as _, CpuFault, SliceOutcome};
     use trames_execution::{ArchitecturalState, X86_64Abi};
-    use trames_kernel::signal::{x86_64, Action, Fault, Signals};
+    use trames_kernel::signal::{Action, Fault, IoRoutes, IoTask, Signals};
     use trames_kvm::x86_64::{Cpu, Engine};
     use trames_linux_abi::{CapturedOutput, Linux, SyscallReturn};
     use trames_memory::{Access, Memory, Permissions, PAGE_SIZE};
     const TEXT: u64 = 0x400000;
     const DATA: u64 = 0x1_0000_0000;
     const STACK: u64 = 0x7fff_ffff_e000;
+    fn debugger_registers(
+        cpu: &mut Cpu,
+        signals: &Signals,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        use std::sync::Arc;
+        // The existing resource graph has recursive Send/Sync obligations.
+        fn shared_task_graph<T: Send + Sync>() {}
+        let _ = shared_task_graph::<IoTask>;
+        let routes = IoRoutes {
+            directory: Arc::default(),
+            namespace: Default::default(),
+            uid: 1000,
+            euid: 1000,
+        };
+        let tracer = Arc::new(IoTask::default());
+        let task = &signals.io;
+        routes.directory.publish(&tracer, 42, 42, 1, 1000, 1000);
+        routes.directory.publish(task, 7, 7, 42, 1000, 1000);
+        let parentage = Arc::new(trames_kernel::task_parent::Parentage::default());
+        parentage.set_parent_thread(42);
+        task.bind_parentage(&parentage);
+        let child = Arc::new(trames_kernel::children::Child::default());
+        let waits = Arc::new(trames_kernel::children::Children::default());
+        task.lifecycle()
+            .bind(&child, Some(tracer.lifecycle()), 7, 1000);
+        child.attach(Some(&waits), 7, 42, 1000);
+        let mut memory = Memory::default();
+        memory.map(0x1000, PAGE_SIZE, Permissions::RW)?;
+        routes.ptrace(task, [0; 6], &mut memory)?; // TRACEME binds original parent.
+        assert!(task.trace_point(5, None, || cpu.architectural_state()));
+        for (kind, base, len) in [(1, 0x1100u64, 216u64), (2, 0x1200, 512)] {
+            memory.write_array(0x1000, base.to_le_bytes())?;
+            memory.write_array(0x1008, len.to_le_bytes())?;
+            routes.ptrace(&tracer, [0x4204, 7, kind, 0x1000, 0, 0], &mut memory)?;
+            assert_eq!(memory.read_u64(0x1008)?, len);
+            if kind == 1 {
+                memory.write_array(base + 4 * 8, 0xfeedu64.to_le_bytes())?;
+            } else {
+                memory.write(base + 400, &[0x5a; 16])?;
+            }
+            routes.ptrace(&tracer, [0x4205, 7, kind, 0x1000, 0, 0], &mut memory)?;
+        }
+        routes.ptrace(&tracer, [17, 7, 0, 0, 0, 0], &mut memory)?; // DETACH publishes override.
+        assert!(!task.trace_stopped());
+        cpu.restore_architectural_state(
+            &task
+                .take_trace_update()
+                .ok_or("missing original tracee update")?,
+        );
+        assert_eq!(cpu.state.regs.rbp, 0xfeed);
+        assert_eq!(&cpu.state.fp.0[400..416], &[0x5a; 16]);
+        Ok(())
+    }
     fn execute(
         memory: &mut Memory,
         linux: &mut Linux,
@@ -31,14 +85,13 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     ) -> Result<usize, Box<dyn std::error::Error>> {
         let mut cpu = Cpu::new(TEXT, STACK);
         cpu.state.regs.r15 = marker;
-        cpu.state.regs.rbp = 0xfeed;
         cpu.state.fp.0[..2].copy_from_slice(&0x0b7fu16.to_le_bytes());
         cpu.state.fp.0[24..28].copy_from_slice(&0x3f80u32.to_le_bytes());
-        cpu.state.fp.0[400..416].fill(0x5a);
         let code = memory.read_array::<4096>(TEXT)?;
         let mapped = memory.mapped_bytes();
         let mut output = CapturedOutput::default();
         let mut signals = Signals::default();
+        debugger_registers(&mut cpu, &signals)?;
         signals.actions.set(
             11,
             Action {
@@ -82,16 +135,16 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
                         .select(false, false)
                         .ok_or("missing synchronous signal")?;
                     let info = signals.take_signal(sig, shared);
-                    let mut prepared = signals.prepare_x86_64(
-                        &cpu.state,
+                    let pending = signals.enter_pending(
+                        &mut cpu.state,
+                        memory,
                         sig,
                         *info,
                         signals.actions.get(sig as usize),
                     )?;
-                    prepared.progress(memory)?;
-                    let mut frame = signals.pending_frame_state();
-                    prepared.commit(&mut frame, &mut cpu.state);
-                    signals.commit_pending_frame(frame);
+                    assert!(pending.is_none(), "fixture stack is resident");
+                    assert!(!signals.io.has_pending_frame());
+                    assert_eq!(signals.io.context.lock().unwrap().frames, 1);
                     continue;
                 }
                 SliceOutcome::Fault(error) => {
@@ -111,10 +164,9 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
                     );
                     assert_eq!((cpu.state.regs.r12, cpu.state.regs.r15), (0, 0));
                     assert_eq!(cpu.state.fp, Default::default());
-                    let mut frame = signals.pending_frame_state();
-                    let mut returned = x86_64::Return::new(cpu.state.regs.rsp)?;
-                    let _ = returned.progress(&mut frame, &mut cpu.state, memory)?;
-                    signals.commit_pending_frame(frame);
+                    assert!(signals.return_pending(&mut cpu.state, memory)?.is_none());
+                    assert!(!signals.io.has_pending_frame());
+                    assert_eq!(cpu.state.orig_rax, u64::MAX);
                     assert_eq!((signals.frames, signals.mask), (0, 0));
                     assert_eq!(
                         (cpu.state.regs.rip, cpu.state.regs.rsp),
@@ -226,6 +278,6 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     drop(engine);
     assert_eq!(parent.read_array::<5>(DATA + 0x200)?, *b"hello");
     assert_eq!(child.read_array::<5>(DATA + 0x200)?, *b"hello");
-    println!("{{\"hardware_executed\":true,\"cpu_trait_x86_64\":true,\"product_storage\":true,\"real_linux_syscalls\":{},\"rt_sigreturns\":2,\"signal_restored_gpr_fp\":true,\"sparse_mmap_remap_zeroed\":true,\"cow_isolated\":true,\"memory_survives_worker\":true,\"production_session\":false}}",parent_calls+child_calls);
+    println!("{{\"hardware_executed\":true,\"cpu_trait_x86_64\":true,\"product_storage\":true,\"real_linux_syscalls\":{},\"rt_sigreturns\":2,\"signal_restored_gpr_fp\":true,\"original_task_signal_continuations\":true,\"ptrace_register_updates_executed\":true,\"sparse_mmap_remap_zeroed\":true,\"cow_isolated\":true,\"memory_survives_worker\":true,\"production_session\":false}}",parent_calls+child_calls);
     Ok(())
 }

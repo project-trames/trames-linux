@@ -6,6 +6,9 @@ rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 
+[features]
+guest-amd64 = ["trames-kernel/guest-amd64"]
+
 [dependencies]
 trames-execution.workspace = true
 serde.workspace = true
@@ -38,3 +41,4 @@ trames-elf.workspace = true
 [[example]]
 name = "amd64-runtime"
 path = "examples/amd64-runtime.rs"
+required-features = ["guest-amd64"]
