@@ -1025,6 +1025,7 @@ dependencies = [
  "libc",
  "serde",
  "trames-accel",
+ "trames-distro",
  "trames-elf",
  "trames-engine",
  "trames-execution",

@@ -1,0 +1,10 @@
+{
+  "runtime_commit": "dda76d92b7fc9252860b2ddd233f0b7c8b12d715",
+  "files": {
+    "crates/trames-kvm/examples/amd64-rootfs.rs": "76ea420422ac1bfce071b66ad9142adb0d02e5b9708c2b9990a2a745b128ff12",
+    "scripts/build-amd64-rootfs-tests.py": "379c3394b4ab9f150d43dbb71f003c436f194938fc53fcae1b4826851c0ded7a",
+    "crates/trames-kvm/Cargo.toml": "f5cb46cfbfb2e05f28f54ef42e515a2306afa6c184a13a46cdd0b0a29f653f80",
+    "Cargo.lock": "0cb7b261622748a8c0a6b17061d9f18fd2a473b1e9d7396e673f877afec13bac",
+    "runtime-version.json": "acbaa629ca9fc6b87632d6b37a56b114a4606eeeecedd3ff534506f9d647a847"
+  }
+}

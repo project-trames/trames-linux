@@ -223,11 +223,16 @@ The amd64 research branch also exposes `trames_kvm::x86_64::{Cpu, Engine}` as a
 `Cpu<X86_64Abi>` implementation on Linux/amd64. It uses Runtime's monitor and
 canonical memory with the existing product storage/timer code. The shared Session
 now runs native amd64 ELF tasks, including signals, fork/clone, exec and wait.
-The normal CLI and distro/rootfs launch remain to be connected. See
+The normal product CLI remains to be connected. See
 [amd64 Session validation](docs/validation/amd64-session-20261204.md).
 The scoped bundle also exercises a real static musl program with pthread TLS,
 blocking vector pipe I/O, join, native stat/seccomp and memory mappings; see
 [musl acceptance](docs/validation/amd64-libc-20261204.md).
+The `amd64-rootfs` example now imports a checksum-verified original Alpine amd64
+archive into the shared VFS and runs its dynamic musl/BusyBox shell through the
+same Session, including fork/exec pipelines, directory enumeration, native stat
+and file transfers. See [rootfs acceptance](docs/validation/amd64-rootfs-20261204.md)
+and `scripts/build-amd64-rootfs-tests.py` for the scoped cross-build bundle.
 
 Cross-build its scoped KVM tests and original Runtime ELF fixture locally with
 `scripts/build-amd64-kvm-tests.py --out <directory> --llvm-ar <llvm-ar>`. The bundle

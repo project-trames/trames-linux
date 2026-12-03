@@ -39,6 +39,12 @@ trames-linux-abi.workspace = true
 trames-elf.workspace = true
 trames-session.workspace = true
 trames-vfs.workspace = true
+trames-distro.workspace = true
+
+[[example]]
+name = "amd64-rootfs"
+path = "examples/amd64-rootfs.rs"
+required-features = ["guest-amd64"]
 
 [[example]]
 name = "amd64-session"
