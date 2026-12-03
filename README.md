@@ -219,6 +219,16 @@ cargo test --workspace --locked
 
 ### Hardware & KVM Tests
 
+The amd64 research branch also exposes `trames_kvm::x86_64::{Cpu, Engine}` as a
+`Cpu<X86_64Abi>` implementation on Linux/amd64. It uses Runtime's monitor and
+canonical memory with the existing product storage/timer code. The session and
+normal CLI still require their ARM task interfaces; amd64 is not a distro launcher
+yet. See [amd64 backend validation](docs/validation/amd64-backend-20261204.md).
+
+Cross-build its scoped KVM tests and original Runtime ELF fixture locally with
+`scripts/build-amd64-kvm-tests.py --out <directory> --llvm-ar <llvm-ar>`. The bundle
+is self-contained; run `run-tests.sh` inside a bounded service on the KVM host.
+
 Run hardware-level integration tests on an ARM64 host with KVM enabled:
 
 ```sh

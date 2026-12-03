@@ -1,0 +1,24 @@
+Running as unit: trames-amd64-backend-20261204-002.service; invocation ID: 7699302df9bd4b77a37119d8b9abe4da
+kvm-tests: OK
+run-tests.sh: OK
+
+running 5 tests
+test x86_64::cpu::tests::cpu_trait_uses_canonical_memory_cow_and_permissions ... ok
+test x86_64::cpu::tests::public_cpu_interrupts_uncooperative_code_and_retires_handles ... ok
+test x86_64::engine::tests::assignment_keeps_short_syscall_budget_and_rearms_shorter_deadline ... ok
+test x86_64::engine::tests::host_byte_lease_returns_wait_and_recovers_after_original_wakeup ... ok
+test x86_64::engine::tests::pending_hard_exceptions_finish_before_task_transfer ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.19s
+
+Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+Service runtime: 245ms
+CPU time consumed: 140ms
+Memory peak: 1.9M (swap: 0B)
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6543         239          84        1344        1231
+Swap:           7771         694        7077
+some avg10=0.00 avg60=0.00 avg300=0.00 total=4654183
+full avg10=0.00 avg60=0.00 avg300=0.00 total=4086699
+running

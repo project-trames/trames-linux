@@ -1,0 +1,164 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+use super::*;
+use std::time::{Duration, Instant};
+use trames_engine::Cpu as _;
+use trames_memory::{Access, Permissions};
+const CODE: u64 = 0x400000;
+const DATA: u64 = 0x1_0000_0000;
+fn memory(code: &[u8]) -> Memory {
+    let mut memory = Memory::default();
+    memory.map(CODE, 4096, Permissions::RW).unwrap();
+    memory.write(CODE, code).unwrap();
+    memory.protect(CODE, 4096, Permissions::RX).unwrap();
+    memory.map(DATA, 4096, Permissions::RW).unwrap();
+    memory
+}
+fn event(cpu: &mut Cpu, engine: &mut Engine, memory: &mut Memory) -> Outcome {
+    for _ in 0..64 {
+        let result = cpu.run(engine, memory, 0);
+        if !matches!(result, Outcome::Yield { .. }) {
+            return result;
+        }
+    }
+    panic!("bounded guest did not reach an event")
+}
+#[test]
+#[ignore = "requires real Linux/amd64 KVM and 4KiB host pages"]
+fn cpu_trait_uses_canonical_memory_cow_and_permissions() {
+    let mut code = vec![0x48, 0xbb]; // movabs DATA,%rbx; incq (%rbx); getpid; UD2
+    code.extend_from_slice(&DATA.to_le_bytes());
+    code.extend_from_slice(&[
+        0x48, 0xff, 0x03, 0x48, 0xc7, 0xc0, 39, 0, 0, 0, 0x0f, 0x05, 0x0f, 0x0b,
+    ]);
+    let mut parent = memory(&code);
+    parent.write_array(DATA, 41u64.to_le_bytes()).unwrap();
+    let mut cpu = Cpu::new(CODE, 0x7fff_ffff_e000);
+    cpu.state.fs_base = DATA + 0x100;
+    cpu.state.gs_base = DATA + 0x200;
+    cpu.state.trap = 3;
+    cpu.state.error_code = 77;
+    cpu.state.fault_address = 0x12345678;
+    let mut engine = Engine::default();
+    assert!(matches!(
+        event(&mut cpu, &mut engine, &mut parent),
+        Outcome::Syscall { .. }
+    ));
+    assert_eq!(parent.read_array::<8>(DATA).unwrap(), 42u64.to_le_bytes());
+    assert_eq!(
+        (cpu.state.regs.rip, cpu.state.regs.rbx, cpu.state.regs.rax),
+        (CODE + 22, DATA, 39)
+    );
+    assert_eq!(
+        (
+            cpu.state.trap,
+            cpu.state.error_code,
+            cpu.state.fault_address
+        ),
+        (3, 77, 0x12345678),
+        "shadow faults stay private"
+    );
+    assert_eq!(
+        (cpu.state.fs_base, cpu.state.gs_base),
+        (DATA + 0x100, DATA + 0x200)
+    );
+    assert!(engine.mapped_bytes() >= 8192 && engine.ram_slots() >= 1);
+    assert!(
+        matches!(event(&mut cpu,&mut engine,&mut parent),Outcome::Fault(Fault::Exception(e)) if e.vector==6 && e.signal==4)
+    );
+    let mut child = parent.try_fork_for(8).unwrap();
+    let mut child_cpu = cpu.clone();
+    child_cpu.set_pc(CODE);
+    assert!(matches!(
+        event(&mut child_cpu, &mut engine, &mut child),
+        Outcome::Syscall { .. }
+    ));
+    assert_eq!(child.read_array::<8>(DATA).unwrap(), 43u64.to_le_bytes());
+    assert_eq!(parent.read_array::<8>(DATA).unwrap(), 42u64.to_le_bytes());
+    cpu.set_pc(CODE);
+    parent.protect(DATA, 4096, Permissions::R).unwrap();
+    assert!(
+        matches!(event(&mut cpu,&mut engine,&mut parent),Outcome::Fault(Fault::Memory {pc,error:MemoryError::Permission {address,access:Access::Write}}) if pc==CODE+10 && address==DATA)
+    );
+    // A withdrawn shadow leaf can be non-present even when the canonical
+    // VMA is R. Original Memory, not the hardware P bit, proves ACCERR.
+    assert_eq!(
+        (
+            cpu.state.trap,
+            cpu.state.error_code & !1,
+            cpu.state.fault_address
+        ),
+        (14, 6, DATA)
+    );
+    // Losing a worker cannot discard the Memory bytes. A new VM must rehome
+    // the old canonical allocation rather than trusting its retired GPA.
+    drop(engine);
+    assert_eq!(parent.read_array::<8>(DATA).unwrap(), 42u64.to_le_bytes());
+    parent.protect(DATA, 4096, Permissions::RW).unwrap();
+    cpu.set_pc(CODE);
+    let mut replacement = Engine::default();
+    assert!(matches!(
+        event(&mut cpu, &mut replacement, &mut parent),
+        Outcome::Syscall { .. }
+    ));
+    assert_eq!(parent.read_array::<8>(DATA).unwrap(), 43u64.to_le_bytes());
+}
+#[test]
+#[ignore = "requires real Linux/amd64 KVM and 4KiB host pages"]
+fn public_cpu_interrupts_uncooperative_code_and_retires_handles() {
+    let mut memory = memory(&[0x49, 0xff, 0xc4, 0xeb, 0xfb]); // inc r12; jmp
+    let mut cpu = Cpu::new(CODE, 0x7fff_ffff_e000);
+    let mut engine = Engine::default();
+    let interrupt = Cpu::begin_execution(&mut engine).unwrap().unwrap();
+    let mut registry = Registry::default();
+    let begin = Instant::now();
+    std::thread::scope(|scope| {
+        let sender = scope.spawn(|| {
+            std::thread::sleep(Duration::from_millis(5));
+            interrupt.request_exit();
+        });
+        let outcome = cpu
+            .run_quiesced(
+                &mut engine,
+                &mut memory,
+                &mut registry,
+                Duration::from_secs(2),
+            )
+            .unwrap();
+        assert!(matches!(outcome, Outcome::Yield { .. }), "{outcome:?}");
+        sender.join().unwrap();
+    });
+    assert!(begin.elapsed() < Duration::from_secs(1));
+    assert!(cpu.state.regs.r12 > 0, "actual hardware loop ran");
+    let count = cpu.state.regs.r12;
+    Cpu::finish_execution(&mut engine);
+    assert!(matches!(
+        cpu.run_quiesced(
+            &mut engine,
+            &mut memory,
+            &mut registry,
+            Duration::from_millis(20)
+        )
+        .unwrap(),
+        Outcome::Yield { .. }
+    ));
+    assert!(cpu.state.regs.r12 > count);
+    drop(engine);
+    interrupt.request_exit(); // retained stale handle must be inert
+    let mut next = Engine::default();
+    let before = cpu.state.regs.r12;
+    assert!(matches!(
+        cpu.run(&mut next, &mut memory, 0),
+        Outcome::Yield { .. }
+    ));
+    assert!(cpu.state.regs.r12 > before);
+    let saved = cpu.state.clone();
+    Cpu::set_execution_deadline(&mut next, Some(Instant::now() - Duration::from_millis(1)));
+    assert!(matches!(
+        cpu.run(&mut next, &mut memory, 0),
+        Outcome::Yield { .. }
+    ));
+    assert_eq!(
+        cpu.state, saved,
+        "expired explicit deadline executes no user work"
+    );
+}

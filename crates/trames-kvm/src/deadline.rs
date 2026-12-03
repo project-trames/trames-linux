@@ -254,17 +254,17 @@ impl Drop for Deadline {
 
 /// A retained kick handle never accesses the run mapping on a foreign thread.
 /// The mutex covers only thread-identity retirement and pthread_kill, never RUN.
-#[cfg(target_arch = "aarch64")]
 pub(crate) struct Interrupt {
-    owner: std::sync::Mutex<Option<libc::pthread_t>>,
+    // Opaque pthread identity, never dereferenced. usize is Send on musl too;
+    // retirement still holds the original mutex across pthread_kill.
+    owner: std::sync::Mutex<Option<usize>>,
     requested: std::sync::atomic::AtomicBool,
     signal: i32,
 }
-#[cfg(target_arch = "aarch64")]
 impl Interrupt {
     pub fn new() -> Result<std::sync::Arc<Self>> {
         Ok(std::sync::Arc::new(Self {
-            owner: std::sync::Mutex::new(Some(unsafe { libc::pthread_self() })),
+            owner: std::sync::Mutex::new(Some(unsafe { libc::pthread_self() } as usize)),
             requested: std::sync::atomic::AtomicBool::new(false),
             signal: reserved_signal(SignalKind::Kick)?,
         }))
@@ -276,7 +276,6 @@ impl Interrupt {
         *self.owner.lock().unwrap() = None;
     }
 }
-#[cfg(target_arch = "aarch64")]
 impl trames_execution::ExecutionInterrupt for Interrupt {
     fn request_exit(&self) {
         let owner = self.owner.lock().unwrap();
@@ -285,7 +284,7 @@ impl trames_execution::ExecutionInterrupt for Interrupt {
             // The retained live owner prevents pthread identifier reuse until
             // this call completes. The thread-local signal handler owns the byte.
             unsafe {
-                libc::pthread_kill(thread, self.signal);
+                libc::pthread_kill(thread as libc::pthread_t, self.signal);
             }
         }
     }
@@ -355,11 +354,14 @@ mod tests {
         let pointer = &raw mut byte;
         let mut fds = [-1; 2];
         assert_eq!(unsafe { libc::pipe(fds.as_mut_ptr()) }, 0);
-        let owner = unsafe { libc::pthread_self() };
+        let owner = unsafe { libc::pthread_self() } as usize;
         let signal = timer.kick_signal;
         let sender = std::thread::spawn(move || {
             std::thread::sleep(Duration::from_millis(10));
-            assert_eq!(unsafe { libc::pthread_kill(owner, signal) }, 0);
+            assert_eq!(
+                unsafe { libc::pthread_kill(owner as libc::pthread_t, signal) },
+                0
+            );
             std::thread::sleep(Duration::from_millis(20));
             assert_eq!(unsafe { libc::write(fds[1], b"x".as_ptr().cast(), 1) }, 1);
             assert_eq!(unsafe { libc::close(fds[1]) }, 0);

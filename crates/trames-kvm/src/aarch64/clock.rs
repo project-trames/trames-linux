@@ -22,7 +22,7 @@ pub(super) fn configure(vm: &VmFd) -> Result<()> {
     // SAFETY: the VM has no vCPUs yet and the exact initialized UAPI structure
     // remains live throughout the ioctl. Zero offset fixes all future vCPUs to
     // the existing host counter; no running timer/guest state is rewritten.
-    if unsafe { libc::ioctl(vm.as_raw_fd(), SET_COUNTER_OFFSET, &offset) } < 0 {
+    if unsafe { libc::ioctl(vm.as_raw_fd(), SET_COUNTER_OFFSET as _, &offset) } < 0 {
         return Err(Error::context(
             "fix KVM counter domain",
             std::io::Error::last_os_error(),

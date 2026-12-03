@@ -1,0 +1,6 @@
+{
+  "positive_machine_sha256": "d7fd3231515773d3f378438793f87dcab5b7944f8b0db27bb051226c05db3886",
+  "negative_machine_sha256": "bdd2344571c231d0dd2f0cd2da19e44d15a632000931cf49e3c10e03a62cce95",
+  "removed": "KVM_SET_VCPU_EVENTS on portable task restore",
+  "binary_sha256": "e34aa53b87a661670b4aca2df94a4b253e528eeabed48d6a4530e34205533815"
+}

@@ -1,0 +1,18 @@
+Running as unit: trames-amd64-backend-20261204-004.service
+
+thread 'main' (1408125) panicked at crates/trames-kvm/examples/amd64-runtime.rs:61:21:
+assertion `left == right` failed
+  left: (14, 6, 4294968072)
+ right: (14, 7, 4294968072)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Finished with result: exit-code
+Main processes terminated with: code=exited, status=101/n/a
+Service runtime: 62ms
+CPU time consumed: 34ms
+Memory peak: 2.5M (swap: 0B)
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6553         180          84        1393        1221
+Swap:           7771         694        7077
+some avg10=0.00 avg60=0.00 avg300=0.00 total=4657232
+full avg10=0.00 avg60=0.00 avg300=0.00 total=4089712
+running

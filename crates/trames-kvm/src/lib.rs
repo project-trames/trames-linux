@@ -4,22 +4,37 @@ use serde::Serialize;
 use std::{fmt, time::Duration};
 pub use trames_execution::Aarch64State;
 pub mod kernel;
+pub mod x86_64;
 
 #[cfg(any(all(target_os = "linux", target_arch = "aarch64"), test))]
 mod aarch64;
-#[cfg(all(target_os = "linux", any(target_arch = "aarch64", test)))]
+#[cfg(all(
+    target_os = "linux",
+    any(target_arch = "aarch64", target_arch = "x86_64", test)
+))]
 mod deadline;
 #[cfg(target_os = "linux")]
 mod linux;
 #[cfg(any(all(target_os = "linux", target_arch = "aarch64"), test))]
 mod mailbox;
-#[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+#[cfg(all(
+    target_os = "linux",
+    any(target_arch = "aarch64", target_arch = "x86_64")
+))]
 mod storage;
+#[cfg(all(
+    target_os = "linux",
+    any(target_arch = "aarch64", target_arch = "x86_64")
+))]
+mod writes;
 
 #[derive(Debug)]
 pub struct Error(pub(crate) String);
 impl Error {
-    #[cfg(all(target_os = "linux", any(target_arch = "aarch64", test)))]
+    #[cfg(all(
+        target_os = "linux",
+        any(target_arch = "aarch64", target_arch = "x86_64", test)
+    ))]
     pub(crate) fn context(operation: &str, error: impl fmt::Display) -> Self {
         Self(format!("{operation}: {error}"))
     }
