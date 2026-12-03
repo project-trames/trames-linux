@@ -166,7 +166,14 @@ impl Cpu {
                 Err(e) => return SliceOutcome::Fault(e),
             };
             let result = executor.run(&mut self.state, memory, quantum);
-            self.outcome(result, memory)
+            let outcome = self.outcome(result, memory);
+            if !matches!(
+                outcome,
+                SliceOutcome::Syscall { .. } | SliceOutcome::NativeCall { .. }
+            ) {
+                executor.discard_budget();
+            }
+            outcome
         }
         #[cfg(not(all(target_os = "linux", target_arch = "aarch64")))]
         {
@@ -377,3 +384,6 @@ impl trames_engine::Cpu for Cpu {
         self.parallel(engine, memory, std::time::Duration::from_millis(2))
     }
 }
+
+#[cfg(all(test, target_os = "linux", target_arch = "aarch64"))]
+mod native_budget_tests;

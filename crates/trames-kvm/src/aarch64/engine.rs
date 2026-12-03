@@ -428,6 +428,13 @@ impl Executor {
         self.assignment = true;
         Ok(())
     }
+    #[cfg(test)]
+    pub(crate) fn budget_end(&self) -> Option<Instant> {
+        self.budget.as_ref().map(|(end, _)| *end)
+    }
+    pub fn discard_budget(&mut self) {
+        self.budget = None;
+    }
     pub fn finish_assignment(&mut self) {
         // Release the signal target while the vCPU mapping is still live, before
         // host waits, a different task, or a caught unwind can leave this worker.
@@ -1030,9 +1037,14 @@ impl Executor {
         self.synchronize(memory)?;
         self.start(state)?;
         let begin = Instant::now();
+        let requested_end = begin + quantum;
         let (end, mut deadline) = match retained {
-            Some((end, guard)) => (end, Some(guard)),
-            None => (begin + quantum, None),
+            Some((end, guard)) if end <= requested_end => (end, Some(guard)),
+            Some((_, guard)) => {
+                drop(guard);
+                (requested_end, None)
+            }
+            None => (requested_end, None),
         };
         if deadline.is_none() {
             deadline = Some(unsafe {
@@ -1133,7 +1145,12 @@ impl Executor {
                 }?);
             }
         })();
-        if self.assignment && matches!(&result, Ok(exit) if exit.reason == ExitReason::Syscall) {
+        // EC=0 includes the original native HLT. Retain provisionally until
+        // Cpu classifies the instruction/profile; every other outcome discards
+        // the guard before returning to Session. No guest instruction is changed.
+        let handoff = matches!(&result, Ok(exit) if exit.reason == ExitReason::Syscall)
+            || matches!(&result, Err(super::EngineError::Trap { syndrome, .. }) if syndrome >> 26 & 63 == 0);
+        if self.assignment && handoff {
             self.budget = deadline.map(|guard| (end, guard));
         }
         result
