@@ -518,6 +518,16 @@ impl Executor {
         Ok(Event::Mailbox)
     }
     fn start(&mut self, state: &Aarch64State) -> Result<()> {
+        // Only a completed notification proves that the saved control bank is
+        // still resident. KVM preserves it across host execution, including
+        // native providers. Cold/asynchronous checkpoints restore both fields.
+        let fp_unchanged = if self.ready {
+            let saved: Mailbox = read(&self.mailbox, 0);
+            u64::from(saved.state.fpcr == state.fpcr)
+                | (u64::from(saved.state.fpsr == state.fpsr) << 1)
+        } else {
+            0
+        };
         write(
             &self.mailbox,
             0,
@@ -526,6 +536,7 @@ impl Executor {
                 transport: u64::from(self.vm.smccc),
                 context: u64::from(self.asid) << 48,
                 invalidate: std::mem::take(&mut self.invalidate),
+                fp_unchanged,
                 ..Default::default()
             },
         );
@@ -1100,6 +1111,8 @@ impl Executor {
             // The fault was handled above. An interrupt during its private
             // restore must not publish that completed notification again.
             reply.complete = 0;
+            // The page-fault handler changed mappings, not the saved FP bank.
+            reply.fp_unchanged = 3;
             reply.context = u64::from(self.asid) << 48;
             reply.invalidate = std::mem::take(&mut self.invalidate);
             write(&self.mailbox, 0, reply);
@@ -1140,6 +1153,62 @@ impl Drop for Executor {
 #[cfg(test)]
 mod hardware_checkpoints {
     use super::*;
+    #[test]
+    #[ignore = "requires real ARM64 KVM"]
+    fn completed_mailbox_skips_only_unchanged_fp_controls() {
+        use trames_memory::{parallel::Registry, Memory, Permissions};
+        let mut memory = Memory::default();
+        memory.map(0x10000, 4096, Permissions::RW).unwrap();
+        memory
+            .write_array(0x10000, 0xd4000001u32.to_le_bytes())
+            .unwrap();
+        memory
+            .write_array(0x10004, 0x17ffffffu32.to_le_bytes())
+            .unwrap();
+        memory.protect(0x10000, 4096, Permissions::RX).unwrap();
+        let mut registry = Registry::default();
+        registry.use_hardware();
+        memory.prepare_hardware().unwrap();
+        let mut view = memory.parallel_view(&mut registry).unwrap();
+        view.enable_hardware();
+        let mut e = Executor::new().unwrap();
+        let mut state = Aarch64State {
+            pc: 0x10000,
+            ..Default::default()
+        };
+        for (fpcr, fpsr, cold, expected_mask) in [
+            (0x01400000, 0x0800001f, true, 0),
+            (0x01400000, 0x0800001f, false, 3),
+            (0, 0x0800001f, false, 2),
+            (0, 0, false, 1),
+            (0x01400000, 0x0800001f, false, 0),
+            (0x01400000, 0x0800001f, true, 0),
+        ] {
+            // A cold resume models an asynchronous checkpoint. Warm translations
+            // below exclude the first mapping fault from mask observations.
+            state.fpcr = fpcr;
+            state.fpsr = fpsr;
+            if cold {
+                e.ready = false;
+            }
+            let saved = state.clone();
+            assert_eq!(
+                e.run(&mut state, &mut view, Duration::from_millis(100))
+                    .unwrap()
+                    .reason,
+                ExitReason::Syscall
+            );
+            assert_eq!((state.fpcr, state.fpsr), (fpcr, fpsr));
+            assert_eq!(state.registers, saved.registers);
+            assert_eq!(state.vectors, saved.vectors);
+            // Initial faults legitimately set both unchanged bits after mapping.
+            if saved.pc != 0x10000 {
+                let mailbox: Mailbox = read(&e.mailbox, 0);
+                assert_eq!(mailbox.fp_unchanged, expected_mask);
+            }
+        }
+    }
+
     #[test]
     #[ignore = "requires real ARM64 Linux KVM and 4KiB host pages"]
     fn virtual_counter_matches_host_across_workers_and_vm_recreation() {
@@ -1304,7 +1373,7 @@ mod hardware_checkpoints {
             ExitReason::Syscall
         );
         assert!(
-            executor.pages.get(&target).is_none(),
+            !executor.pages.contains_key(&target),
             "the far page was written through the block"
         );
         drop(view);

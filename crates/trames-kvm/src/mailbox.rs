@@ -15,6 +15,8 @@ pub(crate) struct Mailbox {
     pub context: u64,
     pub complete: u64,
     pub invalidate: u64,
+    // Bits 0/1: the stopped vCPU already owns the requested FPCR/FPSR.
+    pub fp_unchanged: u64,
 }
 const _: () = {
     assert!(std::mem::size_of::<Aarch64State>() == 816);
@@ -34,5 +36,6 @@ const _: () = {
     assert!(std::mem::offset_of!(Mailbox, context) == 848);
     assert!(std::mem::offset_of!(Mailbox, complete) == 856);
     assert!(std::mem::offset_of!(Mailbox, invalidate) == 864);
+    assert!(std::mem::offset_of!(Mailbox, fp_unchanged) == 872);
     assert!(std::mem::size_of::<Mailbox>() <= 4096);
 };
