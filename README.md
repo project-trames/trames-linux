@@ -221,9 +221,10 @@ cargo test --workspace --locked
 
 The amd64 research branch also exposes `trames_kvm::x86_64::{Cpu, Engine}` as a
 `Cpu<X86_64Abi>` implementation on Linux/amd64. It uses Runtime's monitor and
-canonical memory with the existing product storage/timer code. The session and
-normal CLI still require their ARM task interfaces; amd64 is not a distro launcher
-yet. See [amd64 backend validation](docs/validation/amd64-backend-20261204.md).
+canonical memory with the existing product storage/timer code. The shared Session
+now runs native amd64 ELF tasks, including signals, fork/clone, exec and wait.
+The normal CLI and distro/rootfs launch remain to be connected. See
+[amd64 Session validation](docs/validation/amd64-session-20261204.md).
 
 Cross-build its scoped KVM tests and original Runtime ELF fixture locally with
 `scripts/build-amd64-kvm-tests.py --out <directory> --llvm-ar <llvm-ar>`. The bundle

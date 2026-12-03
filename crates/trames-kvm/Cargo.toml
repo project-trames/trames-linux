@@ -7,7 +7,7 @@ license.workspace = true
 repository.workspace = true
 
 [features]
-guest-amd64 = ["trames-kernel/guest-amd64"]
+guest-amd64 = ["trames-kernel/guest-amd64", "trames-session/guest-amd64"]
 
 [dependencies]
 trames-execution.workspace = true
@@ -37,6 +37,13 @@ trames-vulkan.workspace = true
 [target.'cfg(all(target_os = "linux", target_arch = "x86_64"))'.dev-dependencies]
 trames-linux-abi.workspace = true
 trames-elf.workspace = true
+trames-session.workspace = true
+trames-vfs.workspace = true
+
+[[example]]
+name = "amd64-session"
+path = "examples/amd64-session.rs"
+required-features = ["guest-amd64"]
 
 [[example]]
 name = "amd64-runtime"

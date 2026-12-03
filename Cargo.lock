@@ -1032,6 +1032,8 @@ dependencies = [
  "trames-kernel",
  "trames-linux",
  "trames-memory",
+ "trames-session",
+ "trames-vfs",
  "trames-vulkan",
  "trames-x86_64",
 ]
