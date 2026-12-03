@@ -12,10 +12,9 @@ fn main() {
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     use trames_session::{MemoryLimits, Runtime, RuntimeOptions};
     let arguments: Vec<_> = std::env::args().skip(1).collect();
-    assert_eq!(
-        arguments.len(),
-        2,
-        "usage: amd64-session MAIN.elf CHILD.elf"
+    assert!(
+        (2..=3).contains(&arguments.len()),
+        "usage: amd64-session MAIN.elf CHILD.elf [LIBC.elf]"
     );
     let main = std::fs::read(&arguments[0])?;
     let child = std::fs::read(&arguments[1])?;
@@ -47,5 +46,34 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     assert_eq!(exit.code, 0);
     assert_eq!(stdout, b"child-exec\nsession-amd64 ok\n");
     println!("{{\"hardware_executed\":true,\"production_session\":true,\"tls\":true,\"vdso\":true,\"signals\":true,\"fork_exec_wait\":true,\"clone_tls_tid\":true,\"seccomp_native_entry\":true}}");
+    if let Some(path) = arguments.get(2) {
+        let image = std::fs::read(path)?;
+        let mut runtime = Runtime::<trames_kvm::x86_64::Cpu>::load_with_options(
+            &image,
+            &["/libc-test".into()],
+            &[],
+            trames_vfs::Vfs::default(),
+            RuntimeOptions {
+                memory_limits: MemoryLimits {
+                    per_process: 32 << 20,
+                    total: 128 << 20,
+                },
+                ..Default::default()
+            },
+        )?;
+        runtime.cpu_count = 2;
+        runtime.linux.trace = std::env::var_os("TRAMES_SYSCALL_TRACE").is_some();
+        let mut output = trames_linux_abi::CapturedOutput::default();
+        let exit = runtime.run(&mut output, u64::MAX)?;
+        eprintln!(
+            "libc exit={exit:?}, stdout={:?}, stderr={:?}, syscalls={}",
+            output.stdout.snapshot(),
+            output.stderr.snapshot(),
+            runtime.metrics.syscalls
+        );
+        assert_eq!(exit.code, 0);
+        assert_eq!(output.stdout.snapshot(), b"libc-amd64 ok\n");
+        println!("{{\"native_musl\":true,\"pthread_tls\":true,\"pipe_readv_writev\":true,\"join\":true,\"file_stat\":true,\"mmap_mprotect\":true}}");
+    }
     Ok(())
 }

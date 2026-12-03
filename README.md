@@ -225,6 +225,9 @@ canonical memory with the existing product storage/timer code. The shared Sessio
 now runs native amd64 ELF tasks, including signals, fork/clone, exec and wait.
 The normal CLI and distro/rootfs launch remain to be connected. See
 [amd64 Session validation](docs/validation/amd64-session-20261204.md).
+The scoped bundle also exercises a real static musl program with pthread TLS,
+blocking vector pipe I/O, join, native stat/seccomp and memory mappings; see
+[musl acceptance](docs/validation/amd64-libc-20261204.md).
 
 Cross-build its scoped KVM tests and original Runtime ELF fixture locally with
 `scripts/build-amd64-kvm-tests.py --out <directory> --llvm-ar <llvm-ar>`. The bundle
