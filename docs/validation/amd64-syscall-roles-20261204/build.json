@@ -1,0 +1,11 @@
+{
+  "target": "x86_64-unknown-linux-musl",
+  "built_on": "aarch64-apple-darwin",
+  "runtime_commit": "518d825c97093127a82ec3a2b2c37defad971ac0",
+  "sha256": {
+    "kvm-tests": "e1f2eb1dd2516271b63924464f8f198bc005a443cf8092a6f459d3d0be20f320",
+    "run-tests.sh": "a7c28d4b943b360ff71d747b18514597467bb350f536cf6f9d01751b6a17b380",
+    "amd64-runtime": "662641dbd789462e9b56239df03e35c8bdc657204a4728ee4b91b1657a89f019",
+    "runtime-user.elf": "cc2694884190a1b0f39db7b70984a7dd8bc442504f37950cc5e2e9290c65555e"
+  }
+}

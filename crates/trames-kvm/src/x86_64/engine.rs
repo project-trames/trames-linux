@@ -334,7 +334,12 @@ impl Executor {
         quantum: Duration,
     ) -> Outcome {
         self.wait = None;
-        let logical_fault = (state.trap, state.error_code, state.fault_address);
+        let logical_fault = (
+            state.trap,
+            state.error_code,
+            state.fault_address,
+            state.orig_rax,
+        );
         let result = (|| -> std::result::Result<Outcome, Fault> {
             let now = Instant::now();
             let mut end = now + quantum;
@@ -437,8 +442,14 @@ impl Executor {
                         // Only shadow mapping misses are repaired here. Original
                         // Memory admission decides COW/waits and permanent faults.
                         self.map_page(memory, address, access, state)?;
-                        // A repaired shadow #PF must not become Linux last trap.
-                        (state.trap, state.error_code, state.fault_address) = logical_fault;
+                        // A repaired shadow #PF is internal to entry: retain
+                        // the task's accepted syscall and Linux last trap.
+                        (
+                            state.trap,
+                            state.error_code,
+                            state.fault_address,
+                            state.orig_rax,
+                        ) = logical_fault;
                     }
                     Some(Exception::Signal(fault)) => {
                         return Err(Fault::Exception(X86_64Exception {

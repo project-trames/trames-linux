@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Movable amd64 task state; all host handles remain on the original worker.
 use trames_engine::{CpuFault, DecodeStats, SliceOutcome};
-use trames_execution::{X86_64Abi, X86_64Features, X86_64UserState};
+use trames_execution::{
+    X86_64Abi, X86_64Features, X86_64RegisterFile, X86_64Registers, X86_64UserState,
+};
 use trames_memory::{
     parallel::{Registry, View},
     Memory, MemoryError,
@@ -11,6 +13,24 @@ type Outcome = SliceOutcome<X86_64Abi>;
 #[derive(Clone, Default)]
 pub struct Cpu {
     pub state: X86_64UserState,
+}
+impl X86_64RegisterFile for Cpu {
+    #[inline(always)]
+    fn general_registers(&self) -> &X86_64Registers {
+        &self.state.regs
+    }
+    #[inline(always)]
+    fn general_registers_mut(&mut self) -> &mut X86_64Registers {
+        &mut self.state.regs
+    }
+    #[inline(always)]
+    fn original_syscall(&self) -> u64 {
+        self.state.orig_rax
+    }
+    #[inline(always)]
+    fn set_original_syscall(&mut self, number: u64) {
+        self.state.orig_rax = number;
+    }
 }
 #[derive(Default)]
 pub struct Engine {

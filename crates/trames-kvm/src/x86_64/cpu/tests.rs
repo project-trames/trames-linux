@@ -2,6 +2,7 @@
 use super::*;
 use std::time::{Duration, Instant};
 use trames_engine::Cpu as _;
+use trames_execution::SyscallRegisters;
 use trames_memory::{Access, Permissions};
 const CODE: u64 = 0x400000;
 const DATA: u64 = 0x1_0000_0000;
@@ -33,6 +34,8 @@ fn cpu_trait_uses_canonical_memory_cow_and_permissions() {
     let mut parent = memory(&code);
     parent.write_array(DATA, 41u64.to_le_bytes()).unwrap();
     let mut cpu = Cpu::new(CODE, 0x7fff_ffff_e000);
+    fn native_task<C: trames_engine::X86_64Cpu>(_: &C) {}
+    native_task(&cpu);
     cpu.state.fs_base = DATA + 0x100;
     cpu.state.gs_base = DATA + 0x200;
     cpu.state.trap = 3;
@@ -44,9 +47,12 @@ fn cpu_trait_uses_canonical_memory_cow_and_permissions() {
         Outcome::Syscall { .. }
     ));
     assert_eq!(parent.read_array::<8>(DATA).unwrap(), 42u64.to_le_bytes());
+    assert_eq!(cpu.syscall_number(), 39);
+    cpu.set_syscall_result(1234);
+    assert_eq!((cpu.syscall_number(), cpu.syscall_result()), (39, 1234));
     assert_eq!(
         (cpu.state.regs.rip, cpu.state.regs.rbx, cpu.state.regs.rax),
-        (CODE + 22, DATA, 39)
+        (CODE + 22, DATA, 1234)
     );
     assert_eq!(
         (
@@ -64,6 +70,11 @@ fn cpu_trait_uses_canonical_memory_cow_and_permissions() {
     assert!(engine.mapped_bytes() >= 8192 && engine.ram_slots() >= 1);
     assert!(
         matches!(event(&mut cpu,&mut engine,&mut parent),Outcome::Fault(Fault::Exception(e)) if e.vector==6 && e.signal==4)
+    );
+    assert_eq!(
+        cpu.state.orig_rax,
+        u64::MAX,
+        "user exception is not a syscall entry"
     );
     let mut child = parent.try_fork_for(8).unwrap();
     let mut child_cpu = cpu.clone();
@@ -107,6 +118,7 @@ fn cpu_trait_uses_canonical_memory_cow_and_permissions() {
 fn public_cpu_interrupts_uncooperative_code_and_retires_handles() {
     let mut memory = memory(&[0x49, 0xff, 0xc4, 0xeb, 0xfb]); // inc r12; jmp
     let mut cpu = Cpu::new(CODE, 0x7fff_ffff_e000);
+    cpu.state.orig_rax = 39;
     let mut engine = Engine::default();
     let interrupt = Cpu::begin_execution(&mut engine).unwrap().unwrap();
     let mut registry = Registry::default();
@@ -129,6 +141,11 @@ fn public_cpu_interrupts_uncooperative_code_and_retires_handles() {
     });
     assert!(begin.elapsed() < Duration::from_secs(1));
     assert!(cpu.state.regs.r12 > 0, "actual hardware loop ran");
+    assert_eq!(
+        cpu.state.orig_rax,
+        u64::MAX,
+        "live user interrupt clears old syscall identity"
+    );
     let count = cpu.state.regs.r12;
     Cpu::finish_execution(&mut engine);
     assert!(matches!(

@@ -473,6 +473,7 @@ impl Machine {
             (0x80a8, state.regs.rip),
             (0x80b0, state.fault_address),
             (0x80b8, state.trap),
+            (0x80c8, state.orig_rax),
         ] {
             self.write(at, value);
         }
@@ -549,6 +550,11 @@ impl Machine {
         }
         Ok(X86_64UserState {
             regs,
+            orig_rax: if location == Location::User {
+                u64::MAX
+            } else {
+                self.read(0x80c8)
+            },
             fp,
             fs_base: special.fs.base,
             gs_base: special.gs.base,
