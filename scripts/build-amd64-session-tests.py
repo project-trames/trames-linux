@@ -16,7 +16,9 @@ parser.add_argument('--llvm-ar', type=Path, required=True)
 parser.add_argument('--musl-include', type=Path, required=True)
 parser.add_argument('--musl-lib', type=Path, required=True,
                     help='musl compatibility archives, including empty libdl.a')
-parser.add_argument('--uring-only', action='store_true', help='build only the native/Session io_uring comparison')
+mode = parser.add_mutually_exclusive_group()
+mode.add_argument('--uring-only', action='store_true', help='build only the native/Session io_uring comparison')
+mode.add_argument('--mmsg-only', action='store_true', help='build only the native/Session message batch comparison')
 parser.add_argument('--linux-headers', type=Path, help='Linux UAPI include root, used after musl headers')
 parser.add_argument('--linux-asm-headers', type=Path, help='target asm UAPI include root, used after musl headers')
 args = parser.parse_args()
@@ -65,7 +67,11 @@ def build_c(source, name, extra=()):
                     musl / 'crt1.o', musl / 'crti.o', obj, '-L' + str(musl), '-lc',
                     musl / 'crtn.o', '-o', bundle / (name + '.elf')], check=True)
 
-if args.uring_only:
+if args.mmsg_only:
+    build_c('amd64-session-mmsg.c', 'session-mmsg')
+    commands = './session-mmsg.elf\n./amd64-session --mmsg-only session-mmsg.elf\n'
+    names = ['amd64-session', 'session-mmsg.elf', 'run-tests.sh']
+elif args.uring_only:
     build_c('amd64-session-uring.c', 'session-uring', [
         '-idirafter', str(args.linux_headers.resolve()),
         '-idirafter', str(args.linux_asm_headers.resolve())])
@@ -97,6 +103,7 @@ checksums = {name: hashlib.sha256((bundle / name).read_bytes()).hexdigest() for 
     'built_on': host, 'guest_task_profile': 'amd64', 'production_session': True,
     'musl_archive_sha256': hashlib.sha256((musl / 'libc.a').read_bytes()).hexdigest(),
     'uring_only': args.uring_only,
+    'mmsg_only': args.mmsg_only,
     'linux_io_uring_header_sha256': hashlib.sha256((args.linux_headers / 'linux/io_uring.h').read_bytes()).hexdigest() if args.uring_only else None,
     'runtime_commit': subprocess.check_output(['git', '-C', 'runtime', 'rev-parse', 'HEAD'],
         cwd=root, text=True).strip(), 'sha256': checksums}, indent=2) + '\n')

@@ -12,18 +12,27 @@ fn main() {
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     use trames_session::{MemoryLimits, Runtime, RuntimeOptions};
     let arguments: Vec<_> = std::env::args().skip(1).collect();
-    if arguments.first().map(String::as_str) == Some("--uring-only") {
+    let fixture = match arguments.first().map(String::as_str) {
+        Some("--uring-only") => Some("uring"),
+        Some("--mmsg-only") => Some("mmsg"),
+        _ => None,
+    };
+    if let Some(fixture) = fixture {
         assert_eq!(
             arguments.len(),
             2,
-            "usage: amd64-session --uring-only URING.elf"
+            "usage: amd64-session --{fixture}-only FIXTURE.elf"
         );
         let image = std::fs::read(&arguments[1])?;
+        let mut vfs = trames_vfs::Vfs::default();
+        if fixture == "mmsg" {
+            vfs.configure_network(trames_vfs::NetworkMode::Loopback)?;
+        }
         let mut runtime = Runtime::<trames_kvm::x86_64::Cpu>::load_with_options(
             &image,
-            &["/uring-test".into()],
+            &[format!("/{fixture}-test")],
             &[],
-            trames_vfs::Vfs::default(),
+            vfs,
             RuntimeOptions {
                 memory_limits: MemoryLimits {
                     per_process: 32 << 20,
@@ -37,15 +46,22 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let mut output = trames_linux_abi::CapturedOutput::default();
         let exit = runtime.run(&mut output, u64::MAX)?;
         eprintln!(
-            "uring exit={exit:?}, stdout={:?}, stderr={:?}, syscalls={}",
+            "{fixture} exit={exit:?}, stdout={:?}, stderr={:?}, syscalls={}",
             output.stdout.snapshot(),
             output.stderr.snapshot(),
             runtime.metrics.syscalls
         );
         assert_eq!(exit.code, 0);
-        assert_eq!(output.stdout.snapshot(), b"uring-amd64 ok\n");
+        assert_eq!(
+            output.stdout.snapshot(),
+            format!("{fixture}-amd64 ok\n").as_bytes()
+        );
         assert!(output.stderr.snapshot().is_empty());
-        println!("{{\"hardware_executed\":true,\"production_session\":true,\"io_uring\":true,\"registered_resources\":true,\"pipe_wakeup\":true,\"epoll_eventfd\":true,\"timeouts\":true,\"seccomp_native_entry\":true}}");
+        if fixture == "uring" {
+            println!("{{\"hardware_executed\":true,\"production_session\":true,\"io_uring\":true,\"registered_resources\":true,\"pipe_wakeup\":true,\"epoll_eventfd\":true,\"timeouts\":true,\"seccomp_native_entry\":true}}");
+        } else {
+            println!("{{\"hardware_executed\":true,\"production_session\":true,\"mmsg\":true,\"unix_rights\":true,\"udp_loopback\":true,\"thread_wakeup\":true,\"partial_fault\":true,\"seccomp_native_entry\":true}}");
+        }
         return Ok(());
     }
     assert!(
