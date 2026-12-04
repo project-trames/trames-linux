@@ -1,0 +1,130 @@
+[
+  {
+    "case": "before",
+    "argv": [
+      "env",
+      "inspect",
+      "native"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "memory",
+    "argv": [
+      "-e",
+      "native",
+      "config",
+      "set",
+      "resources.memory",
+      "512MiB"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "start",
+    "argv": [
+      "env",
+      "start",
+      "native"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "systemd-install",
+    "argv": [
+      "-e",
+      "native",
+      "exec",
+      "--setenv",
+      "DEBIAN_FRONTEND=noninteractive",
+      "--setenv",
+      "LC_ALL=C",
+      "--",
+      "/usr/bin/apt-get",
+      "-y",
+      "--no-install-recommends",
+      "--no-remove",
+      "-o",
+      "Dpkg::Use-Pty=0",
+      "-o",
+      "Acquire::Retries=0",
+      "-o",
+      "Acquire::http::Timeout=15",
+      "install",
+      "systemd",
+      "systemd-sysv",
+      "dbus"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "systemd-dpkg-audit",
+    "argv": [
+      "-e",
+      "native",
+      "exec",
+      "--setenv",
+      "DEBIAN_FRONTEND=noninteractive",
+      "--setenv",
+      "LC_ALL=C",
+      "--",
+      "/usr/bin/dpkg",
+      "--audit"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "systemd-package-status",
+    "argv": [
+      "-e",
+      "native",
+      "exec",
+      "--setenv",
+      "DEBIAN_FRONTEND=noninteractive",
+      "--setenv",
+      "LC_ALL=C",
+      "--",
+      "/usr/bin/dpkg-query",
+      "-W",
+      "-f=${db:Status-Status}\n",
+      "systemd",
+      "systemd-sysv",
+      "dbus"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "systemd-version",
+    "argv": [
+      "-e",
+      "native",
+      "exec",
+      "--setenv",
+      "DEBIAN_FRONTEND=noninteractive",
+      "--setenv",
+      "LC_ALL=C",
+      "--",
+      "/usr/bin/systemctl",
+      "--version"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "stop",
+    "argv": [
+      "env",
+      "stop",
+      "native"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "stopped",
+    "argv": [
+      "env",
+      "inspect",
+      "native"
+    ],
+    "exit": 0
+  }
+]

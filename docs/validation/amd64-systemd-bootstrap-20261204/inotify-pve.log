@@ -1,0 +1,13 @@
+Running as unit: trames-amd64-inotify-20261204-01.service
+amd64-session: OK
+session-inotify.elf: OK
+run-tests.sh: OK
+inotify-amd64 ok
+{"hardware_executed":true,"production_session":true,"inotify":true,"watch_lifecycle":true}
+inotify exit=Exit { code: 0, instructions: 0 }, stdout=[105, 110, 111, 116, 105, 102, 121, 45, 97, 109, 100, 54, 52, 32, 111, 107, 10], stderr=[], syscalls=27
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 297ms
+CPU time consumed: 269ms
+Memory peak: 4.6M (swap: 0B)
+running

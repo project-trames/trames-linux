@@ -21,6 +21,8 @@ mode.add_argument('--uring-only', action='store_true', help='build only the nati
 mode.add_argument('--mmsg-only', action='store_true', help='build only the native/Session message batch comparison')
 mode.add_argument('--udp-errors-only', action='store_true', help='build native/Session UDP error queue comparison')
 mode.add_argument('--memory-queries-only', action='store_true', help='build native/Session memory advice, residency and writeback comparison')
+mode.add_argument('--inotify-only', action='store_true', help='build native/Session inotify event comparison')
+mode.add_argument('--system-info-only', action='store_true', help='build native/Session system statistics and UTS comparison')
 mode.add_argument('--statfs-only', action='store_true', help='build native/Session filesystem statistics comparison')
 mode.add_argument('--locks-only', action='store_true', help='build only the native/Session record lock comparison')
 parser.add_argument('--linux-headers', type=Path, help='Linux UAPI include root, used after musl headers')
@@ -71,7 +73,15 @@ def build_c(source, name, extra=()):
                     musl / 'crt1.o', musl / 'crti.o', obj, '-L' + str(musl), '-lc',
                     musl / 'crtn.o', '-o', bundle / (name + '.elf')], check=True)
 
-if args.memory_queries_only:
+if args.inotify_only:
+    build_c('amd64-session-inotify.c', 'session-inotify')
+    commands = 'mkdir -p native-work\n(cd native-work && ../session-inotify.elf)\n./amd64-session --inotify-only session-inotify.elf\n'
+    names = ['amd64-session', 'session-inotify.elf', 'run-tests.sh']
+elif args.system_info_only:
+    build_c('amd64-session-system-info.c', 'session-system-info')
+    commands = './session-system-info.elf\n./amd64-session --system-info-only session-system-info.elf\n'
+    names = ['amd64-session', 'session-system-info.elf', 'run-tests.sh']
+elif args.memory_queries_only:
     build_c('amd64-session-memory-queries.c', 'session-memory-queries')
     commands = '''mkdir -p native-work
 (cd native-work && ../session-memory-queries.elf)
@@ -133,6 +143,8 @@ checksums = {name: hashlib.sha256((bundle / name).read_bytes()).hexdigest() for 
 (out / 'build.json').write_text(json.dumps({'target': 'x86_64-unknown-linux-musl',
     'built_on': host, 'guest_task_profile': 'amd64', 'production_session': True,
     'musl_archive_sha256': hashlib.sha256((musl / 'libc.a').read_bytes()).hexdigest(),
+    'inotify_only': args.inotify_only,
+    'system_info_only': args.system_info_only,
     'uring_only': args.uring_only,
     'mmsg_only': args.mmsg_only,
     'locks_only': args.locks_only,

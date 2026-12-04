@@ -1,0 +1,22 @@
+Running as unit: trames-amd64-systemd-install-20261204-01.service
+Application records: /var/tmp/trames-amd64-apps-20261204/systemd-install/systemd-install-lg89__68
+before exit= 0
+memory exit= 0
+start exit= 0
+systemd-install exit= 0
+systemd-dpkg-audit exit= 0
+systemd-package-status exit= 0
+systemd-version exit= 0
+stop exit= 0
+stopped exit= 0
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 5min 2.667s
+CPU time consumed: 5min 1.132s
+Memory peak: 336.2M (swap: 0B)
+running
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6574         372          84        1194        1200
+Swap:           7771         722        7049
+some avg10=0.00 avg60=0.00 avg300=0.00 total=5323583
+full avg10=0.00 avg60=0.00 avg300=0.00 total=4737829

@@ -1,0 +1,12 @@
+[!p]104[?7hsystemd 257.13-1~deb13u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+Detected virtualization container-other.
+Detected architecture x86-64.
+
+[0;1;39mWelcome to [0m[1mDebian GNU/Linux 13 (trixie)[0m[0;1;39m![0m
+
+[0;1;38:5:185mFailed to set hostname to <debuerreotype>: Function not implemented[0m
+[0;1;38:5:185mFailed to open netlink, ignoring: Protocol not available[0m
+[0;1;31mAssertion 'sc > 0' failed at src/basic/limits-util.c:28, function physical_memory(). Aborting.[0m
+[0;1;31mCaught <ABRT>, from our own process.[0m
+[0;1;31mCaught <ABRT>, core dump failed (child 7, code=killed, status=6/ABRT).[0m
+[0;1;31mExiting PID 1...[0m

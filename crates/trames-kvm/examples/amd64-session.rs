@@ -16,6 +16,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some("--uring-only") => Some("uring"),
         Some("--mmsg-only") => Some("mmsg"),
         Some("--locks-only") => Some("locks"),
+        Some("--inotify-only") => Some("inotify"),
+        Some("--system-info-only") => Some("system-info"),
         Some("--statfs-only") => Some("statfs"),
         Some("--memory-queries-only") => Some("memory-queries"),
         Some("--udp-errors-only") => Some("udp-errors"),
@@ -69,6 +71,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"mmsg\":true,\"unix_rights\":true,\"udp_loopback\":true,\"thread_wakeup\":true,\"partial_fault\":true,\"seccomp_native_entry\":true}}");
         } else if fixture == "memory-queries" {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"msync\":true,\"mincore\":true,\"madvise\":true,\"cow_writeback\":true}}");
+        } else if fixture == "inotify" {
+            println!("{{\"hardware_executed\":true,\"production_session\":true,\"inotify\":true,\"watch_lifecycle\":true}}");
+        } else if fixture == "system-info" {
+            println!("{{\"hardware_executed\":true,\"production_session\":true,\"sysinfo\":true,\"uts_namespace\":true}}");
         } else if fixture == "statfs" {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"lp64_statfs\":true,\"libc_statvfs\":true}}");
         } else if fixture == "udp-errors" {

@@ -1,0 +1,23 @@
+{
+  "target": "x86_64-unknown-linux-musl",
+  "built_on": "aarch64-apple-darwin",
+  "purpose": "normal CLI apt and application acceptance",
+  "runtime_commit": "af34d37e0a782ef9afefa474a5f772e885a35a42",
+  "sha256": {
+    "trames": "69933c9ac6b535065ebf1800c601496fb81ce32bd360769f9afd00dcbaf028c5",
+    "validate-amd64-apps.py": "b07a41c8b626b9a94697f4923e1afdaf53edb55f43083fbf3f42ec61dd55c591",
+    "amd64-python.py": "33712f09ca5efea6a70106b7ab63043913dd7ba9720d2916e75e50878354160b",
+    "amd64-node.js": "d86a3270466ead8ac85e69a04aa9901b8464664dc87653dd3fcf9f9008f9b734"
+  },
+  "fixture_source_sha256": {
+    "scripts/validate-amd64-apps.py": "b07a41c8b626b9a94697f4923e1afdaf53edb55f43083fbf3f42ec61dd55c591",
+    "scripts/amd64-systemd-service.sh": "11fc4a6a6ca3baab32313ec253fcb8383c7540479eecff16e7d6c1e868953883",
+    "crates/trames-kvm/tests/amd64-session-system-info.c": "7c5fd3ee475cab2510e13207bedf7ccebc80d061eb834a67afa9ff09de0866d4",
+    "crates/trames-kvm/tests/amd64-session-inotify.c": "c00f20faa0753678a6806cc795463dc0a676efa1e54894368b5cc72f7932a784",
+    "scripts/build-amd64-session-tests.py": "e45f3440426e43ee5e9f6072f5d78c35c63c636d79a3697e8f8caa4c54d91ef3",
+    "crates/trames-kvm/examples/amd64-session.rs": "e8430e16bf6ad9b3ffea8c67946aaeacdddbab7f398006e3f1cce83cadfe76fb",
+    "crates/trames-linux-app/src/foreground.rs": "02dcc82a8292b87c9beadd03d8278c3d7941ef01da1a63a4338221c3277c814c"
+  },
+  "remote_cli_and_driver_hashes_verified": true,
+  "systemd_complete": false
+}
