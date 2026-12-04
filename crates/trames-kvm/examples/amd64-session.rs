@@ -16,6 +16,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some("--uring-only") => Some("uring"),
         Some("--mmsg-only") => Some("mmsg"),
         Some("--locks-only") => Some("locks"),
+        Some("--udp-errors-only") => Some("udp-errors"),
         _ => None,
     };
     if let Some(fixture) = fixture {
@@ -26,7 +27,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         );
         let image = std::fs::read(&arguments[1])?;
         let mut vfs = trames_vfs::Vfs::default();
-        if fixture == "mmsg" {
+        if matches!(fixture, "mmsg" | "udp-errors") {
             vfs.configure_network(trames_vfs::NetworkMode::Loopback)?;
         }
         let mut runtime = Runtime::<trames_kvm::x86_64::Cpu>::load_with_options(
@@ -64,6 +65,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"io_uring\":true,\"registered_resources\":true,\"pipe_wakeup\":true,\"epoll_eventfd\":true,\"timeouts\":true,\"seccomp_native_entry\":true}}");
         } else if fixture == "mmsg" {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"mmsg\":true,\"unix_rights\":true,\"udp_loopback\":true,\"thread_wakeup\":true,\"partial_fault\":true,\"seccomp_native_entry\":true}}");
+        } else if fixture == "udp-errors" {
+            println!("{{\"hardware_executed\":true,\"production_session\":true,\"udp_error_queue\":true,\"original_datagram_preserved\":true}}");
         } else {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"record_locks\":true,\"posix_fork_wait\":true,\"ofd_thread_wait\":true,\"seccomp_native_entry\":true,\"cpus\":{}}}", runtime.cpu_count);
         }

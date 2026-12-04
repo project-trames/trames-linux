@@ -1,0 +1,18 @@
+{
+  "target": "x86_64-unknown-linux-musl",
+  "built_on": "aarch64-apple-darwin",
+  "guest_task_profile": "amd64",
+  "production_session": true,
+  "musl_archive_sha256": "e699c64b0c6b427d89ad5bf767bf78beb30c19930c5dedff635951636e8f9f70",
+  "uring_only": false,
+  "mmsg_only": false,
+  "locks_only": false,
+  "udp_errors_only": true,
+  "linux_io_uring_header_sha256": null,
+  "runtime_commit": "6f0896ab57d0ac234ac97413220901cf0998887d",
+  "sha256": {
+    "amd64-session": "9e8e0f9a278feb9fb93d1816bc217c70bc65cef90a2f40a96924339480fdb7a2",
+    "session-udp-errors.elf": "c22d349b99d8c38439685e0673a27d9c7810bece38d193c3f3db1756b363ee80",
+    "run-tests.sh": "6d75bc330750a40b0d599efc6480597bbd2193428b28211004d4c79fb2ea62eb"
+  }
+}

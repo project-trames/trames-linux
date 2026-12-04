@@ -19,6 +19,7 @@ parser.add_argument('--musl-lib', type=Path, required=True,
 mode = parser.add_mutually_exclusive_group()
 mode.add_argument('--uring-only', action='store_true', help='build only the native/Session io_uring comparison')
 mode.add_argument('--mmsg-only', action='store_true', help='build only the native/Session message batch comparison')
+mode.add_argument('--udp-errors-only', action='store_true', help='build native/Session UDP error queue comparison')
 mode.add_argument('--locks-only', action='store_true', help='build only the native/Session record lock comparison')
 parser.add_argument('--linux-headers', type=Path, help='Linux UAPI include root, used after musl headers')
 parser.add_argument('--linux-asm-headers', type=Path, help='target asm UAPI include root, used after musl headers')
@@ -68,7 +69,11 @@ def build_c(source, name, extra=()):
                     musl / 'crt1.o', musl / 'crti.o', obj, '-L' + str(musl), '-lc',
                     musl / 'crtn.o', '-o', bundle / (name + '.elf')], check=True)
 
-if args.locks_only:
+if args.udp_errors_only:
+    build_c('amd64-session-udp-errors.c', 'session-udp-errors')
+    commands = './session-udp-errors.elf\n./amd64-session --udp-errors-only session-udp-errors.elf\n'
+    names = ['amd64-session', 'session-udp-errors.elf', 'run-tests.sh']
+elif args.locks_only:
     build_c('amd64-session-locks.c', 'session-locks')
     commands = '''mkdir -p native-work
 (cd native-work && ../session-locks.elf)
@@ -115,6 +120,7 @@ checksums = {name: hashlib.sha256((bundle / name).read_bytes()).hexdigest() for 
     'uring_only': args.uring_only,
     'mmsg_only': args.mmsg_only,
     'locks_only': args.locks_only,
+    'udp_errors_only': args.udp_errors_only,
     'linux_io_uring_header_sha256': hashlib.sha256((args.linux_headers / 'linux/io_uring.h').read_bytes()).hexdigest() if args.uring_only else None,
     'runtime_commit': subprocess.check_output(['git', '-C', 'runtime', 'rev-parse', 'HEAD'],
         cwd=root, text=True).strip(), 'sha256': checksums}, indent=2) + '\n')
