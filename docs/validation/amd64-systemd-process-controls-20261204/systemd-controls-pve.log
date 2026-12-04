@@ -1,0 +1,127 @@
+733eab7e603f9fd66e17e4f673fcf1bff39d8bb5b445398a3cf4e60f76aafa48  /var/tmp/trames-amd64-apps-20261204/trames-controls
+31f1d9965aa779f8017ea92ff6ede4e7359920dcd5af1b32ff8d939ca6e1a399  /var/tmp/trames-amd64-apps-20261204/systemd-debug.py
+Running as unit: trames-amd64-systemd-controls-20261204.service
+Application records: /var/tmp/trames-amd64-apps-20261204/systemd-debug/systemd-8uki_uoh
+before exit= 0
+memory exit= 0
+systemd-mode exit= 0
+start exit= 0
+systemd-service exit= timeout
+systemd-logs exit= 0
+stop exit= 0
+stopped exit= 0
+restore-shell-mode exit= 0
+Traceback (most recent call last):
+  File "/var/tmp/trames-amd64-apps-20261204/validate-amd64-apps.py", line 94, in <module>
+    output = run('systemd-service', *prefix, '/bin/sh', '-ec', script, timeout=240)
+  File "/var/tmp/trames-amd64-apps-20261204/validate-amd64-apps.py", line 49, in run
+    assert code == 0, (label, stdout[-4096:].decode(errors='replace'), stderr[-4096:].decode(errors='replace'))
+           ^^^^^^^^^
+AssertionError: ('systemd-service', '', '')
+{
+  "config": {
+    "boot": {
+      "mode": "shell"
+    },
+    "components": {
+      "audio": false,
+      "audio_input": false,
+      "thunking": "auto",
+      "vaapi": "auto",
+      "vulkan": "auto"
+    },
+    "display": {
+      "windows": true
+    },
+    "environment": {
+      "name": "native",
+      "type": "linux",
+      "uuid": "f8452685-7298-49da-9f2a-3ed45dbd3111"
+    },
+    "flags": {
+      "interpreter_cached_extensions": true,
+      "interpreter_cooperative": true,
+      "interpreter_data_tlb": true,
+      "interpreter_fusion": true,
+      "jit_cooperative": true,
+      "jit_index_spans": true,
+      "jit_loop_alignment": true,
+      "jit_memory_groups": true,
+      "jit_regions": true,
+      "jit_shared_batches": true,
+      "jit_shared_memory": true,
+      "jit_stats": false,
+      "native_stub_fusion": true
+    },
+    "image": {
+      "distribution": "debian",
+      "sha256": "40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+      "source": null
+    },
+    "interop": {
+      "clipboard": {
+        "enabled": true
+      },
+      "files": {
+        "enabled": true
+      },
+      "host_cli": {
+        "enabled": true
+      },
+      "host_exec": {
+        "enabled": true
+      },
+      "host_ui": {
+        "enabled": true
+      },
+      "mounts": {
+        "enabled": true
+      },
+      "ports": {
+        "enabled": true
+      }
+    },
+    "kernel": {
+      "sysctl": {}
+    },
+    "mounts": [],
+    "network": {
+      "bridge": null,
+      "mode": "host",
+      "publish": []
+    },
+    "resources": {
+      "cpus": 1,
+      "memory": "512MiB",
+      "memory_limit": null
+    },
+    "session": {
+      "cwd": "",
+      "shell": [],
+      "user": "root"
+    },
+    "version": 1
+  },
+  "directory": "/var/tmp/trames-amd64-debian-cli-20261204-001/bundle/cli-work-btbn02j5/registry/environments/f8452685-7298-49da-9f2a-3ed45dbd3111",
+  "distribution": "debian",
+  "error": null,
+  "last_exit": {
+    "code": 0,
+    "error": null
+  },
+  "name": "native",
+  "running": false,
+  "service": {
+    "enabled": false,
+    "installed": false,
+    "path": "/root/.config/systemd/user/trames-f8452685-7298-49da-9f2a-3ed45dbd3111-4f0e86c00ef3.service",
+    "unit": "trames-f8452685-7298-49da-9f2a-3ed45dbd3111-4f0e86c00ef3.service"
+  },
+  "state": "stopped",
+  "uuid": "f8452685-7298-49da-9f2a-3ed45dbd3111"
+}
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 4min 28.492s
+CPU time consumed: 4min 27.585s
+Memory peak: 153.4M (swap: 0B)

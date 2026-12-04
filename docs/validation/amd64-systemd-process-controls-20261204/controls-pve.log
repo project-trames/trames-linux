@@ -1,0 +1,21 @@
+Running as unit: trames-amd64-controls-20261204.service
+amd64-session: OK
+session-personality.elf: OK
+session-power.elf: OK
+run-tests.sh: OK
+personality-amd64 ok
+{"hardware_executed":true,"production_session":true,"personality":true,"seccomp_native_entry":true}
+personality exit=Exit { code: 0, instructions: 0 }, stdout=[112, 101, 114, 115, 111, 110, 97, 108, 105, 116, 121, 45, 97, 109, 100, 54, 52, 32, 111, 107, 10], stderr=[], syscalls=29
+{"hardware_executed":true,"production_session":true,"guest_power_control":"halt","host_power_api":false}
+halt exit=Exit { code: 0, instructions: 0 }, stdout=[104, 97, 108, 116, 45, 97, 109, 100, 54, 52, 32, 111, 107, 10], stderr=[], syscalls=33
+{"hardware_executed":true,"production_session":true,"guest_power_control":"poweroff","host_power_api":false}
+poweroff exit=Exit { code: 0, instructions: 0 }, stdout=[112, 111, 119, 101, 114, 111, 102, 102, 45, 97, 109, 100, 54, 52, 32, 111, 107, 10], stderr=[], syscalls=33
+{"hardware_executed":true,"production_session":true,"guest_power_control":"halt","host_power_api":false}
+halt exit=Exit { code: 0, instructions: 0 }, stdout=[104, 97, 108, 116, 45, 97, 109, 100, 54, 52, 32, 111, 107, 10], stderr=[], syscalls=33
+{"hardware_executed":true,"production_session":true,"guest_power_control":"poweroff","host_power_api":false}
+poweroff exit=Exit { code: 0, instructions: 0 }, stdout=[112, 111, 119, 101, 114, 111, 102, 102, 45, 97, 109, 100, 54, 52, 32, 111, 107, 10], stderr=[], syscalls=33
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 549ms
+CPU time consumed: 499ms
+Memory peak: 5.6M (swap: 0B)

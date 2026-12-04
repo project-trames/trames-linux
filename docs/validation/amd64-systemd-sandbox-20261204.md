@@ -1,5 +1,7 @@
 # amd64 systemd generators：capabilities 与挂载入口
 
+后续 personality 与 guest halt 接入见 [进程控制验证](amd64-systemd-process-controls-20261204.md)。
+
 2026-12-04，独立 `research/amd64-kvm`，Runtime pin
 `fa8e2ca0cc02045670571a97ac502dd7685ca004`。
 

@@ -1,0 +1,6 @@
+
+thread 'trames-cpu-0' (1542531) panicked at runtime/crates/trames-linux/src/state.rs:2194:80:
+original mapping capability
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+trames: initial stack: lifecycle worker panicked
+trames: systemd did not stop within 30 seconds; runtime was cancelled and synced

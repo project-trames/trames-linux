@@ -16,6 +16,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some("--uring-only") => Some("uring"),
         Some("--mmsg-only") => Some("mmsg"),
         Some("--locks-only") => Some("locks"),
+        Some("--personality-only") => Some("personality"),
+        Some("--halt-only") => Some("halt"),
+        Some("--poweroff-only") => Some("poweroff"),
         Some("--sandbox-only") => Some("sandbox"),
         Some("--inotify-only") => Some("inotify"),
         Some("--system-info-only") => Some("system-info"),
@@ -72,6 +75,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"mmsg\":true,\"unix_rights\":true,\"udp_loopback\":true,\"thread_wakeup\":true,\"partial_fault\":true,\"seccomp_native_entry\":true}}");
         } else if fixture == "memory-queries" {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"msync\":true,\"mincore\":true,\"madvise\":true,\"cow_writeback\":true}}");
+        } else if matches!(fixture, "halt" | "poweroff") {
+            println!("{{\"hardware_executed\":true,\"production_session\":true,\"guest_power_control\":\"{fixture}\",\"host_power_api\":false}}");
+        } else if fixture == "personality" {
+            println!("{{\"hardware_executed\":true,\"production_session\":true,\"personality\":true,\"seccomp_native_entry\":true}}");
         } else if fixture == "sandbox" {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"capabilities\":true,\"mount_namespace\":true,\"permission_enforcement\":true}}");
         } else if fixture == "inotify" {
