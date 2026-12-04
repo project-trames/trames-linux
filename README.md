@@ -257,8 +257,20 @@ target/debug/trames doctor --json --require-kvm
 For a weak test host, cross-build on the development machine with
 `scripts/build-amd64-cli-tests.py` and upload its bundle. That acceptance bundle
 also needs the default ARM guest asset for a wrong-ISA rejection case. The amd64
-profile pins Alpine's amd64 image; its built-in Debian catalog,
-Vulkan trampolines and other guest CLI host actions still need integration.
+profile pins matching Alpine and Debian images; the normal CLI has passed
+[Debian/glibc catalog and environment acceptance](docs/validation/amd64-debian-20261204.md),
+[Python/Node service lifecycle](docs/validation/amd64-services-20261204.md), and
+[systemd running with zero failed units and graceful shutdown](docs/validation/amd64-systemd-running-20261204.md).
+Extended attributes also pass original Python/coreutils metadata copies; see
+[xattr acceptance](docs/validation/amd64-xattr-20261204.md). Native splice/tee use
+shared transfer waits with 1/2/4-worker hardware coverage; see
+[pipe transfer acceptance](docs/validation/amd64-splice-20261204.md).
+
+Native accelerator trampolines (compute/allocator, Vulkan, audio and video) still
+fail explicitly in the amd64 profile. These headless application results do not
+establish desktop, GPU or media acceptance; those bridges and other guest CLI
+host actions remain integration work. Execution is same-ISA only, with KVM on
+Linux/amd64; there is no amd64 interpreter. Windows/WHP is a future host port.
 
 The native amd64 `probe` now accepts `auto` or `out`, validates canonical memory,
 single-page permission recovery, NX and monitor isolation, and interrupts an

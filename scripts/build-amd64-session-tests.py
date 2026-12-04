@@ -21,6 +21,7 @@ mode.add_argument('--uring-only', action='store_true', help='build only the nati
 mode.add_argument('--mmsg-only', action='store_true', help='build only the native/Session message batch comparison')
 mode.add_argument('--udp-errors-only', action='store_true', help='build native/Session UDP error queue comparison')
 mode.add_argument('--memory-queries-only', action='store_true', help='build native/Session memory advice, residency and writeback comparison')
+mode.add_argument('--splice-only', action='store_true', help='build native/Session pipe transfer, wakeup and signal comparison')
 mode.add_argument('--xattr-only', action='store_true', help='build native/Session extended attribute comparison')
 mode.add_argument('--nodes-only', action='store_true', help='build native/Session mknod and FIFO lifecycle comparison')
 mode.add_argument('--allocation-only', action='store_true', help='build native/Session file allocation and shared mapping comparison')
@@ -78,7 +79,11 @@ def build_c(source, name, extra=()):
                     musl / 'crt1.o', musl / 'crti.o', obj, '-L' + str(musl), '-lc',
                     musl / 'crtn.o', '-o', bundle / (name + '.elf')], check=True)
 
-if args.xattr_only:
+if args.splice_only:
+    build_c('amd64-session-splice.c', 'session-splice')
+    commands = 'mkdir -p native-work\n(cd native-work && ../session-splice.elf)\nfor cpus in 1 2 4; do\n    TRAMES_TEST_CPUS="$cpus" ./amd64-session --splice-only session-splice.elf\ndone\n'
+    names = ['amd64-session', 'session-splice.elf', 'run-tests.sh']
+elif args.xattr_only:
     build_c('amd64-session-xattr.c', 'session-xattr')
     commands = 'mkdir -p native-work\n(cd native-work && ../session-xattr.elf)\n./amd64-session --xattr-only session-xattr.elf\n'
     names = ['amd64-session', 'session-xattr.elf', 'run-tests.sh']
@@ -171,6 +176,7 @@ checksums = {name: hashlib.sha256((bundle / name).read_bytes()).hexdigest() for 
 (out / 'build.json').write_text(json.dumps({'target': 'x86_64-unknown-linux-musl',
     'built_on': host, 'guest_task_profile': 'amd64', 'production_session': True,
     'musl_archive_sha256': hashlib.sha256((musl / 'libc.a').read_bytes()).hexdigest(),
+    'splice_only': args.splice_only,
     'xattr_only': args.xattr_only,
     'nodes_only': args.nodes_only,
     'allocation_only': args.allocation_only,

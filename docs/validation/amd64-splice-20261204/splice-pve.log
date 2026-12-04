@@ -1,0 +1,16 @@
+Running as unit: trames-amd64-splice-20261204.service
+amd64-session: OK
+session-splice.elf: OK
+run-tests.sh: OK
+splice-amd64 ok
+{"hardware_executed":true,"production_session":true,"splice":true,"tee":true,"backpressure":true,"signal_interrupt":true,"seccomp_native_entry":true}
+splice exit=Exit { code: 0, instructions: 0 }, stdout=[115, 112, 108, 105, 99, 101, 45, 97, 109, 100, 54, 52, 32, 111, 107, 10], stderr=[], syscalls=259
+{"hardware_executed":true,"production_session":true,"splice":true,"tee":true,"backpressure":true,"signal_interrupt":true,"seccomp_native_entry":true}
+splice exit=Exit { code: 0, instructions: 0 }, stdout=[115, 112, 108, 105, 99, 101, 45, 97, 109, 100, 54, 52, 32, 111, 107, 10], stderr=[], syscalls=259
+{"hardware_executed":true,"production_session":true,"splice":true,"tee":true,"backpressure":true,"signal_interrupt":true,"seccomp_native_entry":true}
+splice exit=Exit { code: 0, instructions: 0 }, stdout=[115, 112, 108, 105, 99, 101, 45, 97, 109, 100, 54, 52, 32, 111, 107, 10], stderr=[], syscalls=259
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 907ms
+CPU time consumed: 725ms
+Memory peak: 6M (swap: 0B)

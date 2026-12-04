@@ -16,6 +16,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some("--uring-only") => Some("uring"),
         Some("--mmsg-only") => Some("mmsg"),
         Some("--locks-only") => Some("locks"),
+        Some("--splice-only") => Some("splice"),
         Some("--xattr-only") => Some("xattr"),
         Some("--nodes-only") => Some("nodes"),
         Some("--allocation-only") => Some("allocation"),
@@ -80,6 +81,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"msync\":true,\"mincore\":true,\"madvise\":true,\"cow_writeback\":true}}");
         } else if matches!(fixture, "halt" | "poweroff") {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"guest_power_control\":\"{fixture}\",\"host_power_api\":false}}");
+        } else if fixture == "splice" {
+            println!("{{\"hardware_executed\":true,\"production_session\":true,\"splice\":true,\"tee\":true,\"backpressure\":true,\"signal_interrupt\":true,\"seccomp_native_entry\":true}}");
         } else if fixture == "xattr" {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"xattr\":true,\"nofollow\":true,\"descriptor_lifetime\":true}}");
         } else if fixture == "nodes" {

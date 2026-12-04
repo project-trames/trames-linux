@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Original distro Python: threads, fork, mmap, xattrs, SQLite and asyncio sockets."""
+"""Original distro Python: threads, fork, mmap, xattrs, splice, SQLite and asyncio sockets."""
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
@@ -63,6 +63,22 @@ if __name__ == '__main__':
                 region[2048:2054] = b'native'
                 region.flush()
         assert path.read_bytes()[2048:2054] == b'native'
+        spliced = Path(directory) / 'spliced'
+        read_end, write_end = os.pipe()
+        try:
+            with path.open('rb') as source, spliced.open('wb') as destination:
+                while True:
+                    count = os.splice(source.fileno(), write_end, 4096)
+                    if count == 0:
+                        break
+                    while count:
+                        copied_count = os.splice(read_end, destination.fileno(), count)
+                        assert copied_count > 0
+                        count -= copied_count
+            assert spliced.read_bytes() == path.read_bytes()
+        finally:
+            os.close(read_end)
+            os.close(write_end)
         attribute = 'user.trames'
         value = b'preserve\0metadata'
         os.setxattr(path, attribute, value, os.XATTR_CREATE)
