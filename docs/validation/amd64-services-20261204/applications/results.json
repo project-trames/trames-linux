@@ -1,0 +1,68 @@
+[
+  {
+    "case": "before",
+    "argv": [
+      "env",
+      "inspect",
+      "native"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "memory",
+    "argv": [
+      "-e",
+      "native",
+      "config",
+      "set",
+      "resources.memory",
+      "512MiB"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "start",
+    "argv": [
+      "env",
+      "start",
+      "native"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "service-workload",
+    "argv": [
+      "-e",
+      "native",
+      "exec",
+      "--setenv",
+      "DEBIAN_FRONTEND=noninteractive",
+      "--setenv",
+      "LC_ALL=C",
+      "--",
+      "/usr/bin/python3",
+      "-c",
+      "# SPDX-License-Identifier: GPL-3.0-or-later\n\"\"\"Original distro services: concurrent HTTP, signal wakeups, groups and reaping.\"\"\"\nfrom concurrent.futures import ThreadPoolExecutor\nimport errno\nimport http.client\nimport json\nimport os\nimport platform\nimport selectors\nimport signal\nimport socket\nimport subprocess\nimport sys\nimport time\n\nPYTHON_SERVER = r'''\nimport http.server, json, os, signal, subprocess, sys, threading\nhelper = subprocess.Popen(['/bin/sleep', '600'])\ncount = 0\nclass Handler(http.server.BaseHTTPRequestHandler):\n    def do_GET(self):\n        body = json.dumps({'path': self.path, 'signals': count}).encode()\n        self.send_response(200)\n        self.send_header('Content-Type', 'application/json')\n        self.send_header('Content-Length', str(len(body)))\n        self.end_headers()\n        self.wfile.write(body)\n    def log_message(self, *args):\n        pass\nserver = http.server.ThreadingHTTPServer(('127.0.0.1', int(sys.argv[1])), Handler)\ndef notify(signum, frame):\n    global count\n    count += 1\n    print(json.dumps({'signal': count}), flush=True)\ndef stop(signum, frame):\n    threading.Thread(target=server.shutdown).start()\nsignal.signal(signal.SIGUSR1, notify)\nsignal.signal(signal.SIGTERM, stop)\nprint(json.dumps({'port': server.server_port, 'pid': os.getpid(), 'helper': helper.pid}), flush=True)\nserver.serve_forever(poll_interval=0.05)\nserver.server_close()\nassert helper.wait(timeout=10) == -signal.SIGTERM\nprint(json.dumps({'stopped': True}), flush=True)\n'''\n\n\ndef line(process, timeout=45):\n    # unbuffered pipe: readiness and readline observe the same bytes.\n    with selectors.DefaultSelector() as selector:\n        selector.register(process.stdout, selectors.EVENT_READ)\n        assert selector.select(timeout), 'service readiness/signal acknowledgment timed out'\n    data = process.stdout.readline()\n    assert data, ('service closed output', process.poll(), process.stderr.read().decode())\n    return json.loads(data)\n\n\ndef request(port, path, signals):\n    connection = http.client.HTTPConnection('127.0.0.1', port, timeout=15)\n    try:\n        connection.request('GET', path)\n        response = connection.getresponse()\n        assert response.status == 200\n        assert json.loads(response.read()) == {'path': path, 'signals': signals}\n    finally:\n        connection.close()\n\n\ndef service(name, command):\n    port = 0\n    for cycle in range(2):\n        process = subprocess.Popen([*command, str(port)], stdout=subprocess.PIPE,\n                                   stderr=subprocess.PIPE, bufsize=0, start_new_session=True)\n        try:\n            ready = line(process)\n            assert ready['pid'] == process.pid and ready['helper'] != process.pid\n            assert port == 0 or port == ready['port']\n            port = ready['port']\n            request(port, '/ready', 0)\n            os.kill(process.pid, signal.SIGUSR1)\n            assert line(process, 15) == {'signal': 1}\n            began = time.monotonic()\n            requests = 0\n            with ThreadPoolExecutor(max_workers=4) as workers:\n                # Pace batches to bound traffic even on a fast host, while\n                # keeping the service active for at least eight seconds.\n                while time.monotonic() - began < 8 or requests < 16:\n                    batch_started = time.monotonic()\n                    paths = [f'/{name}/{cycle}/{requests + i}' for i in range(8)]\n                    list(workers.map(lambda path: request(port, path, 1), paths))\n                    requests += len(paths)\n                    time.sleep(max(0, 0.25 - (time.monotonic() - batch_started)))\n            # Exercise a signal after the service returns to its blocking wait.\n            time.sleep(0.1)\n            os.kill(process.pid, signal.SIGUSR1)\n            assert line(process, 15) == {'signal': 2}\n            request(port, '/after-signal', 2)\n            os.killpg(process.pid, signal.SIGTERM)\n            assert process.wait(timeout=25) == 0\n            assert json.loads(process.stdout.read()) == {'stopped': True}\n            assert process.stderr.read() == b''\n            try:\n                os.kill(ready['helper'], 0)\n            except ProcessLookupError:\n                pass\n            else:\n                raise AssertionError('service did not reap its helper')\n            with socket.socket() as probe:\n                probe.settimeout(5)\n                assert probe.connect_ex(('127.0.0.1', port)) == errno.ECONNREFUSED\n            print(json.dumps({'service': name, 'cycle': cycle, 'requests': requests,\n                              'elapsed': time.monotonic() - began}), file=sys.stderr, flush=True)\n        finally:\n            if process.poll() is None:\n                os.killpg(process.pid, signal.SIGKILL)\n                process.wait(timeout=10)\n            process.stdout.close()\n            process.stderr.close()\n\n\nassert platform.machine() == 'x86_64'\nassert len(sys.argv) == 2\nservice('python', [sys.executable, '-c', PYTHON_SERVER])\nservice('node', ['/usr/bin/node', '-e', sys.argv[1]])\nprint('services-amd64 ok', flush=True)\n",
+      "// SPDX-License-Identifier: GPL-3.0-or-later\n'use strict';\nconst assert = require('node:assert/strict');\nconst http = require('node:http');\nconst { spawn } = require('node:child_process');\nlet signals = 0;\nconst helper = spawn('/bin/sleep', ['600'], { stdio: 'ignore' });\nconst helperExit = new Promise((resolve, reject) => {\n  helper.once('error', reject);\n  helper.once('exit', (code, signal) => resolve({ code, signal }));\n});\nconst server = http.createServer((request, response) => {\n  const body = JSON.stringify({ path: request.url, signals });\n  response.writeHead(200, { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) });\n  response.end(body);\n});\nprocess.on('SIGUSR1', () => console.log(JSON.stringify({ signal: ++signals })));\nprocess.once('SIGTERM', () => {\n  Promise.all([new Promise(resolve => server.close(resolve)), helperExit]).then(([, exit]) => {\n    assert.equal(exit.code, null);\n    assert.equal(exit.signal, 'SIGTERM');\n    console.log(JSON.stringify({ stopped: true }));\n  }).catch(error => { console.error(error); process.exitCode = 1; });\n});\nhelper.once('spawn', () => {\n  server.listen(Number(process.argv[1]), '127.0.0.1', () => {\n    console.log(JSON.stringify({ port: server.address().port, pid: process.pid, helper: helper.pid }));\n  });\n});\nserver.on('error', error => { console.error(error); process.exitCode = 1; helper.kill(); });\n"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "stop",
+    "argv": [
+      "env",
+      "stop",
+      "native"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "stopped",
+    "argv": [
+      "env",
+      "inspect",
+      "native"
+    ],
+    "exit": 0
+  }
+]

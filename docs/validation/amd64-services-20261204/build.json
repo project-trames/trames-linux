@@ -1,0 +1,25 @@
+{
+  "runtime_commit": "4c15efc3737591046d495eee033adbca670b0fd7",
+  "linux_source_checkpoint": "1b789bb",
+  "built_on": "aarch64-apple-darwin",
+  "target": "x86_64-unknown-linux-musl",
+  "execution": "amd64 host + amd64 KVM guest, normal CLI",
+  "binary_reused_from": "../amd64-memory-queries-20261204/build.json",
+  "trames_sha256": "61deb0c95d8c25db1fbf0589298dcd3b231250c6cd596edf041a0eeb520b5e94",
+  "fixture_sha256": {
+    "scripts/validate-amd64-apps.py": "c10404e5b41726092cfdfab7c0b316fd1b74dfb945f922f7699dd4143ad604ed",
+    "crates/trames-kvm/tests/amd64-services.py": "3575591fb16ead2e597054df07c790b5b97265dbc5143bb820e748ffadc4bd30",
+    "crates/trames-kvm/tests/amd64-service-node.js": "003b3958d64a5c3b9249a0b2c795739e9ee1f9528e3730214dfeb0e7c0e30445"
+  },
+  "remote_hashes_verified": true,
+  "guest_memory": "512MiB",
+  "guest_cpus": 1,
+  "host_cgroup": {
+    "CPUQuota": "100%",
+    "MemoryMax": "896M",
+    "MemorySwapMax": 0,
+    "TasksMax": 128,
+    "RuntimeMaxSec": 300,
+    "Nice": 15
+  }
+}

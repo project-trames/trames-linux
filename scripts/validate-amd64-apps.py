@@ -13,13 +13,13 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--trames', type=Path, required=True)
 parser.add_argument('--registry', type=Path, required=True)
 parser.add_argument('--out', type=Path, required=True)
-parser.add_argument('--step', choices=['dns', 'update', 'install', 'configure', 'workloads', 'python', 'node'], required=True)
+parser.add_argument('--step', choices=['dns', 'update', 'install', 'configure', 'workloads', 'python', 'node', 'services'], required=True)
 parser.add_argument('--apt-timeout', type=float, default=300, help='seconds allowed for apt on the test host')
-parser.add_argument('--fixtures', type=Path, help='directory containing amd64-python.py and amd64-node.js')
+parser.add_argument('--fixtures', type=Path, help='directory containing the amd64 application and service fixtures')
 options = parser.parse_args()
 if options.apt_timeout <= 0:
     parser.error('--apt-timeout must be positive')
-if options.step in ('workloads', 'python', 'node') and not options.fixtures:
+if options.step in ('workloads', 'python', 'node', 'services') and not options.fixtures:
     parser.error('application workloads require --fixtures')
 options.out.mkdir(parents=True, exist_ok=True)
 work = Path(tempfile.mkdtemp(prefix=options.step + '-', dir=options.out))
@@ -77,6 +77,10 @@ try:
             'python3', 'python3-minimal', 'nodejs')
         run('python-version', *prefix, '/usr/bin/python3', '--version')
         run('node-version', *prefix, '/usr/bin/node', '--version')
+    elif options.step == 'services':
+        assert run('service-workload', *prefix, '/usr/bin/python3', '-c',
+                   (options.fixtures / 'amd64-services.py').read_text(),
+                   (options.fixtures / 'amd64-service-node.js').read_text(), timeout=240) == b'services-amd64 ok\n'
     else:
         if options.step in ('workloads', 'python'):
             assert run('python-workload', *prefix, '/usr/bin/python3', '-c',
