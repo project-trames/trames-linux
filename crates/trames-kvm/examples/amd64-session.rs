@@ -15,6 +15,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let fixture = match arguments.first().map(String::as_str) {
         Some("--uring-only") => Some("uring"),
         Some("--mmsg-only") => Some("mmsg"),
+        Some("--locks-only") => Some("locks"),
         _ => None,
     };
     if let Some(fixture) = fixture {
@@ -41,7 +42,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 ..Default::default()
             },
         )?;
-        runtime.cpu_count = 2;
+        runtime.cpu_count =
+            std::env::var("TRAMES_TEST_CPUS").map_or(Ok(2), |value| value.parse::<usize>())?;
+        assert!((1..=4).contains(&runtime.cpu_count));
         runtime.linux.trace = std::env::var_os("TRAMES_SYSCALL_TRACE").is_some();
         let mut output = trames_linux_abi::CapturedOutput::default();
         let exit = runtime.run(&mut output, u64::MAX)?;
@@ -59,8 +62,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         assert!(output.stderr.snapshot().is_empty());
         if fixture == "uring" {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"io_uring\":true,\"registered_resources\":true,\"pipe_wakeup\":true,\"epoll_eventfd\":true,\"timeouts\":true,\"seccomp_native_entry\":true}}");
-        } else {
+        } else if fixture == "mmsg" {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"mmsg\":true,\"unix_rights\":true,\"udp_loopback\":true,\"thread_wakeup\":true,\"partial_fault\":true,\"seccomp_native_entry\":true}}");
+        } else {
+            println!("{{\"hardware_executed\":true,\"production_session\":true,\"record_locks\":true,\"posix_fork_wait\":true,\"ofd_thread_wait\":true,\"seccomp_native_entry\":true,\"cpus\":{}}}", runtime.cpu_count);
         }
         return Ok(());
     }

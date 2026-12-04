@@ -1,0 +1,12 @@
+{
+  "arm": {
+    "sha256": "0620f6f4e11e8eef74564fbcfcb18565f7cfe353d2ed6a30848f17185b0e4cec",
+    "context_bytes": 0,
+    "user_factory_verified": true
+  },
+  "amd64": {
+    "sha256": "46b4c840fb663cdbac80a07745dd9fce48c29a0a6e2fe050c17b1041351aaa67",
+    "context_bytes": 8,
+    "user_factory_verified": true
+  }
+}

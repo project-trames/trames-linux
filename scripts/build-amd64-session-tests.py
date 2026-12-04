@@ -19,6 +19,7 @@ parser.add_argument('--musl-lib', type=Path, required=True,
 mode = parser.add_mutually_exclusive_group()
 mode.add_argument('--uring-only', action='store_true', help='build only the native/Session io_uring comparison')
 mode.add_argument('--mmsg-only', action='store_true', help='build only the native/Session message batch comparison')
+mode.add_argument('--locks-only', action='store_true', help='build only the native/Session record lock comparison')
 parser.add_argument('--linux-headers', type=Path, help='Linux UAPI include root, used after musl headers')
 parser.add_argument('--linux-asm-headers', type=Path, help='target asm UAPI include root, used after musl headers')
 args = parser.parse_args()
@@ -67,7 +68,16 @@ def build_c(source, name, extra=()):
                     musl / 'crt1.o', musl / 'crti.o', obj, '-L' + str(musl), '-lc',
                     musl / 'crtn.o', '-o', bundle / (name + '.elf')], check=True)
 
-if args.mmsg_only:
+if args.locks_only:
+    build_c('amd64-session-locks.c', 'session-locks')
+    commands = '''mkdir -p native-work
+(cd native-work && ../session-locks.elf)
+for cpus in 1 2 4; do
+    TRAMES_TEST_CPUS="$cpus" ./amd64-session --locks-only session-locks.elf
+done
+'''
+    names = ['amd64-session', 'session-locks.elf', 'run-tests.sh']
+elif args.mmsg_only:
     build_c('amd64-session-mmsg.c', 'session-mmsg')
     commands = './session-mmsg.elf\n./amd64-session --mmsg-only session-mmsg.elf\n'
     names = ['amd64-session', 'session-mmsg.elf', 'run-tests.sh']
@@ -104,6 +114,7 @@ checksums = {name: hashlib.sha256((bundle / name).read_bytes()).hexdigest() for 
     'musl_archive_sha256': hashlib.sha256((musl / 'libc.a').read_bytes()).hexdigest(),
     'uring_only': args.uring_only,
     'mmsg_only': args.mmsg_only,
+    'locks_only': args.locks_only,
     'linux_io_uring_header_sha256': hashlib.sha256((args.linux_headers / 'linux/io_uring.h').read_bytes()).hexdigest() if args.uring_only else None,
     'runtime_commit': subprocess.check_output(['git', '-C', 'runtime', 'rev-parse', 'HEAD'],
         cwd=root, text=True).strip(), 'sha256': checksums}, indent=2) + '\n')
