@@ -81,5 +81,5 @@ guest ticks 3→37；主线程停在 epoll，disk 线程主要停在 futex。第
 
 下一项：验证 amd64 大程序、多 mm 切换时 shadow mapping 清理/重建与 2 ms 时间片
 的关系，排除准备工作反复耗尽量子造成无进展。保持已有显式 deadline、外部 kick
-和跨短 syscall 复用预算契约；不以无限延长 apt 超时替代修复。当前没有修改 CPU
-调度实现，apt/Python/Node 整体验收仍未完成。
+和跨短 syscall 复用预算契约；不以无限延长 apt 超时替代修复。该诊断节点尚未修改 CPU
+调度实现；后续修复与验收见 [amd64 地址空间记录](amd64-address-spaces-20261204.md)。

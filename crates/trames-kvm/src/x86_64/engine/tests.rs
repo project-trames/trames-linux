@@ -211,3 +211,134 @@ fn hidden_software_breakpoint_is_replayed_only_by_its_original_task() {
         "original task must replay its own breakpoint: {outcome:?}"
     );
 }
+
+// Load through the hardware MMU, then leave through the original syscall path.
+const LOAD: &[u8] = &[0x48, 0x8b, 0x1f, 0x0f, 0x05];
+fn execute(
+    e: &mut Executor,
+    memory: &mut Memory,
+    registry: &mut Registry,
+    pc: u64,
+) -> (Outcome, X86_64UserState) {
+    let mut view = memory.parallel_view(registry).unwrap();
+    view.enable_hardware();
+    let mut state = X86_64UserState::for_exec(pc, 0x7fff_ffff_e000);
+    state.regs.rdi = DATA;
+    state.regs.rbx = 73;
+    let outcome = e.run(&mut state, &mut view, Duration::from_secs(1));
+    drop(view);
+    memory.commit_parallel().unwrap();
+    (outcome, state)
+}
+fn load(e: &mut Executor, memory: &mut Memory, registry: &mut Registry, expected: u64) {
+    let (outcome, state) = execute(e, memory, registry, CODE);
+    assert!(matches!(outcome, Outcome::Syscall { .. }), "{outcome:?}");
+    assert_eq!(state.regs.rbx, expected);
+}
+#[test]
+#[ignore = "requires real Linux/amd64 KVM and 4KiB host pages"]
+fn cached_roots_isolate_same_addresses_without_repeated_shadow_faults() {
+    let mut a = memory(LOAD);
+    a.write_array(DATA, 11u64.to_le_bytes()).unwrap();
+    let mut b = a.clone();
+    b.write_array(DATA, 22u64.to_le_bytes()).unwrap();
+    b.prepare_hardware().unwrap();
+    let mut registry = Registry::default();
+    registry.use_hardware();
+    let mut e = Executor::new().unwrap();
+    load(&mut e, &mut a, &mut registry, 11);
+    let first = e.machine.root_address();
+    load(&mut e, &mut b, &mut registry, 22);
+    let second = e.machine.root_address();
+    assert_ne!(first, second);
+    let faults = e.shadow_faults;
+    for _ in 0..16 {
+        load(&mut e, &mut a, &mut registry, 11);
+        assert_eq!(e.machine.root_address(), first);
+        load(&mut e, &mut b, &mut registry, 22);
+        assert_eq!(e.machine.root_address(), second);
+    }
+    assert_eq!(
+        e.shadow_faults, faults,
+        "warm mm switches must not rebuild translations"
+    );
+    assert_eq!(e.spaces.len(), 1);
+    assert_eq!(e.mapped_bytes(), 4 * PAGE);
+}
+#[test]
+#[ignore = "requires real Linux/amd64 KVM and 4KiB host pages"]
+fn cached_root_revalidates_inactive_protection_replacement_and_cow() {
+    let mut code = LOAD.to_vec();
+    code.resize(16, 0x90);
+    code.extend_from_slice(&[0x48, 0x89, 0x1f, 0x0f, 0x05]); // mov [rdi], rbx; syscall
+    let mut a = memory(&code);
+    a.write_array(DATA, 11u64.to_le_bytes()).unwrap();
+    let mut b = memory(LOAD);
+    b.write_array(DATA, 22u64.to_le_bytes()).unwrap();
+    let mut registry = Registry::default();
+    registry.use_hardware();
+    let mut e = Executor::new().unwrap();
+    load(&mut e, &mut a, &mut registry, 11);
+    load(&mut e, &mut b, &mut registry, 22);
+    a.protect(DATA, PAGE as u64, Permissions::R).unwrap();
+    let (outcome, _) = execute(&mut e, &mut a, &mut registry, CODE + 16);
+    assert!(
+        matches!(outcome, Outcome::Fault(Fault::Memory { .. })),
+        "{outcome:?}"
+    );
+    load(&mut e, &mut b, &mut registry, 22);
+    a.unmap(DATA, PAGE as u64).unwrap();
+    let (outcome, _) = execute(&mut e, &mut a, &mut registry, CODE);
+    assert!(
+        matches!(outcome, Outcome::Fault(Fault::Memory { .. })),
+        "{outcome:?}"
+    );
+    load(&mut e, &mut b, &mut registry, 22);
+    a.map(DATA, PAGE as u64, Permissions::RW).unwrap();
+    a.write_array(DATA, 33u64.to_le_bytes()).unwrap();
+    load(&mut e, &mut a, &mut registry, 33);
+    load(&mut e, &mut b, &mut registry, 22);
+    let mut child = a.clone();
+    child.prepare_hardware().unwrap();
+    let (outcome, _) = execute(&mut e, &mut a, &mut registry, CODE + 16);
+    assert!(matches!(outcome, Outcome::Syscall { .. }), "{outcome:?}");
+    load(&mut e, &mut child, &mut registry, 33);
+    load(&mut e, &mut a, &mut registry, 73);
+    load(&mut e, &mut b, &mut registry, 22);
+}
+#[test]
+#[ignore = "requires real Linux/amd64 KVM and 4KiB host pages"]
+fn cached_roots_are_bounded_and_retire_only_after_observed_flush() {
+    let mut e = Executor::new().unwrap();
+    let mut registry = Registry::default();
+    registry.use_hardware();
+    for index in 0..CACHED_SPACES + 4 {
+        let mut m = memory(LOAD);
+        m.write_array(DATA, (index as u64).to_le_bytes()).unwrap();
+        let mut view = m.parallel_view(&mut registry).unwrap();
+        view.enable_hardware();
+        let mut state = X86_64UserState::for_exec(CODE, 0x7fff_ffff_e000);
+        state.regs.rdi = DATA;
+        e.machine.restore(&state).unwrap();
+        e.synchronize(&view).unwrap();
+        assert!(e.spaces.len() < CACHED_SPACES);
+        assert_eq!(
+            e.machine.retired_space_count(),
+            usize::from(index >= CACHED_SPACES),
+            "root switches alone do not prove completion of the monitor's flush"
+        );
+        let outcome = e.run(&mut state, &mut view, Duration::from_secs(1));
+        assert!(matches!(outcome, Outcome::Syscall { .. }), "{outcome:?}");
+        assert_eq!(state.regs.rbx, index as u64);
+        assert_eq!(e.machine.retired_space_count(), 0);
+        let owner = e.pages[&DATA].owner.clone();
+        drop(view);
+        m.commit_parallel().unwrap();
+        drop(m);
+        assert!(
+            owner.upgrade().is_none(),
+            "cached translations cannot pin retired guest RAM"
+        );
+    }
+    assert_eq!(e.spaces.len(), CACHED_SPACES - 1);
+}

@@ -99,6 +99,8 @@ pub(crate) enum Event {
     Interrupted,
     Lease,
 }
+/// Worker-private root; canonical guest allocations remain Runtime-owned.
+pub(super) struct AddressSpace(Tables<Page>);
 pub(crate) struct Machine {
     // Drop closes the CPU before any private controls/tables and releases its id.
     pub cpu: ManuallyDrop<VcpuFd>,
@@ -106,6 +108,7 @@ pub(crate) struct Machine {
     vm: Arc<Vm>,
     control: Arc<Allocation>,
     tables: Tables<Page>,
+    retired_spaces: Vec<AddressSpace>,
     pub run: *mut kvm_run,
     run_size: usize,
     pending_io: bool,
@@ -120,31 +123,7 @@ impl Machine {
         unsafe {
             ptr::copy_nonoverlapping(monitor::image().as_ptr(), control.pointer(), 4096);
         }
-        let mut tables = unsafe {
-            Tables::new(Page(vm.allocate(PAGE)?), 36)
-                .map_err(|e| Error::context("create amd64 root", e))?
-        };
-        for (offset, write, execute) in [
-            (0, false, true),
-            (0x5000, false, false),
-            (0x6000, false, false),
-            (0x7000, false, false),
-            (0x8000, true, false),
-            (0x9000, true, false),
-            (0xb000, true, false),
-        ] {
-            unsafe {
-                tables
-                    .map_supervisor(
-                        monitor::VIRTUAL_BASE + offset,
-                        control.gpa() + offset,
-                        write,
-                        execute,
-                        || vm.allocate(PAGE).map(Page),
-                    )
-                    .map_err(|e| Error::context("map private amd64 controls", e))?;
-            }
-        }
+        let tables = Self::new_tables(&vm, &control)?;
         let tss = monitor::VIRTUAL_BASE + 0x6000;
         let descriptor =
             103 | ((tss & 0x00ff_ffff) << 16) | (0x8b << 40) | ((tss >> 24 & 0xff) << 56);
@@ -316,6 +295,7 @@ impl Machine {
             vm,
             control,
             tables,
+            retired_spaces: Vec::new(),
             run,
             run_size,
             pending_io: false,
@@ -323,6 +303,77 @@ impl Machine {
             xsave2,
             _local: PhantomData,
         })
+    }
+    fn new_tables(vm: &Arc<Vm>, control: &Arc<Allocation>) -> Result<Tables<Page>> {
+        let mut tables = unsafe {
+            Tables::new(Page(vm.allocate(PAGE)?), 36)
+                .map_err(|e| Error::context("create amd64 root", e))?
+        };
+        for (offset, write, execute) in [
+            (0, false, true),
+            (0x5000, false, false),
+            (0x6000, false, false),
+            (0x7000, false, false),
+            (0x8000, true, false),
+            (0x9000, true, false),
+            (0xb000, true, false),
+        ] {
+            unsafe {
+                tables
+                    .map_supervisor(
+                        monitor::VIRTUAL_BASE + offset,
+                        control.gpa() + offset,
+                        write,
+                        execute,
+                        || vm.allocate(PAGE).map(Page),
+                    )
+                    .map_err(|e| Error::context("map private amd64 controls", e))?;
+            }
+        }
+        Ok(tables)
+    }
+    pub(super) fn new_address_space(&self) -> Result<AddressSpace> {
+        Self::new_tables(&self.vm, &self.control).map(AddressSpace)
+    }
+    pub(super) fn switch_address_space(&mut self, next: AddressSpace) -> Result<AddressSpace> {
+        if self.pending_io
+            || !matches!(
+                self.location()?,
+                Some(Location::Restoring | Location::Exception)
+            )
+        {
+            return Err(Error("normalize context before root switch".into()));
+        }
+        let mut special = self
+            .cpu
+            .get_sregs()
+            .map_err(|e| Error::context("read root controls", e))?;
+        special.cr3 = next.0.root_address();
+        // PCID/PGE are disabled. The monitor also reloads CR3 before user entry;
+        // evicted roots remain owned until that flush is positively observed.
+        self.cpu
+            .set_sregs(&special)
+            .map_err(|e| Error::context("switch amd64 root", e))?;
+        Ok(AddressSpace(std::mem::replace(&mut self.tables, next.0)))
+    }
+    pub(super) fn retire_address_space(&mut self, space: AddressSpace) {
+        self.retired_spaces.push(space);
+    }
+    fn after_flush(&mut self) {
+        // SAFETY: called only at a completed user exit or an interrupted CPL3
+        // checkpoint, both after the monitor's unconditional CR3 reload.
+        unsafe {
+            self.tables.after_flush();
+        }
+        self.retired_spaces.clear();
+    }
+    #[cfg(test)]
+    pub(super) fn root_address(&self) -> u64 {
+        self.tables.root_address()
+    }
+    #[cfg(test)]
+    pub(super) fn retired_space_count(&self) -> usize {
+        self.retired_spaces.len()
     }
     fn read<T: Copy>(&self, at: usize) -> T {
         assert!(at + size_of::<T>() <= 0xc000);
@@ -511,9 +562,7 @@ impl Machine {
         fp.sanitize();
         let exception = location == Location::Exception;
         if location == Location::User {
-            unsafe {
-                self.tables.after_flush();
-            }
+            self.after_flush();
         }
         Ok(X86_64UserState {
             regs,
@@ -562,20 +611,6 @@ impl Machine {
             } else {
                 self.tables.unmap_user(va);
             }
-        }
-        Ok(())
-    }
-    pub fn clear_users(&mut self) -> Result<()> {
-        if self.pending_io
-            || !matches!(
-                self.location()?,
-                Some(Location::Restoring | Location::Exception)
-            )
-        {
-            return Err(Error("normalize context before root withdrawal".into()));
-        }
-        unsafe {
-            self.tables.clear_users();
         }
         Ok(())
     }
@@ -632,9 +667,7 @@ impl Machine {
         if self.regs()?.rip != monitor::VIRTUAL_BASE + expected {
             return Err(Error("unexpected OUT continuation".into()));
         }
-        unsafe {
-            self.tables.after_flush();
-        }
+        self.after_flush();
         Ok(Event::Doorbell(value))
     }
     fn complete_io(&mut self) -> Result<()> {

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Original Runtime memory admission/publication, with a worker-local amd64 CPU.
-use super::machine::{Event, Machine};
+use super::machine::{AddressSpace as Root, Event, Machine};
 use crate::{
     deadline::{Deadline, Interrupt, Timer},
     storage::{Vm, PAGE},
@@ -25,6 +25,16 @@ struct Page {
     owner: Weak<dyn HardwareStorage>,
     info: HardwarePageInfo,
 }
+// Match the existing ARM worker cache bounds; these retain weak RAM references.
+const CACHED_SPACES: usize = 32;
+const CACHED_PAGES: usize = 131072;
+struct AddressSpace {
+    root: Root,
+    pages: BTreeMap<u64, Page>,
+    writes: Writes,
+    version: Option<(u64, u64)>,
+    used: u64,
+}
 pub(crate) struct Executor {
     machine: Machine,
     vm: Arc<Vm>,
@@ -36,6 +46,10 @@ pub(crate) struct Executor {
     pages: BTreeMap<u64, Page>,
     writes: Writes,
     memory_id: u64,
+    spaces: BTreeMap<u64, AddressSpace>,
+    clock: u64,
+    #[cfg(test)]
+    shadow_faults: usize,
     version: Option<(u64, u64)>,
     wait: Option<Arc<HardwareWait>>,
 }
@@ -56,6 +70,10 @@ impl Executor {
             pages: BTreeMap::new(),
             writes: Writes::default(),
             memory_id: 0,
+            spaces: BTreeMap::new(),
+            clock: 0,
+            #[cfg(test)]
+            shadow_faults: 0,
             version: None,
             wait: None,
         })
@@ -84,6 +102,7 @@ impl Executor {
     pub fn mapped_bytes(&self) -> usize {
         self.pages
             .values()
+            .chain(self.spaces.values().flat_map(|space| space.pages.values()))
             .filter(|p| p.owner.strong_count() != 0)
             .count()
             * PAGE
@@ -109,11 +128,50 @@ impl Executor {
         let id = memory.instruction_identity().0;
         let version = memory.hardware_view_version();
         if self.memory_id != id {
-            self.machine.clear_users().map_err(Self::host)?;
-            self.pages.clear();
-            self.writes = Writes::default();
-            self.version = None;
+            if self.memory_id != 0 {
+                let next = match self.spaces.remove(&id) {
+                    Some(space) => space,
+                    None => AddressSpace {
+                        root: self.machine.new_address_space().map_err(Self::host)?,
+                        pages: BTreeMap::new(),
+                        writes: Writes::default(),
+                        version: None,
+                        used: 0,
+                    },
+                };
+                let root = self
+                    .machine
+                    .switch_address_space(next.root)
+                    .map_err(Self::host)?;
+                self.clock = self.clock.wrapping_add(1);
+                let old = AddressSpace {
+                    root,
+                    pages: std::mem::replace(&mut self.pages, next.pages),
+                    writes: std::mem::replace(&mut self.writes, next.writes),
+                    version: std::mem::replace(&mut self.version, next.version),
+                    used: self.clock,
+                };
+                self.spaces.insert(self.memory_id, old);
+            }
             self.memory_id = id;
+            // Reconcile the original mapping journal below before reentry.
+            // Unchanged cached roots keep their canonical bindings and version.
+            while self.spaces.len() + 1 > CACHED_SPACES
+                || self.pages.len()
+                    + self
+                        .spaces
+                        .values()
+                        .map(|space| space.pages.len())
+                        .sum::<usize>()
+                    > CACHED_PAGES
+            {
+                let Some((&oldest, _)) = self.spaces.iter().min_by_key(|(_, space)| space.used)
+                else {
+                    break;
+                };
+                let old = self.spaces.remove(&oldest).unwrap();
+                self.machine.retire_address_space(old.root);
+            }
         }
         if self.version.map(|v| v.0) != Some(version.0) {
             let addresses: Vec<_> = if let Some(ranges) = self
@@ -203,6 +261,10 @@ impl Executor {
         access: Access,
         state: &X86_64UserState,
     ) -> std::result::Result<(), Fault> {
+        #[cfg(test)]
+        {
+            self.shadow_faults += 1;
+        }
         let va = address & !4095;
         memory
             .check(address, 1, access)
@@ -341,27 +403,35 @@ impl Executor {
             state.orig_rax,
         );
         let result = (|| -> std::result::Result<Outcome, Fault> {
+            let retained = self.budget.take();
             let now = Instant::now();
-            let mut end = now + quantum;
-            if let Some(deadline) = self.deadline {
-                end = end.min(deadline);
-            }
-            let mut guard = if let Some((old_end, guard)) = self.budget.take() {
-                if end < old_end {
-                    drop(guard);
-                    None
-                } else {
-                    end = old_end;
-                    Some(guard)
-                }
-            } else {
-                None
-            };
-            if now >= end || self.interrupt.take_request() {
+            if quantum.is_zero()
+                || retained.as_ref().is_some_and(|(end, _)| now >= *end)
+                || self.deadline.is_some_and(|end| now >= end)
+                || self.interrupt.take_request()
+            {
                 return Ok(Outcome::Yield { instructions: 0 });
             }
             self.machine.restore(state).map_err(Self::host)?;
             self.synchronize(memory)?;
+            // Match ARM: fresh user time starts after cold transport setup.
+            // A retained short-syscall budget still includes all host work;
+            // explicit wall deadlines can never be renewed by preparation.
+            let begin = Instant::now();
+            let requested_end = self
+                .deadline
+                .map_or(begin + quantum, |end| end.min(begin + quantum));
+            let (end, mut guard) = match retained {
+                Some((end, guard)) if end <= requested_end => (end, Some(guard)),
+                Some((_, guard)) => {
+                    drop(guard);
+                    (requested_end, None)
+                }
+                None => (requested_end, None),
+            };
+            if begin >= end {
+                return Ok(Outcome::Yield { instructions: 0 });
+            }
             if guard.is_none() {
                 guard = Some(
                     unsafe {
