@@ -20,6 +20,12 @@ omit `--display` for headless execution. `--display-size` accepts dimensions fro
 1 through 4096. Installing the SDK writes the explicitly selected environment.
 SDK packaging and cross-libc builds remain separate work.
 
+amd64 foreground headless compute is validated with the original glibc ICD and
+Intel UHD 600 native/KVM comparisons, including cold SDK installation and reuse.
+See [amd64 compute acceptance](../validation/amd64-vulkan-compute-20261204.md) for
+cross-build inputs and the private-driver procedure. amd64 named-environment
+Vulkan remains disabled; musl and window presentation are not yet validated.
+
 ## Native targets and ownership
 
 The host supplies a typed Metal, XCB or Wayland target, its dimensions and an

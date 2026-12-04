@@ -275,13 +275,16 @@ installs the matching bundled plugin and preserves user configuration across
 output/input permission changes. [Alpine/musl audio](docs/validation/amd64-musl-audio-20261204.md)
 also passes the same PCM and named-environment acceptance. Physical audio hardware,
 long-running load and latency remain unvalidated. The
-[Vulkan Session bridge](docs/validation/amd64-vulkan-session-20261204.md) now passes
-KVM call authorization, user-memory and process-lifecycle checks; a guest ICD and
-real Vulkan device/compute acceptance are still pending. The Linux CLI keeps Vulkan,
-compute/allocator and video accelerators disabled in this profile. These headless
-results do not establish desktop or GPU acceptance; those bridges and other guest
-CLI host actions remain integration work. Execution is same-ISA only, with KVM on
-Linux/amd64; there is no amd64 interpreter. Windows/WHP is a future host port.
+[Vulkan Session bridge](docs/validation/amd64-vulkan-session-20261204.md) passes KVM
+call authorization, user-memory and process-lifecycle checks. The original
+[amd64 glibc Vulkan ICD and hardware compute](docs/validation/amd64-vulkan-compute-20261204.md)
+also pass native/KVM Intel UHD 600 comparisons with one and four workers, including
+coherent mappings, concurrent pipeline compilation, semaphores and cold SDK install.
+Foreground `run --vulkan-icd` and `--vulkan` are enabled. Named-environment Vulkan,
+musl Vulkan and window presentation remain unvalidated; compute/allocator and video
+accelerators are still disabled. These headless results do not establish desktop
+acceptance. Execution is same-ISA only, with KVM on Linux/amd64; there is no amd64
+interpreter. Windows/WHP is a future host port.
 
 The native amd64 `probe` now accepts `auto` or `out`, validates canonical memory,
 single-page permission recovery, NX and monitor isolation, and interrupts an

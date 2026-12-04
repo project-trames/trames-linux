@@ -1,0 +1,21 @@
+{
+  "index_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+  "packages": [
+    {
+      "Package": "mesa-vulkan-drivers",
+      "Version": "25.0.7-2+deb13u1",
+      "Filename": "pool/main/m/mesa/mesa-vulkan-drivers_25.0.7-2+deb13u1_amd64.deb",
+      "SHA256": "caf2f7d296b7522efe74e40a74bce762a3ce84c33b53b5e54e1248ac2e0a13a5",
+      "Size": "14185752",
+      "Depends": "libvulkan1, libc6 (>= 2.39), libdrm-amdgpu1 (>= 2.4.121), libdrm2 (>= 2.4.121), libelf1t64 (>= 0.142), libexpat1 (>= 2.0.1), libgcc-s1 (>= 4.2), libllvm19 (>= 1:19.1.0), libstdc++6 (>= 11), libwayland-client0 (>= 1.23.0), libx11-xcb1, libxcb-dri3-0 (>= 1.17.0), libxcb-present0 (>= 1.17.0), libxcb-randr0 (>= 1.13), libxcb-shm0, libxcb-sync1, libxcb-xfixes0, libxcb1 (>= 1.9.2), libxshmfence1, libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)"
+    },
+    {
+      "Package": "libvulkan1",
+      "Version": "1.4.309.0-1",
+      "Filename": "pool/main/v/vulkan-loader/libvulkan1_1.4.309.0-1_amd64.deb",
+      "SHA256": "f47da79cd140264fe21cceb08bc87a71bc7fec05819e4a421f3f518d21101a37",
+      "Size": "130128",
+      "Depends": "libc6 (>= 2.38)"
+    }
+  ]
+}

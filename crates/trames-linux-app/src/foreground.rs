@@ -514,9 +514,6 @@ fn run_inner(
     {
         return Err("with --rootfs or --store the program must be an absolute guest path".into());
     }
-    if cfg!(feature = "guest-amd64") && host.runtime.vulkan_accelerator {
-        return Err("amd64 Vulkan trampolines are not connected".into());
-    }
     // Probe before reading an ELF or mounting a host directory on unsupported hosts.
     trames_kvm::Doctor::inspect().require_probe()?;
     let mut vfs = if let Some(named) = &named {
