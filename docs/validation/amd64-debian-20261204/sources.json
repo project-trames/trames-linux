@@ -1,0 +1,13 @@
+{
+  "linux_base": "a36121772da9b61270fa2ecca5c59329628618c0",
+  "runtime_commit": "e806a472fbf4dcd2edfe83e79603e18e32f44b7a",
+  "source_sha256": {
+    "crates/trames-kvm/examples/amd64-rootfs.rs": "6031dcb904d50f57fe1d820fb9e5d1c078bf1692a46f5943235f5e8a344ee6f1",
+    "crates/trames-linux-app/src/environments.rs": "017aede26f09aa9805763d1d3574b5eb192d88d7013046dac3aaf07fc6065b0c",
+    "scripts/build-amd64-rootfs-tests.py": "d7e2b84062812b1a58bd944143084dbe2481b663fd6edc1bc83b037f3555736e",
+    "scripts/build-amd64-cli-tests.py": "8d411a52821748110f40a7d04eacf011643fbe9fecfb9c6f18f4a743c51bc8a7",
+    "scripts/validate-amd64-cli.py": "f43b3453fc92606e6339af892551d7c1bd61ba7d26608b58acfcb65347a4e6e2",
+    "runtime-version.json": "ae81acea17a8f23f72245e5fa05501b013529eaaf32bccc52a2d3b5fcfba9b8d"
+  },
+  "debian_tested_rootfs_source_sha256": "88808cfc46e6890ea81ce07349a582bb6c63f687ec30d266b2e835936dce2b42"
+}

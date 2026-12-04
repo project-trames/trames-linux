@@ -1,0 +1,23 @@
+{
+  "usr/bin/dash": {
+    "sha256": "a6f559e00b69a4aa4d8cb607be18d9386c5aee55c509e2c075549dcf00e00fc7",
+    "bytes": 129736
+  },
+  "usr/bin/bash": {
+    "sha256": "223fe8564b60636bc738b6178d3ba9a50ef7d791266b0efae6363bb716e4c47f",
+    "bytes": 1298416
+  },
+  "usr/lib/x86_64-linux-gnu/libc.so.6": {
+    "sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662",
+    "bytes": 1995216
+  },
+  "usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": {
+    "sha256": "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21",
+    "bytes": 225672
+  },
+  "etc/debian_version": {
+    "sha256": "3bb928134ac9aa360aadc2ccefaf74fac5a5bf251b2e5e3aa25a92b85321e030",
+    "bytes": 5
+  },
+  "expanded_bytes": 78817023
+}

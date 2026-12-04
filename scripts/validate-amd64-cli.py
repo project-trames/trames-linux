@@ -18,6 +18,8 @@ options = parser.parse_args()
 if options.existing_registry and not options.managed_only:
     parser.error('--existing-registry requires --managed-only')
 bundle = Path(__file__).resolve().parent
+distribution = json.loads((bundle / 'build.json').read_text()).get('distribution', 'alpine')
+assert distribution in ('alpine', 'debian'), distribution
 work = Path(tempfile.mkdtemp(prefix='cli-work-', dir=bundle))
 env = dict(os.environ, TRAMES_HOME=str(options.existing_registry or work / 'registry'))
 # Transient system services may omit the account's normal login environment.
@@ -26,14 +28,14 @@ results = []
 print('CLI records:', work, flush=True)
 
 
-def run(label, *args, code=0):
-    return invoke(label, 'trames', *args, code=code)
+def run(label, *args, code=0, timeout=30):
+    return invoke(label, 'trames', *args, code=code, timeout=timeout)
 
 
-def invoke(label, executable, *args, code=0):
+def invoke(label, executable, *args, code=0, timeout=30):
     result = subprocess.run([str(bundle / executable), *map(str, args)], env=env,
                             stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                            stderr=subprocess.PIPE, timeout=30)
+                            stderr=subprocess.PIPE, timeout=timeout)
     (work / (label + '.stdout')).write_bytes(result.stdout)
     (work / (label + '.stderr')).write_bytes(result.stderr)
     results.append({'case': label, 'exit': result.returncode})
@@ -80,8 +82,11 @@ printf 'cli-rootfs ok\n'
                'test "$(cat /tmp/native-data)" = persistent-amd64; echo cli-store ok') == b'cli-store ok\n'
         assert run('read-file', 'read-file', '--store', store, '--', '/tmp/native-data') == b'persistent-amd64\n'
     if not options.existing_registry:
-        run('env-create', 'env', 'create', 'native', '--distro', 'alpine', '--archive', bundle / 'rootfs.tar.gz',
-            '--cpus', '1', '--memory', '128MiB')
+        run('env-create', 'env', 'create', 'native', '--distro', distribution, '--archive', bundle / 'rootfs.tar.gz',
+            '--cpus', '1', '--memory', '128MiB', timeout=90 if distribution == 'debian' else 30)
+    created = json.loads(run('env-created', 'env', 'inspect', 'native'))
+    assert created['distribution'] == distribution
+    assert created['config']['image']['sha256'] == json.loads((bundle / 'build.json').read_text())['rootfs_sha256']
     run('env-start', 'env', 'start', 'native')
     started = True
     assert b'Usage: trames' in run('injected-cli', '-e', 'native', 'exec', '--', '/usr/bin/trames', '--help')
@@ -93,11 +98,22 @@ printf 'cli-rootfs ok\n'
                for capability in status['data']['capabilities'].values())
     assert run('managed-exec', '-e', 'native', 'exec', '--', '/bin/sh', '-ec',
                'test "$(uname -m)" = x86_64; echo cli-managed ok') == b'cli-managed ok\n'
+    if distribution == 'debian':
+        assert run('managed-glibc', '-e', 'native', 'exec', '--', '/bin/sh', '-ec',
+                   'test "$(dpkg --print-architecture)" = amd64; test "$(getconf GNU_LIBC_VERSION)" = "glibc 2.41"; '
+                   'printf "debian-persistent\\n" >/root/native-data; echo cli-debian ok') == b'cli-debian ok\n'
     run('env-stop', 'env', 'stop', 'native')
     started = False
     state = json.loads(run('env-stopped', 'env', 'inspect', 'native'))
     assert state['running'] is False
-    report = {'native_guest_cli': True, 'named_environment': True}
+    if distribution == 'debian':
+        run('env-restart', 'env', 'start', 'native')
+        started = True
+        assert run('managed-persistent', '-e', 'native', 'exec', '--', '/bin/cat', '/root/native-data') == b'debian-persistent\n'
+        run('env-restop', 'env', 'stop', 'native')
+        started = False
+        assert json.loads(run('env-restopped', 'env', 'inspect', 'native'))['running'] is False
+    report = {'native_guest_cli': True, 'named_environment': True, 'distribution': distribution}
     if not options.managed_only:
         report.update(normal_cli=True, persistent_store=True, wrong_isa_rejected=True)
     print(json.dumps(report), flush=True)

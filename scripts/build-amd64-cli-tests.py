@@ -18,6 +18,7 @@ parser.add_argument('--musl-include', type=Path, required=True)
 parser.add_argument('--musl-lib', type=Path, required=True)
 parser.add_argument('--rootfs', type=Path)
 parser.add_argument('--sha256')
+parser.add_argument('--distro', choices=['alpine', 'debian'], default='alpine')
 parser.add_argument('--probe-only', action='store_true', help='bundle only the normal CLI and native probe validation')
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
@@ -86,7 +87,7 @@ checksums = {name: hashlib.sha256((bundle / name).read_bytes()).hexdigest()
              for name in ['trames', 'kvm-tests', 'app-tests', 'guest-trames', 'guest-arm64', 'rootfs.tar.gz', 'validate-amd64-cli.py']}
 (bundle / 'build.json').write_text(json.dumps({'target': 'x86_64-unknown-linux-musl', 'built_on': host,
     'runtime_commit': subprocess.check_output(['git', '-C', 'runtime', 'rev-parse', 'HEAD'], cwd=root, text=True).strip(),
-    'rootfs_sha256': digest, 'sha256': checksums}, indent=2) + '\n')
+    'rootfs_sha256': digest, 'distribution': args.distro, 'sha256': checksums}, indent=2) + '\n')
 checksums['build.json'] = hashlib.sha256((bundle / 'build.json').read_bytes()).hexdigest()
 (bundle / 'SHA256SUMS').write_text(''.join(value + '  ' + name + '\n' for name, value in checksums.items()))
 shutil.copy2(bundle / 'build.json', out / 'build.json')

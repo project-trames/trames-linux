@@ -1,0 +1,16 @@
+{
+  "target": "x86_64-unknown-linux-musl",
+  "built_on": "aarch64-apple-darwin",
+  "runtime_commit": "e806a472fbf4dcd2edfe83e79603e18e32f44b7a",
+  "rootfs_sha256": "40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+  "distribution": "debian",
+  "sha256": {
+    "trames": "f2e006c68cd1b4f180bed4a7036467dd352eadb6aa3fdfcb55f97e0e957f7979",
+    "kvm-tests": "51c64d912524ac4f70965ca6bf03c410f20cd3447478ed219673a1dbea27e982",
+    "app-tests": "6384181893c2936a300ebfb7fda78d558c947af0966c3ccd6c22d93e89ff5dd2",
+    "guest-trames": "667938a079a05eb5aa9c7ad921e5df2480360b997241d76d59049c2faa24ccfb",
+    "guest-arm64": "a4b9b27406c93d524a3bbebfe3ec5c50caf5ef3f6dc2003979d3e915eba5da8e",
+    "rootfs.tar.gz": "40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+    "validate-amd64-cli.py": "f43b3453fc92606e6339af892551d7c1bd61ba7d26608b58acfcb65347a4e6e2"
+  }
+}

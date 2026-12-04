@@ -439,7 +439,6 @@ fn create(r: &Registry, args: &[String]) -> Result<()> {
 fn catalog(d: &str) -> Result<(&'static str, &'static str)> {
     match d {
         "alpine" => Ok((trames_distro::ALPINE_URL, trames_distro::ALPINE_SHA256)),
-        "debian" if cfg!(feature = "guest-amd64") => Err("the built-in Debian catalog is ARM64; import a native amd64 image with --rootfs until an amd64 archive is pinned".into()),
         "debian" => Ok((trames_distro::DEBIAN_URL, trames_distro::DEBIAN_SHA256)),
         _ => Err("distribution must be alpine or debian".into()),
     }

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Cross-build original dynamic musl/BusyBox acceptance from a verified archive."""
+"""Cross-build original dynamic userspace acceptance from a verified archive."""
 import argparse
 import hashlib
 import json
@@ -17,6 +17,7 @@ parser.add_argument('--musl-include', type=Path, required=True)
 parser.add_argument('--musl-lib', type=Path, required=True)
 parser.add_argument('--rootfs', type=Path, required=True)
 parser.add_argument('--sha256', required=True)
+parser.add_argument('--debian', action='store_true', help='exercise glibc, shell, coreutils and package metadata')
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 assert not subprocess.check_output(['git', '-C', 'runtime', 'status', '--porcelain'], cwd=root, text=True).strip()
@@ -52,12 +53,12 @@ shutil.copy2(args.rootfs, bundle / 'rootfs.tar.gz')
 set -eu
 cd "$(dirname "$0")"
 sha256sum -c SHA256SUMS
-./amd64-rootfs rootfs.tar.gz ''' + digest + '\n')
+./amd64-rootfs rootfs.tar.gz ''' + digest + (' --debian' if args.debian else '') + '\n')
 (bundle / 'run-tests.sh').chmod(0o700)
 checksums = {name: hashlib.sha256((bundle / name).read_bytes()).hexdigest()
              for name in ['amd64-rootfs', 'rootfs.tar.gz', 'run-tests.sh']}
 (bundle / 'SHA256SUMS').write_text(''.join(value + '  ' + name + '\n' for name, value in checksums.items()))
 (out / 'build.json').write_text(json.dumps({'target': 'x86_64-unknown-linux-musl', 'built_on': host,
     'runtime_commit': subprocess.check_output(['git', '-C', 'runtime', 'rev-parse', 'HEAD'], cwd=root, text=True).strip(),
-    'rootfs_sha256': digest, 'sha256': checksums}, indent=2) + '\n')
+    'rootfs_sha256': digest, 'debian': args.debian, 'sha256': checksums}, indent=2) + '\n')
 print(f'Built {bundle}; run only inside a bounded Linux/amd64 KVM service.')
