@@ -52,6 +52,11 @@ path = "examples/amd64-session.rs"
 required-features = ["guest-amd64"]
 
 [[example]]
+name = "amd64-shared-syscalls"
+path = "examples/amd64-shared-syscalls.rs"
+required-features = ["guest-amd64"]
+
+[[example]]
 name = "amd64-runtime"
 path = "examples/amd64-runtime.rs"
 required-features = ["guest-amd64"]
