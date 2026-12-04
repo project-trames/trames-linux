@@ -13,12 +13,12 @@ use std::{
     time::{Duration, Instant},
 };
 use trames_engine::{CpuFault, SliceOutcome};
-use trames_execution::{X86_64Abi, X86_64Exception, X86_64UserState};
+use trames_execution::{GuestAbi, X86_64Abi, X86_64Exception, X86_64UserState};
 use trames_kernel::signal::x86_64::{classify_exception, Exception};
 use trames_memory::{
     parallel::View, Access, CpuMemory, HardwarePageInfo, HardwareStorage, HardwareWait, MemoryError,
 };
-use trames_x86_64::checkpoint::Location;
+use trames_x86_64::checkpoint::{self, Location};
 type Fault = CpuFault<X86_64Abi>;
 type Outcome = SliceOutcome<X86_64Abi>;
 struct Page {
@@ -421,6 +421,29 @@ impl Executor {
                 || self.interrupt.take_request()
             {
                 return Ok(Outcome::Yield { instructions: 0 });
+            }
+            // A guest may install a noncanonical RIP/RSP through ptrace or
+            // signal delivery. Model the user return exception before entering
+            // the trusted monitor; its kernel-mode IRET must never see those
+            // values. Other invalid/incomplete transport state remains a host error.
+            if state.regs.rip >= trames_execution::X86_64Abi::ADDRESS_LIMIT
+                || state.regs.rsp >= trames_execution::X86_64Abi::ADDRESS_LIMIT {
+                let mut checked = state.clone();
+                checked.regs.rip = 0;
+                checked.regs.rsp = 0;
+                if checkpoint::restorable(&checked) {
+                    let bad_ip = state.regs.rip >= trames_execution::X86_64Abi::ADDRESS_LIMIT;
+                    state.trap = if bad_ip { 13 } else { 12 };
+                    state.error_code = 0;
+                    state.fault_address = 0;
+                    state.orig_rax = u64::MAX;
+                    return Err(Fault::Exception(X86_64Exception {
+                        pc: state.regs.rip, vector: state.trap as u32,
+                        error_code: 0, address: Some(0),
+                        signal: if bad_ip { 11 } else { 7 },
+                        code: if bad_ip { 128 } else { 2 },
+                    }));
+                }
             }
             self.machine.restore(state).map_err(Self::host)?;
             self.synchronize(memory)?;

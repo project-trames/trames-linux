@@ -32,6 +32,6 @@ output=subprocess.check_output(cmd,cwd=root,env=env,text=True)
 artifacts=[Path(j['executable']) for line in output.splitlines() if (j:=json.loads(line)).get('reason')=='compiler-artifact' and j.get('executable') and j['target']['name']=='trames']
 assert len(artifacts)==1
 a.out.mkdir(parents=True,exist_ok=True);shutil.copy2(artifacts[0],a.out/'trames')
-record=dict(runtime=pin,host=host,command=cmd,rustflags=flags,sha256=hashlib.sha256((a.out/'trames').read_bytes()).hexdigest())
+record=dict(runtime=pin,product_revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),host=host,command=cmd,rustflags=flags,sha256=hashlib.sha256((a.out/'trames').read_bytes()).hexdigest())
 (a.out/'cli-build.json').write_text(json.dumps(record,indent=2)+'\n')
 print(json.dumps(record,indent=2))
