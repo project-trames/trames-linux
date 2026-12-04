@@ -13,6 +13,8 @@ type Outcome = SliceOutcome<X86_64Abi>;
 #[derive(Clone, Default)]
 pub struct Cpu {
     pub state: X86_64UserState,
+    #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+    media_calls: trames_x86_64::native::MediaCalls,
 }
 impl X86_64RegisterFile for Cpu {
     #[inline(always)]
@@ -78,7 +80,9 @@ impl Cpu {
         #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
         {
             match engine.prepare() {
-                Ok(executor) => executor.run(&mut self.state, memory, quantum),
+                Ok(executor) => {
+                    executor.run_with_media(&mut self.state, memory, quantum, self.media_calls)
+                }
                 Err(error) => Outcome::Fault(error),
             }
         }
@@ -127,6 +131,8 @@ impl trames_engine::Cpu<X86_64Abi> for Cpu {
     fn new(pc: u64, sp: u64) -> Self {
         Self {
             state: X86_64UserState::for_exec(pc, sp),
+            #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+            media_calls: Default::default(),
         }
     }
     fn sp(&self) -> u64 {
@@ -152,7 +158,22 @@ impl trames_engine::Cpu<X86_64Abi> for Cpu {
         assert!(!enabled, "KVM executes original amd64 instructions");
     }
     fn set_vulkan_calls(&mut self, enabled: bool) {
-        assert!(!enabled, "amd64 Vulkan trampolines are not connected");
+        #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+        self.media_calls.set(trames_x86_64::native::VULKAN, enabled);
+        #[cfg(not(all(target_os = "linux", target_arch = "x86_64")))]
+        let _ = enabled;
+    }
+    fn set_audio_calls(&mut self, enabled: bool) {
+        #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+        self.media_calls.set(trames_x86_64::native::AUDIO, enabled);
+        #[cfg(not(all(target_os = "linux", target_arch = "x86_64")))]
+        let _ = enabled;
+    }
+    fn set_video_calls(&mut self, enabled: bool) {
+        #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+        self.media_calls.set(trames_x86_64::native::VIDEO, enabled);
+        #[cfg(not(all(target_os = "linux", target_arch = "x86_64")))]
+        let _ = enabled;
     }
     fn set_single_step(&mut self, enabled: bool) {
         self.state.regs.rflags =

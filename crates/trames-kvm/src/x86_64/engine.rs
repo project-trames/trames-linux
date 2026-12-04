@@ -389,11 +389,21 @@ impl Executor {
         *state = self.machine.capture(location)?;
         Ok(event)
     }
+    #[cfg(any(test, feature = "guest-amd64"))]
     pub fn run(
         &mut self,
         state: &mut X86_64UserState,
         memory: &mut View,
         quantum: Duration,
+    ) -> Outcome {
+        self.run_with_media(state, memory, quantum, Default::default())
+    }
+    pub fn run_with_media(
+        &mut self,
+        state: &mut X86_64UserState,
+        memory: &mut View,
+        quantum: Duration,
+        media: trames_x86_64::native::MediaCalls,
     ) -> Outcome {
         self.wait = None;
         let logical_fault = (
@@ -506,6 +516,29 @@ impl Executor {
                         self.budget = guard.take().map(|guard| (end, guard));
                     }
                     return Ok(Outcome::Syscall { instructions: 0 });
+                }
+                // Only an enabled media selector and the exact UD2/TR slot
+                // become a native call. Resource/stub authorization is still
+                // owned by Runtime before effects; ordinary UD2 remains #UD.
+                if state.trap == 6
+                    && media.accepts(&state.regs)
+                    && memory.fetch_u32(state.regs.rip) == Ok(trames_x86_64::native::INSTRUCTION)
+                {
+                    (
+                        state.trap,
+                        state.error_code,
+                        state.fault_address,
+                        state.orig_rax,
+                    ) = logical_fault;
+                    if self.assignment {
+                        self.budget = guard.take().map(|guard| (end, guard));
+                    }
+                    return Ok(Outcome::NativeCall {
+                        instructions: 0,
+                        pc: state.regs.rip,
+                        module: state.regs.r10,
+                        function: state.regs.r11,
+                    });
                 }
                 match classify_exception(state, self.machine.debug_status()) {
                     Some(Exception::PageFault { address, access }) => {

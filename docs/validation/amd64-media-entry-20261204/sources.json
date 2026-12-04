@@ -1,0 +1,11 @@
+{
+  "runtime_commit": "d1d0d21b5b64a396729a96294c71540ce323da49",
+  "sha256": {
+    "runtime/crates/trames-x86_64/src/native.rs": "4fbc2ebd0ea46ed56e8a29cd1f85258792f9197e680b2e28ad4d7e28dc6e3926",
+    "crates/trames-kvm/src/x86_64/cpu.rs": "99b8c685a42331af1cb902e218da583377d13ce4ebad8d685ccd9e35dad92116",
+    "crates/trames-kvm/src/x86_64/cpu/tests.rs": "848c961d080cb9c71b0d21af5252380a6d2f47f01694b2c9aadf5fee91af01c4",
+    "crates/trames-kvm/src/x86_64/engine.rs": "2fd59e836061f3c8d67573a50d097786bb4bd56ac4095f53de400925a4c83dea",
+    "scripts/build-amd64-kvm-tests.py": "00b2e81a6ac247f24b4122e87cfa437be2af492c63fd6dbd7c732d6ad4055d45",
+    "runtime/crates/trames-session/src/profile.rs": "bf3bf260fb3e57bc5ce3adb93dc4c21a62b44db0f1cea0b9380777d2b65a46f8"
+  }
+}

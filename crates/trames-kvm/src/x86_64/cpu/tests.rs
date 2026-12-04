@@ -179,3 +179,105 @@ fn public_cpu_interrupts_uncooperative_code_and_retires_handles() {
         "expired explicit deadline executes no user work"
     );
 }
+
+#[test]
+#[ignore = "requires real Linux/amd64 KVM and 4KiB host pages"]
+fn media_entry_is_opt_in_task_local_and_returns_through_hardware_ret() {
+    use trames_x86_64::native;
+    let mut engine = Engine::default();
+    for module in [native::AUDIO, native::VIDEO, native::VULKAN] {
+        let mut code = native::stub(module as u32, 1).to_vec();
+        code.resize(32, 0x90);
+        code.extend_from_slice(&[0x48, 0x89, 0xc3, 0xb8, 39, 0, 0, 0, 0x0f, 0x05]);
+        let mut memory = memory(&code);
+        memory
+            .write_array(DATA + 512, (CODE + 32).to_le_bytes())
+            .unwrap();
+        let mut cpu = Cpu::new(CODE, DATA + 512);
+        cpu.state.regs.rdi = 7;
+        cpu.state.regs.rsi = DATA;
+        cpu.state.regs.rdx = 128;
+        cpu.state.regs.r12 = 0x12345678;
+        cpu.state.fs_base = DATA + 64;
+        cpu.state.gs_base = DATA + 128;
+        cpu.state.orig_rax = 99;
+        let fp = cpu.state.fp.clone();
+        assert!(matches!(event(&mut cpu, &mut engine, &mut memory),
+            Outcome::Fault(Fault::Exception(e)) if e.vector == 6 && e.signal == 4));
+        cpu.set_pc(CODE);
+        cpu.state.trap = 3;
+        cpu.state.error_code = 77;
+        cpu.state.fault_address = 0x1234;
+        cpu.state.orig_rax = 99;
+        match module {
+            native::AUDIO => cpu.set_audio_calls(true),
+            native::VIDEO => cpu.set_video_calls(true),
+            _ => cpu.set_vulkan_calls(true),
+        }
+        assert!(matches!(event(&mut cpu, &mut engine, &mut memory),
+            Outcome::NativeCall {pc, module: accepted, function: 1, instructions: 0}
+            if pc == CODE + native::CALL_OFFSET as u64 && accepted == module));
+        assert_eq!(native::arguments(&cpu.state.regs), [7, DATA, 128]);
+        assert_eq!(
+            (
+                cpu.state.trap,
+                cpu.state.error_code,
+                cpu.state.fault_address,
+                cpu.state.orig_rax
+            ),
+            (3, 77, 0x1234, 99)
+        );
+        assert_eq!(cpu.state.fp, fp);
+        assert_eq!(
+            (cpu.state.fs_base, cpu.state.gs_base, cpu.state.regs.r12),
+            (DATA + 64, DATA + 128, 0x12345678)
+        );
+        // Sharing this worker/VM cannot grant a fresh task the caller's opt-in.
+        let mut denied = Cpu::new(CODE, DATA + 512);
+        denied.restore_architectural_state(&cpu.state);
+        assert!(matches!(event(&mut denied, &mut engine, &mut memory),
+            Outcome::Fault(Fault::Exception(e)) if e.vector == 6 && e.signal == 4));
+        // A cloned task retains the pending call and its explicit opt-in.
+        let mut resumed = cpu.clone();
+        assert!(matches!(
+            event(&mut resumed, &mut engine, &mut memory),
+            Outcome::NativeCall { .. }
+        ));
+        native::complete(&mut resumed.state.regs, CODE + 12, 42, true);
+        assert!(matches!(
+            event(&mut resumed, &mut engine, &mut memory),
+            Outcome::Syscall { .. }
+        ));
+        assert_eq!(
+            (
+                resumed.state.regs.rbx,
+                resumed.state.regs.rdx,
+                resumed.state.regs.rsp
+            ),
+            (42, 1, DATA + 520)
+        );
+        assert_eq!(resumed.syscall_number(), 39);
+    }
+}
+
+#[test]
+#[ignore = "requires real Linux/amd64 KVM and 4KiB host pages"]
+fn media_entry_rejects_unknown_functions_and_changed_marker() {
+    use trames_x86_64::native;
+    let mut engine = Engine::default();
+    for (module, function, corrupt) in [
+        (native::AUDIO, 2, false),
+        (0x10009, 1, false),
+        (native::AUDIO, 1, true),
+    ] {
+        let mut code = native::stub(module as u32, function);
+        if corrupt {
+            code[14] ^= 1;
+        }
+        let mut memory = memory(&code);
+        let mut cpu = Cpu::new(CODE, DATA + 512);
+        cpu.set_audio_calls(true);
+        assert!(matches!(event(&mut cpu, &mut engine, &mut memory),
+            Outcome::Fault(Fault::Exception(e)) if e.vector == 6 && e.signal == 4));
+    }
+}
