@@ -1,0 +1,7 @@
+running
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6513         194          84        1432        1261
+Swap:           7771         728        7043
+some avg10=0.00 avg60=0.00 avg300=0.00 total=5596587
+full avg10=0.00 avg60=0.00 avg300=0.00 total=5006095
+/sys/bus/pci/drivers/i915

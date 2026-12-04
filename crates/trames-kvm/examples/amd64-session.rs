@@ -16,6 +16,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some("--uring-only") => Some("uring"),
         Some("--mmsg-only") => Some("mmsg"),
         Some("--locks-only") => Some("locks"),
+        Some("--vulkan-only") => Some("vulkan"),
+        Some("--vulkan-disabled-only") => Some("vulkan-disabled"),
         Some("--audio-only") => Some("audio"),
         Some("--audio-disabled-only") => Some("audio-disabled"),
         Some("--splice-only") => Some("splice"),
@@ -44,9 +46,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         if matches!(fixture, "mmsg" | "udp-errors") {
             vfs.configure_network(trames_vfs::NetworkMode::Loopback)?;
         }
-        if fixture == "audio" {
-            vfs.import_file(b"/audio-test", image.clone())?;
-            vfs.chmod_at(-100, b"/audio-test", 0o755)?;
+        if matches!(fixture, "audio" | "vulkan") {
+            vfs.import_file(format!("/{fixture}-test").as_bytes(), image.clone())?;
+            vfs.chmod_at(-100, format!("/{fixture}-test").as_bytes(), 0o755)?;
         }
         let mut runtime = Runtime::<trames_kvm::x86_64::Cpu>::load_with_options(
             &image,
@@ -55,6 +57,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             vfs,
             RuntimeOptions {
                 audio_output: fixture == "audio",
+                vulkan_accelerator: fixture == "vulkan",
                 memory_limits: MemoryLimits {
                     per_process: 32 << 20,
                     total: 128 << 20,
@@ -88,6 +91,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"msync\":true,\"mincore\":true,\"madvise\":true,\"cow_writeback\":true}}");
         } else if matches!(fixture, "halt" | "poweroff") {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"guest_power_control\":\"{fixture}\",\"host_power_api\":false}}");
+        } else if matches!(fixture, "vulkan" | "vulkan-disabled") {
+            println!("{{\"hardware_executed\":true,\"production_session\":true,\"vulkan_bridge\":\"{fixture}\",\"host_driver_opened\":false}}");
         } else if matches!(fixture, "audio" | "audio-disabled") {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"audio_bridge\":\"{fixture}\",\"host_stream_opened\":false}}");
         } else if fixture == "splice" {

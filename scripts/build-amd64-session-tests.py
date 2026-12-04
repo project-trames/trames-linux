@@ -21,6 +21,7 @@ mode.add_argument('--uring-only', action='store_true', help='build only the nati
 mode.add_argument('--mmsg-only', action='store_true', help='build only the native/Session message batch comparison')
 mode.add_argument('--udp-errors-only', action='store_true', help='build native/Session UDP error queue comparison')
 mode.add_argument('--memory-queries-only', action='store_true', help='build native/Session memory advice, residency and writeback comparison')
+mode.add_argument('--vulkan-only', action='store_true', help='build guest-only Vulkan bridge, memory and authority checks')
 mode.add_argument('--audio-only', action='store_true', help='build guest-only audio bridge, authorization and capability checks')
 mode.add_argument('--splice-only', action='store_true', help='build native/Session pipe transfer, wakeup and signal comparison')
 mode.add_argument('--xattr-only', action='store_true', help='build native/Session extended attribute comparison')
@@ -80,7 +81,15 @@ def build_c(source, name, extra=(), objects=()):
                     musl / 'crt1.o', musl / 'crti.o', obj, *objects, '-L' + str(musl), '-lc',
                     musl / 'crtn.o', '-o', bundle / (name + '.elf')], check=True)
 
-if args.audio_only:
+if args.vulkan_only:
+    calls = out / 'vulkan-calls.o'
+    subprocess.run(['clang', '--target=x86_64-linux-gnu', '-c',
+                    root / 'runtime/crates/trames-vulkan/guest/calls-amd64.S', '-o', calls], check=True)
+    build_c('amd64-session-vulkan.c', 'session-vulkan', objects=[calls])
+    # Private UD2/TR media entries must never run as native host applications.
+    commands = 'for cpus in 1 2 4; do\n    TRAMES_TEST_CPUS="$cpus" ./amd64-session --vulkan-only session-vulkan.elf\ndone\n./amd64-session --vulkan-disabled-only session-vulkan.elf\n'
+    names = ['amd64-session', 'session-vulkan.elf', 'run-tests.sh']
+elif args.audio_only:
     calls = out / 'audio-calls.o'
     subprocess.run(['clang', '--target=x86_64-linux-gnu', '-c',
                     root / 'runtime/crates/trames-audio/guest/calls-amd64.S', '-o', calls], check=True)
@@ -186,6 +195,7 @@ checksums = {name: hashlib.sha256((bundle / name).read_bytes()).hexdigest() for 
     'built_on': host, 'guest_task_profile': 'amd64', 'production_session': True,
     'musl_archive_sha256': hashlib.sha256((musl / 'libc.a').read_bytes()).hexdigest(),
     'audio_only': args.audio_only,
+    'vulkan_only': args.vulkan_only,
     'splice_only': args.splice_only,
     'xattr_only': args.xattr_only,
     'nodes_only': args.nodes_only,

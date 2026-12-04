@@ -1,0 +1,17 @@
+Running as unit: trames-amd64-vulkan-session-20261204.service
+amd64-session: OK
+session-vulkan.elf: OK
+run-tests.sh: OK
+{"hardware_executed":true,"production_session":true,"vulkan_bridge":"vulkan","host_driver_opened":false}
+vulkan exit=Exit { code: 0, instructions: 26 }, stdout=[118, 117, 108, 107, 97, 110, 45, 97, 109, 100, 54, 52, 32, 111, 107, 10], stderr=[], syscalls=55
+{"hardware_executed":true,"production_session":true,"vulkan_bridge":"vulkan","host_driver_opened":false}
+vulkan exit=Exit { code: 0, instructions: 26 }, stdout=[118, 117, 108, 107, 97, 110, 45, 97, 109, 100, 54, 52, 32, 111, 107, 10], stderr=[], syscalls=56
+{"hardware_executed":true,"production_session":true,"vulkan_bridge":"vulkan","host_driver_opened":false}
+vulkan exit=Exit { code: 0, instructions: 26 }, stdout=[118, 117, 108, 107, 97, 110, 45, 97, 109, 100, 54, 52, 32, 111, 107, 10], stderr=[], syscalls=56
+{"hardware_executed":true,"production_session":true,"vulkan_bridge":"vulkan-disabled","host_driver_opened":false}
+vulkan-disabled exit=Exit { code: 0, instructions: 0 }, stdout=[118, 117, 108, 107, 97, 110, 45, 100, 105, 115, 97, 98, 108, 101, 100, 45, 97, 109, 100, 54, 52, 32, 111, 107, 10], stderr=[], syscalls=8
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 587ms
+CPU time consumed: 551ms
+Memory peak: 5.9M (swap: 0B)

@@ -274,8 +274,11 @@ also pass native/KVM sample comparisons with one and four workers.
 installs the matching bundled plugin and preserves user configuration across
 output/input permission changes. [Alpine/musl audio](docs/validation/amd64-musl-audio-20261204.md)
 also passes the same PCM and named-environment acceptance. Physical audio hardware,
-long-running load and latency remain unvalidated. Compute/allocator,
-Vulkan and video accelerators still fail explicitly in this profile. These headless
+long-running load and latency remain unvalidated. The
+[Vulkan Session bridge](docs/validation/amd64-vulkan-session-20261204.md) now passes
+KVM call authorization, user-memory and process-lifecycle checks; a guest ICD and
+real Vulkan device/compute acceptance are still pending. The Linux CLI keeps Vulkan,
+compute/allocator and video accelerators disabled in this profile. These headless
 results do not establish desktop or GPU acceptance; those bridges and other guest
 CLI host actions remain integration work. Execution is same-ISA only, with KVM on
 Linux/amd64; there is no amd64 interpreter. Windows/WHP is a future host port.
