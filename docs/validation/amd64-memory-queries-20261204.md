@@ -38,3 +38,20 @@ Linux/ARM 的共享 Runtime 检查和 Apple/ARM 的 amd64 product 边界检查�
 
 Linux/amd64 example 严格 clippy、改动 Rust 格式、Python 构建脚本语法、boundary
 gate 与 diff 检查通过；常规 CLI 从同一 pin 重建后再运行已安装的应用用例。
+
+## 常规 CLI 应用结果
+
+固定 pin 构建通过原 `env start → exec Python → exec Node → env stop → inspect`，
+7 条命令全部退出 0；stdout 分别精确为 `python-amd64 ok\n` 和
+`node-amd64 ok\n`，stderr 为空，最终 running=false。没有重装/替换原 guest 应用
+或禁用失败的断言，使用已安装的 Debian Python 3.13.5 与 Node v20.19.2。
+
+- Python：子 shell、4 个线程 hash、fork/pipe/join、文件 mmap.flush 与内容核对、
+  SQLite transaction/select、asyncio loopback TCP。
+- Node：V8 执行原脚本、子 shell、crypto SHA256、Worker 线程及退出、异步文件
+  创建/重命名/stat/删除、loopback TCP。
+
+整组 **57.055s**、CPU **55.854s**、peak **192M**、swap **0B**；宿主 running、
+available **1216 MiB**，memory PSI 平均值 0。产物为 debug/opt-level=0、单核
+低优先级功能验收，不能当作原生性能倍率或全部 Python/Node 功能覆盖。其他未变
+的包下载/安装、KVM CPU、网络细项和图形/媒体验收没有重复运行。
