@@ -26,14 +26,14 @@ p.add_argument('--runner',type=Path,help='explicit prebuilt CLI matching build.j
 p.add_argument('--weston-sysroot',type=Path,help='checksum-verified original Debian Weston/Xwayland sysroot')
 p.add_argument('--xterm-sysroot',type=Path,help='checksum-verified original Debian xterm sysroot')
 p.add_argument('--native-xwm-probe',type=Path,help='prebuilt native late-adoption regression directory with build.json')
-p.add_argument('--case',action='append',choices=[f'kvm-{cpus}-{kind}' for cpus in [1,4] for kind in ['desktop','clipboard','xwayland','alarm']]+['native-alarm','native-xwm-adoption','terminal-weston','terminal-xterm'],
+p.add_argument('--case',action='append',choices=[f'kvm-{cpus}-{kind}' for cpus in [1,4] for kind in ['desktop','clipboard','xwayland','alarm','ime-wayland','ime-x11']]+['native-alarm','native-xwm-adoption','terminal-weston','terminal-xterm'],
     help='run only selected cells; retain prior passing evidence for other cells')
 a = p.parse_args()
 base = Path(__file__).resolve().parent; wsi = a.wsi_bundle.resolve()
 runner = a.runner.resolve() if a.runner else wsi/'trames'
 if bool(a.weston_sysroot) != bool(a.xterm_sysroot): p.error('both application sysroots are required together')
 applications = a.weston_sysroot is not None
-if a.case and any('xwayland' in c or c.startswith('terminal-') or c == 'native-xwm-adoption' for c in a.case) and not applications:
+if a.case and any('xwayland' in c or 'ime-' in c or c.startswith('terminal-') or c == 'native-xwm-adoption' for c in a.case) and not applications:
     p.error('application cases require both sysroots')
 if a.case and 'native-xwm-adoption' in a.case and not a.native_xwm_probe:
     p.error('native-xwm-adoption requires --native-xwm-probe')
@@ -46,6 +46,12 @@ for directory in [base,wsi]+([a.weston_sysroot.resolve(),a.xterm_sysroot.resolve
 build = json.loads((base/'build.json').read_text())
 assert digest(runner) == build['runner_sha256']
 if applications: assert build.get('xwayland') and build.get('guest_libc') == 'glibc'
+ime = build.get('ime',False) and (not a.case or any('ime-' in c for c in a.case))
+if a.case and any('ime-' in c for c in a.case): assert ime, 'IME fixtures missing'
+if ime:
+    peer = json.loads((base/'xim-peer-build.json').read_text())
+    assert peer['runtime_commit'] == build['runtime_commit']
+    assert digest(base/'xim-peer') == peer['binary_sha256']
 assert digest(wsi/'SHA256SUMS') == build['wsi_manifest_sha256']
 spec = importlib.util.spec_from_file_location('desktop',base/'validate-desktop.py')
 d = importlib.util.module_from_spec(spec); spec.loader.exec_module(d)
@@ -89,6 +95,7 @@ with tempfile.TemporaryDirectory(prefix='amd64-desktop-',dir=out) as temporary:
                 assert selector.select(10), 'Xvfb startup timeout'
                 display = stream.readline().decode().strip(); assert display.isdecimal(), display
             env['DISPLAY'] = ':'+display
+            if ime: env['XMODIFIERS'] = '@im=trames-test'
             doctor = subprocess.run([runner,'doctor','--json','--require-kvm'],env=env,capture_output=True,timeout=10)
             (out/'doctor.stdout').write_bytes(doctor.stdout); (out/'doctor.stderr').write_bytes(doctor.stderr); doctor.check_returncode()
             def guest(cpus,fixture,case):
@@ -155,6 +162,9 @@ with tempfile.TemporaryDirectory(prefix='amd64-desktop-',dir=out) as temporary:
                     shutil.copytree(source,template/target,dirs_exist_ok=True)
                 helper = xterm/'usr/lib/x86_64-linux-gnu/utempter/utempter'
                 if helper.exists(): install(helper,'/usr/lib/x86_64-linux-gnu/utempter/utempter')
+                if ime:
+                    for path in ['usr/share/X11/locale','usr/lib/locale/C.utf8']:
+                        shutil.copytree(Path('/')/path,template/path,dirs_exist_ok=True)
                 for directory in ['tmp','run','root','dev','proc','usr/bin']:
                     (template/directory).mkdir(parents=True,exist_ok=True)
                 (template/'tmp').chmod(0o1777)
@@ -186,6 +196,7 @@ with tempfile.TemporaryDirectory(prefix='amd64-desktop-',dir=out) as temporary:
                     root = temp/case.name; shutil.copytree(template,root)
                     return d.Process([runner,'run','--rootfs',root,'--desktop','x11',
                         '--desktop-renderer','software','--xwayland-launcher',base/'launcher',
+                        *(['--setenv','LC_ALL=C.UTF-8'] if ime else []),
                         '--cpus',cpus,'--timeout-ms','60000','--','/bin/sh','-ec',command],env,case)
                 for cpus in [1,4]:
                     name = f'kvm-{cpus}-xwayland'
@@ -195,6 +206,43 @@ with tempfile.TemporaryDirectory(prefix='amd64-desktop-',dir=out) as temporary:
                         details = d.interaction(child,base/'probe',env,x11=True)
                         rows.append(dict(case=name,passed=True,**details)); save(False); print(name+': passed',flush=True)
                     finally: child.close()
+                if ime:
+                    for cpus in [1,4]:
+                        for x11 in [False,True]:
+                            name = f'kvm-{cpus}-ime-'+('x11' if x11 else 'wayland')
+                            if a.case and name not in a.case: continue
+                            im = d.Process([base/'xim-peer','host_xim_peer','--ignored','--exact','--nocapture'],env,out/(name+'-im'))
+                            child = None
+                            try:
+                                im.expect(b'xim-ready')
+                                command = prefix+'DISPLAY=:0 /test/xim-client' if x11 else '/test/interop-client'
+                                child = app(cpus,command,out/name)
+                                if x11:
+                                    child.expect(b'guest-xim-ready')
+                                    title = 'Trames XIM acceptance'
+                                else:
+                                    child.expect(b'size ')
+                                    title = d.TITLE
+                                    d.pixels(base/'probe',env,title,b'pixels 240 160 20c040\n')
+                                d.probe(base/'probe',env,title,'focus')
+                                if not x11:
+                                    child.expect(b'focus-in'); send(child,'text')
+                                im.expect(b'xim-focus')
+                                if x11:
+                                    subprocess.run([base/'xim-control'],env=env,check=True,timeout=10)
+                                    child.expect('guest-xim-commit 中文输入 ✅\n'.encode())
+                                else:
+                                    for code,marker in [(39,'preedit 拼音'),(36,'commit 中文输入 ✅\n')]:
+                                        for pressed in [1,0]: d.probe(base/'probe',env,title,'key',code,pressed)
+                                        child.expect(marker.encode())
+                                    send(child,'quit'); child.expect(b'interop-done')
+                                child.finish()
+                                rows.append(dict(case=name,passed=True,utf8_commit=True,
+                                    preedit_observed=not x11,original_xlib=x11))
+                                save(False); print(name+': passed',flush=True)
+                            finally:
+                                if child: child.close()
+                                im.close()
                 for x11 in [False,True]:
                     name = 'terminal-'+('xterm' if x11 else 'weston')
                     if a.case and name not in a.case: continue

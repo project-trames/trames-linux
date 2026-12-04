@@ -1,0 +1,10 @@
+Running as unit: trames-amd64-ime-20261204.service
+kvm-1-ime-wayland: passed
+kvm-1-ime-x11: passed
+kvm-4-ime-wayland: passed
+kvm-4-ime-x11: passed
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 19.737s
+CPU time consumed: 19.265s
+Memory peak: 455.6M (swap: 0B)

@@ -1,0 +1,22 @@
+[
+  "/var/tmp/trames-amd64-xwm-adoption-20261204/trames",
+  "run",
+  "--rootfs",
+  "/var/tmp/trames-amd64-ime-20261204/acceptance/amd64-desktop-nrfpkdk5/kvm-1-ime-wayland",
+  "--desktop",
+  "x11",
+  "--desktop-renderer",
+  "software",
+  "--xwayland-launcher",
+  "/var/tmp/trames-amd64-ime-20261204/launcher",
+  "--setenv",
+  "LC_ALL=C.UTF-8",
+  "--cpus",
+  "1",
+  "--timeout-ms",
+  "60000",
+  "--",
+  "/bin/sh",
+  "-ec",
+  "/test/interop-client"
+]

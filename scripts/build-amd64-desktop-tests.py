@@ -23,7 +23,11 @@ p.add_argument('--runner',type=Path,help='prebuilt CLI override, verified separa
 p.add_argument('--xwayland-launcher-sysroot',type=Path,help='musl development sysroot for the static Xwayland launcher; enables GNU guest X11 fixtures')
 p.add_argument('--weston-sysroot',type=Path,help='original Debian Weston/Xwayland binaries to bind into the application manifest')
 p.add_argument('--xterm-sysroot',type=Path,help='original Debian xterm binary to bind into the application manifest')
+p.add_argument('--ime-sysroot', type=Path, help='original Xlib headers and shared library')
+p.add_argument('--xim-peer', type=Path, help='prebuilt native XIM protocol peer directory')
 a = p.parse_args()
+if bool(a.ime_sysroot) != bool(a.xim_peer): p.error('IME requires both --ime-sysroot and --xim-peer')
+if a.ime_sysroot and not a.xwayland_launcher_sysroot: p.error('IME currently requires GNU application fixtures')
 if bool(a.musl_sysroot) != bool(a.musl_wayland_sysroot):
     p.error('both musl sysroots are required together')
 if a.xwayland_launcher_sysroot and a.musl_sysroot:
@@ -57,6 +61,10 @@ commands = {
 if a.xwayland_launcher_sysroot:
     commands['x11-client'] = [fixtures/'desktop-x11.c','-l:libxcb.so.1']
     commands['alarm-client'] = [fixtures/'amd64-alarm.c']
+if a.ime_sysroot:
+    cc += ['-I'+str(a.ime_sysroot.resolve()/'usr/include'), '-L'+str(a.ime_sysroot.resolve()/'usr/lib/x86_64-linux-gnu')]
+    commands['xim-client'] = [fixtures/'interop-xim-client.c', '-l:libX11.so.6', '-l:libxcb.so.1']
+    commands['xim-control'] = [fixtures/'xim-control.c', '-l:libxcb.so.1', '-l:libxcb-xtest.so.0']
 guest_cc = cc
 guest_libs = libs
 loader = '/lib64/ld-linux-x86-64.so.2'
@@ -90,6 +98,15 @@ if a.xwayland_launcher_sysroot:
         '-L'+str(static_libs),'-lc',str(static_libs/'crtn.o'),'-o',str(out/'launcher')]
     (out/'launcher.command.json').write_text(json.dumps(argv,indent=2)+'\n')
     subprocess.run(argv,check=True)
+if a.ime_sysroot:
+    copy(out/'xim-client',out/'rootfs/test/xim-client')
+    copy(a.ime_sysroot/'usr/lib/x86_64-linux-gnu/libX11.so.6',out/'rootfs/usr/lib/x86_64-linux-gnu/libX11.so.6')
+    peer = json.loads((a.xim_peer/'build.json').read_text())
+    assert peer['source_sha256'] == digest(repo/'crates/trames-linux-app/src/interop_tests.rs')
+    assert peer.get('peer') == 'xim' and digest(a.xim_peer/'xim') == peer['binary_sha256']
+    assert peer['runtime_commit'] == subprocess.check_output(['git','-C',repo/'runtime','rev-parse','HEAD'],text=True).strip()
+    copy(a.xim_peer/'xim',out/'xim-peer')
+    copy(a.xim_peer/'build.json',out/'xim-peer-build.json')
 if a.musl_sysroot:
     for name in ['ld-musl-x86_64.so.1','libc.musl-x86_64.so.1']:
         copy(musl/'lib'/name,out/'rootfs/lib'/name)
@@ -109,10 +126,11 @@ inputs = [fixtures/name for name in ['desktop-client.c','interop-client.c','desk
 inputs += [protocols/name for name in ['xdg-shell-protocol.c','xdg-shell-client-protocol.h','text-input-v3-protocol.c','text-input-v3-client-protocol.h']]
 if a.xwayland_launcher_sysroot:
     inputs += [fixtures/'desktop-x11.c',fixtures/'amd64-alarm.c',repo/'tools/xwayland-launcher.c']
+if a.ime_sysroot: inputs += [fixtures/'interop-xim-client.c', fixtures/'xim-control.c', repo/'crates/trames-linux-app/src/interop_tests.rs']
 (out/'build.json').write_text(json.dumps(dict(build_host=platform.platform(),target='x86_64-linux-gnu',
     guest_libc='musl' if a.musl_sysroot else 'glibc',
     runtime_commit=subprocess.check_output(['git','-C',repo/'runtime','rev-parse','HEAD'],text=True).strip(),
-    xwayland=a.xwayland_launcher_sysroot is not None,
+    xwayland=a.xwayland_launcher_sysroot is not None, ime=a.ime_sysroot is not None,
     application_binaries={name:digest(directory/'usr/bin'/name) for name,directory in
         [('Xwayland',a.weston_sysroot),('weston-terminal',a.weston_sysroot),('xterm',a.xterm_sysroot)]}
         if a.xwayland_launcher_sysroot else {},

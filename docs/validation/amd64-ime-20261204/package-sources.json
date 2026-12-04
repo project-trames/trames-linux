@@ -1,0 +1,29 @@
+{
+  "index_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+  "packages": [
+    {
+      "Package": "libx11-6",
+      "Version": "2:1.8.12-1",
+      "Filename": "pool/main/libx/libx11/libx11-6_1.8.12-1_amd64.deb",
+      "SHA256": "b5a3fd3bf8c8fd0364bfb9bea00dcba7fc301229bd02dded084632d31f5b0fb3",
+      "Size": "815292",
+      "Depends": "libc6 (>= 2.38), libxcb1 (>= 1.11.1), libx11-data"
+    },
+    {
+      "Package": "libx11-dev",
+      "Version": "2:1.8.12-1",
+      "Filename": "pool/main/libx/libx11/libx11-dev_1.8.12-1_amd64.deb",
+      "SHA256": "530de60c9c6dadd997ae7d74eca2a41b25e849373a5ad5dcdb619aa05713d6e0",
+      "Size": "894476",
+      "Depends": "libx11-6 (= 2:1.8.12-1), libxau-dev, libxdmcp-dev, x11proto-dev (>= 2019.2-1), xtrans-dev, libxcb1-dev"
+    },
+    {
+      "Package": "x11proto-dev",
+      "Version": "2024.1-1",
+      "Filename": "pool/main/x/xorgproto/x11proto-dev_2024.1-1_all.deb",
+      "SHA256": "6a6764500eb8171d3cd6d793c09902974f8ea87bd20c68d9eac5f1eeaf3fc407",
+      "Size": "602628",
+      "Depends": "xorg-sgml-doctools (>= 1:1.5)"
+    }
+  ]
+}

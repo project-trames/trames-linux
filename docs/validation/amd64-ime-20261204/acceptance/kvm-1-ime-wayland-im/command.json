@@ -1,0 +1,7 @@
+[
+  "/var/tmp/trames-amd64-ime-20261204/xim-peer",
+  "host_xim_peer",
+  "--ignored",
+  "--exact",
+  "--nocapture"
+]
