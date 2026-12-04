@@ -1,0 +1,16 @@
+[
+  "/var/tmp/trames-amd64-wsi-glibc-20261204/trames",
+  "run",
+  "--rootfs",
+  "/var/tmp/trames-amd64-desktop-glibc-20261204/acceptance-initial/amd64-desktop-dyivu3__/guest",
+  "--desktop",
+  "x11",
+  "--desktop-renderer",
+  "software",
+  "--cpus",
+  "1",
+  "--timeout-ms",
+  "45000",
+  "--",
+  "/test/desktop-client"
+]

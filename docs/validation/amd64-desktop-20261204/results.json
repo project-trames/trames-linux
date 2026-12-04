@@ -1,0 +1,118 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "case": "kvm-1-desktop",
+      "passed": true,
+      "pixels": [
+        "pixels 240 160 20c040",
+        "pixels 240 160 c04020",
+        "pixels 240 160 2040c0",
+        "pixels 320 200 2040c0",
+        "pixels 320 200 2040c0"
+      ],
+      "idle_cpu_seconds": 0.02,
+      "input": true,
+      "focus_loss": true,
+      "resize": true,
+      "expose": true,
+      "close": true,
+      "guest_libc": "glibc",
+      "evidence": "glibc/acceptance-initial",
+      "pointer_coordinates_confirmed_in_log": true
+    },
+    {
+      "case": "kvm-1-clipboard",
+      "passed": true,
+      "clipboard_both_directions": true,
+      "utf8": true,
+      "guest_libc": "glibc",
+      "evidence": "glibc/acceptance-remaining"
+    },
+    {
+      "case": "kvm-4-desktop",
+      "passed": true,
+      "pixels": [
+        "pixels 240 160 20c040",
+        "pixels 240 160 c04020",
+        "pixels 240 160 2040c0",
+        "pixels 320 200 2040c0",
+        "pixels 320 200 2040c0"
+      ],
+      "idle_cpu_seconds": 0.01,
+      "input": true,
+      "focus_loss": true,
+      "resize": true,
+      "expose": true,
+      "close": true,
+      "guest_libc": "glibc",
+      "evidence": "glibc/acceptance-remaining",
+      "pointer_coordinates_confirmed_in_log": true
+    },
+    {
+      "case": "kvm-4-clipboard",
+      "passed": true,
+      "clipboard_both_directions": true,
+      "utf8": true,
+      "guest_libc": "glibc",
+      "evidence": "glibc/acceptance-remaining"
+    },
+    {
+      "case": "kvm-1-desktop",
+      "passed": true,
+      "pixels": [
+        "pixels 240 160 20c040",
+        "pixels 240 160 c04020",
+        "pixels 240 160 2040c0",
+        "pixels 320 200 2040c0",
+        "pixels 320 200 2040c0"
+      ],
+      "idle_cpu_seconds": 0.02,
+      "input": true,
+      "focus_loss": true,
+      "resize": true,
+      "expose": true,
+      "close": true,
+      "guest_libc": "musl",
+      "evidence": "musl/acceptance",
+      "pointer_coordinates_confirmed_in_log": true
+    },
+    {
+      "case": "kvm-1-clipboard",
+      "passed": true,
+      "clipboard_both_directions": true,
+      "utf8": true,
+      "guest_libc": "musl",
+      "evidence": "musl/acceptance"
+    },
+    {
+      "case": "kvm-4-desktop",
+      "passed": true,
+      "pixels": [
+        "pixels 240 160 20c040",
+        "pixels 240 160 c04020",
+        "pixels 240 160 2040c0",
+        "pixels 320 200 2040c0",
+        "pixels 320 200 2040c0"
+      ],
+      "idle_cpu_seconds": 0.01,
+      "input": true,
+      "focus_loss": true,
+      "resize": true,
+      "expose": true,
+      "close": true,
+      "guest_libc": "musl",
+      "evidence": "musl/acceptance",
+      "pointer_coordinates_confirmed_in_log": true
+    },
+    {
+      "case": "kvm-4-clipboard",
+      "passed": true,
+      "clipboard_both_directions": true,
+      "utf8": true,
+      "guest_libc": "musl",
+      "evidence": "musl/acceptance"
+    }
+  ],
+  "scope": "guest Wayland to host X11 software desktop; GNU host, glibc/musl guest; KVM 1/4 workers"
+}

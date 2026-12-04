@@ -289,8 +289,13 @@ amd64's default `auto` remains disabled. [X11 window pixels and lifecycle](docs/
 pass with glibc/musl guests on KVM using software Vulkan.
 [Physical Intel GPU presentation](docs/validation/amd64-weston-intel-20261204.md)
 also passes through private Weston/Xwayland with Mesa 26.1.6; the older 25.0.7
-driver has a reproduced native zero-timeout acquire failure. Native compute/allocator
-and video accelerators are still disabled. These results do not establish full desktop
+driver has a reproduced native zero-timeout acquire failure.
+[Guest Wayland desktop and clipboard](docs/validation/amd64-desktop-20261204.md)
+also pass with glibc/musl and one/four workers through the software X11 frontend,
+including keyboard/pointer input, focus cleanup, resize, close and UTF-8 text
+in both directions. Guest Xwayland, native Wayland host presentation and input
+methods remain unqualified on AMD64. Native compute/allocator and video
+accelerators are still disabled. These results do not establish full desktop
 acceptance. Execution is same-ISA only, with KVM on Linux/amd64; there is no amd64
 interpreter. Windows/WHP is a future host port.
 

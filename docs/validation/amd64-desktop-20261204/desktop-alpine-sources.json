@@ -1,0 +1,22 @@
+{
+  "index_url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz",
+  "index_sha256": "11be1ab8b7ff6907ac0b6f9d808d354a1874584d1f30890bffaf6684d96b9214",
+  "packages": [
+    {
+      "package": "libffi",
+      "version": "3.8.2-r0",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/libffi-3.8.2-r0.apk",
+      "archive_sha256": "182529c1b7bac25527fcc1ac2f74209ededa60c37b508328426a9f746faebcfe",
+      "index_control_sha1": "Q1rZ2lwh8piGP0yiT40Nt0V+Xtbnw=",
+      "data_sha256": "0ad5204fcc005b6f618599fde134dcba8a62a69131697d540181419bd806c8c2"
+    },
+    {
+      "package": "wayland-libs-client",
+      "version": "1.23.1-r3",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/wayland-libs-client-1.23.1-r3.apk",
+      "archive_sha256": "1772469c9f58e9ae06c03905a42844fb87cc060c16555c6182c4015fd19c46fa",
+      "index_control_sha1": "Q16g8wfHltW1LpmWwHKqkz2wDk/CU=",
+      "data_sha256": "11bffab99a5546e44051d6885ffb7d0884f41aeb3b5ef47a8b9869c06b1866f7"
+    }
+  ]
+}

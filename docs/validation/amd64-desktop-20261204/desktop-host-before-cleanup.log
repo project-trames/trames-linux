@@ -1,0 +1,12 @@
+Fri Dec  4 11:23:20 UTC 2026
+degraded
+● trames-amd64-desktop-glibc-20261204a.service loaded failed failed [systemd-run] /usr/bin/python3 /var/tmp/trames-amd64-desktop-glibc-20261204/validate-amd64-desktop.py --wsi-bundle /var/tmp/trames-amd64-wsi-glibc-20261204 --output /var/tmp/trames-amd64-desktop-glibc-20261204/acceptance-initial
+Result=exit-code
+ExecMainStatus=1
+Id=trames-amd64-desktop-glibc-20261204a.service
+ActiveState=failed
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6505         400          84        1234        1268
+Swap:           7771         746        7025
+some avg10=0.00 avg60=0.00 avg300=0.00 total=5799476
+full avg10=0.00 avg60=0.00 avg300=0.00 total=5203043
