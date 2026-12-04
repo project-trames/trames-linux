@@ -1,0 +1,31 @@
+Running as unit: trames-amd64-app-install-20261204-001.service
+Application records: /var/tmp/trames-amd64-apps-20261204/cache-apps/install-27va7hwz
+before exit= 0
+memory exit= 0
+start exit= 0
+apt-install exit= 100
+stop exit= 0
+stopped exit= 0
+Traceback (most recent call last):
+  File "/var/tmp/trames-amd64-apps-20261204/validate-amd64-apps.py", line 67, in <module>
+    run('apt-install', *prefix, '/usr/bin/apt-get', '-y', '--no-install-recommends', '--no-remove',
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        '-o', 'Dpkg::Use-Pty=0', '-o', 'Acquire::Retries=0', '-o', 'Acquire::http::Timeout=15',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'install', 'python3', 'nodejs', timeout=options.apt_timeout)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trames-amd64-apps-20261204/validate-amd64-apps.py", line 48, in run
+    assert code == 0, (label, stdout[-4096:].decode(errors='replace'), stderr[-4096:].decode(errors='replace'))
+           ^^^^^^^^^
+AssertionError: ('apt-install', 'Reading package lists...\nBuilding dependency tree...\nReading state information...\nThe following additional packages will be installed:\n  libbrotli1 libcares2 libexpat1 libffi8 libicu76 libncursesw6 libnghttp2-14\n  libnode115 libpython3-stdlib libpython3.13-minimal libpython3.13-stdlib\n  libreadline8t64 libuv1t64 media-types netbase node-acorn node-balanced-match\n  node-brace-expansion node-cjs-module-lexer node-corepack node-minimatch\n  node-undici node-xtend python3-minimal python3.13 python3.13-minimal\n  readline-common\nSuggested packages:\n  npm python3-doc python3-tk python3-venv python3.13-venv python3.13-doc\n  binutils binfmt-support readline-doc\nRecommended packages:\n  libgpm2 ca-certificates nodejs-doc\nThe following NEW packages will be installed:\n  libbrotli1 libcares2 libexpat1 libffi8 libicu76 libncursesw6 libnghttp2-14\n  libnode115 libpython3-stdlib libpython3.13-minimal libpython3.13-stdlib\n  libreadline8t64 libuv1t64 media-types netbase node-acorn node-balanced-match\n  node-brace-expansion node-cjs-module-lexer node-corepack node-minimatch\n  node-undici node-xtend nodejs python3 python3-minimal python3.13\n  python3.13-minimal readline-common\n0 upgraded, 29 newly installed, 0 to remove and 5 not upgraded.\nNeed to get 30.5 MB of archives.\nAfter this operation, 130 MB of additional disk space will be used.\n', "E: Couldn't determine free space in /var/cache/apt/archives/ - statvfs (38: Function not implemented)\n")
+Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+Service runtime: 1min 2.803s
+CPU time consumed: 1min 2.445s
+Memory peak: 227.5M (swap: 0B)
+running
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6593         385          84        1158        1181
+Swap:           7771         717        7054
+some avg10=0.00 avg60=0.00 avg300=0.00 total=5248770
+full avg10=0.00 avg60=0.00 avg300=0.00 total=4665481
