@@ -1,0 +1,17 @@
+2026-12-04T18:41:10+08:00
+Running as unit: trames-amd64-wsi-glibc-20261204.service
+{"case": "private-xvfb-started", "passed": true, "guest_libc": "glibc"}
+Traceback (most recent call last):
+  File "/var/tmp/trames-amd64-wsi-glibc-20261204/validate-amd64-wsi.py", line 138, in <module>
+    render('native', [root / 'wsi-native'], 'Trames WSI native')
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trames-amd64-wsi-glibc-20261204/validate-amd64-wsi.py", line 109, in render
+    output = ready(p.stdout, b'wsi-ready frames=16\n', p)
+  File "/var/tmp/trames-amd64-wsi-glibc-20261204/validate-amd64-wsi.py", line 42, in ready
+    raise RuntimeError(('early exit', data, process.poll()))
+RuntimeError: ('early exit', b'', -6)
+Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+Service runtime: 760ms
+CPU time consumed: 700ms
+Memory peak: 36.2M (swap: 0B)

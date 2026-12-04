@@ -1,0 +1,16 @@
+{
+  "glibc": {
+    "trames": true,
+    "libtrames_vulkan_icd.so": true,
+    "vulkan-compute": true,
+    "rootfs/test/vulkan-compute": true,
+    "host/libvulkan_intel.so": true
+  },
+  "musl": {
+    "trames": true,
+    "libtrames_vulkan_icd.so": true,
+    "vulkan-compute": true,
+    "rootfs/test/vulkan-compute": true,
+    "host/libvulkan_intel.so": true
+  }
+}

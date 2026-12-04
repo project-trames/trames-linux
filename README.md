@@ -285,8 +285,10 @@ Foreground `run --vulkan-icd` and `--vulkan` are enabled.
 compute and installation checks with the original musl loader and ICD.
 [Named-environment Vulkan](docs/validation/amd64-managed-vulkan-20261204.md) supports
 explicit enablement, matching glibc/musl ICD preparation and reuse across restarts;
-amd64's default `auto` remains disabled. Window presentation remains unvalidated; compute/allocator
-and video accelerators are still disabled. These headless results do not establish desktop
+amd64's default `auto` remains disabled. [X11 window pixels and lifecycle](docs/validation/amd64-wsi-20261204.md)
+pass with glibc/musl guests on KVM using software Vulkan; physical GPU presentation
+still requires DRI3 validation. Native compute/allocator
+and video accelerators are still disabled. These results do not establish full desktop
 acceptance. Execution is same-ISA only, with KVM on Linux/amd64; there is no amd64
 interpreter. Windows/WHP is a future host port.
 

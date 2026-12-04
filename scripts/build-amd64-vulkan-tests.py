@@ -19,6 +19,7 @@ for name in ['product', 'headers', 'shader', 'sysroot', 'vulkan-sysroot', 'out',
     parser.add_argument('--' + name, type=Path, required=True)
 parser.add_argument('--musl-sysroot', type=Path, help='Alpine amd64 musl/loader sysroot for the guest; host/reference remain GNU')
 parser.add_argument('--shell', type=Path, help='matching amd64 guest /bin/sh; enables named-environment acceptance')
+parser.add_argument('--wsi-sysroot', type=Path, help='private Debian Xvfb/XCB development sysroot; enables X11 pixel acceptance')
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 if subprocess.check_output(['git', '-C', root / 'runtime', 'status', '--porcelain'], text=True).strip():
@@ -118,6 +119,30 @@ manifest.write_text(json.dumps({'file_format_version': '1.0.0', 'ICD': {
 # Select the private Intel driver explicitly; never change system loader files.
 copy(vulkan / 'libvulkan_intel.so', bundle / 'host/libvulkan_intel.so')
 copy(root / 'scripts/validate-amd64-vulkan.py', bundle / 'validate-amd64-vulkan.py')
+if args.wsi_sysroot:
+    wsi = args.wsi_sysroot.resolve()
+    wsi_libs = wsi / 'usr/lib/x86_64-linux-gnu'
+    def wsi_client(command, library, loader, extra, fixture_name, output, vulkan_library=None):
+        subprocess.run([*command, '-I' + str(wsi / 'usr/include'), '-pie',
+            str(library / 'Scrt1.o'), str(library / 'crti.o'),
+            str(root / 'tests/fixtures' / fixture_name), *extra,
+            *(['-L' + str(vulkan_library), '-l:libvulkan.so.1'] if vulkan_library else []),
+            '-lc', str(library / 'crtn.o'), '-Wl,--dynamic-linker=' + loader,
+            '-o', str(output)], check=True)
+        elf(output, 3)
+    wsi_client(cc, libs, '/lib64/ld-linux-x86-64.so.2',
+        ['-L' + str(wsi_libs), '-l:libxcb.so.1'], 'vulkan-wsi.c', bundle / 'wsi-native', vulkan)
+    wsi_client(guest_cc, guest_libs, guest_loader, ['-DTRAMES_WSI_GUEST'],
+        'vulkan-wsi.c', guest / 'test/wsi', guest_libs if musl else vulkan)
+    wsi_client(cc, libs, '/lib64/ld-linux-x86-64.so.2',
+        ['-L' + str(wsi_libs), '-l:libxcb.so.1'], 'x11-probe.c', bundle / 'x11-probe')
+    for name in ['Xvfb', 'xkbcomp']:
+        copy(wsi / 'usr/bin' / name, bundle / 'host/bin' / name)
+    for name in ['libXfont2.so.2', 'libfontenc.so.1', 'libxkbfile.so.1']:
+        copy(wsi_libs / name, bundle / 'host/lib' / name)
+    shutil.copytree(wsi / 'usr/share/X11/xkb', bundle / 'host/xkb', dirs_exist_ok=True)
+    copy(root / 'scripts/validate-amd64-wsi.py', bundle / 'validate-amd64-wsi.py')
+    copy(vulkan / 'libvulkan_lvp.so', bundle / 'host/libvulkan_lvp.so')
 copy(root / 'runtime/LICENSE', bundle / 'GPL-3.0.txt')
 env = os.environ.copy()
 env.setdefault('CARGO_TARGET_DIR', str(out / 'build'))
@@ -147,6 +172,9 @@ hashes = {p.relative_to(bundle).as_posix(): digest(p) for p in files}
 (out / 'build.json').write_text(json.dumps({
     'built_on': host, 'target': 'x86_64-unknown-linux-gnu', 'wire_revision': 22,
     'guest_libc': guest_libc, 'native_libc': 'glibc', 'managed_vulkan': args.shell is not None,
+    'wsi': args.wsi_sysroot is not None,
+    'wsi_fixture_sha256': {name: digest(root / 'tests/fixtures' / name)
+        for name in ['vulkan-wsi.c', 'x11-probe.c']} if args.wsi_sysroot else {},
     'runtime_commit': subprocess.check_output(['git', '-C', root / 'runtime', 'rev-parse', 'HEAD'], text=True).strip(),
     'product_commit': subprocess.check_output(['git', '-C', product, 'rev-parse', 'HEAD'], text=True).strip(),
     'product_sources_dirty': bool(subprocess.check_output(['git', '-C', product, 'status', '--porcelain', '--',

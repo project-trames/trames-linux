@@ -24,8 +24,11 @@ amd64 foreground headless compute is validated with the original glibc ICD and
 Intel UHD 600 native/KVM comparisons, including cold SDK installation and reuse.
 See [amd64 compute acceptance](../validation/amd64-vulkan-compute-20261204.md) for
 cross-build inputs and the private-driver procedure. [musl guest compute](../validation/amd64-vulkan-musl-20261204.md)
-is also validated against the GNU native reference; window presentation remains
-unvalidated on amd64.
+is also validated against the GNU native reference. amd64
+[X11 window acceptance](../validation/amd64-wsi-20261204.md) covers glibc/musl,
+native/KVM pixels, two swapchain lifecycles and host-close cancellation using
+explicit Mesa software Vulkan. Intel hardware presentation requires DRI3, which
+the private Xvfb server does not provide; physical GPU window acceptance remains open.
 
 amd64 named environments support explicit `components.vulkan=true`; their default
 `auto` remains disabled until host/SDK availability negotiation is implemented.

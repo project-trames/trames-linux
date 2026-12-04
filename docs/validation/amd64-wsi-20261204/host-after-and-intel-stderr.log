@@ -1,0 +1,10 @@
+2026-12-04T18:44:25+08:00
+running
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6523         217          84        1400        1251
+Swap:           7771         738        7033
+some avg10=0.00 avg60=0.01 avg300=0.00 total=5734589
+full avg10=0.00 avg60=0.01 avg300=0.00 total=5139383
+vulkan: No DRI3 support detected - required for presentation
+Note: you can probably enable DRI3 in your Xorg config
+wsi-native: /Users/main/dev/trames/target/amd64-research/linux/tests/fixtures/vulkan-wsi.c:66: int main(int, char **): Assertion `family!=UINT32_MAX' failed.
