@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import pwd
+import runpy
 import subprocess
 import tempfile
 
@@ -13,7 +14,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--trames', type=Path, required=True)
 parser.add_argument('--registry', type=Path, required=True)
 parser.add_argument('--out', type=Path, required=True)
-parser.add_argument('--step', choices=['dns', 'update', 'install', 'configure', 'workloads', 'python', 'node', 'services'], required=True)
+parser.add_argument('--step', choices=['dns', 'update', 'install', 'configure', 'workloads', 'python', 'node', 'services', 'terminal'], required=True)
 parser.add_argument('--apt-timeout', type=float, default=300, help='seconds allowed for apt on the test host')
 parser.add_argument('--fixtures', type=Path, help='directory containing the amd64 application and service fixtures')
 options = parser.parse_args()
@@ -77,6 +78,12 @@ try:
             'python3', 'python3-minimal', 'nodejs')
         run('python-version', *prefix, '/usr/bin/python3', '--version')
         run('node-version', *prefix, '/usr/bin/node', '--version')
+    elif options.step == 'terminal':
+        terminal_record = {'case': 'terminal', 'exit': 'failed'}
+        rows.append(terminal_record)
+        checks = runpy.run_path(str(Path(__file__).with_name('validate-amd64-terminal.py')))['validate'](
+            options.trames.resolve(), env, work)
+        terminal_record.update(exit=0, checks=checks)
     elif options.step == 'services':
         assert run('service-workload', *prefix, '/usr/bin/python3', '-c',
                    (options.fixtures / 'amd64-services.py').read_text(),

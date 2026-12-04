@@ -1,0 +1,21 @@
+Attached terminal 1. Ctrl+] detaches; reconnect with session attach 1.
+printf '\nSIZE:'; stty size
+/bin/sh: 1: set: can't access tty; job control turned off
+[?2004hroot@trames:~# printf '\nSIZE:'; stty size
+[?2004l
+SIZE:31 99
+trap 'printf "\nWINCH_RECEIVED\n"' WINCH; printf '\nTRAP_READY\n'
+[?2004hroot@trames:~# trap 'printf "\nWINCH_RECEIVED\n"' WINCH; printf '\nTRAP_READY\n'
+[?2004l
+TRAP_READY
+[?2004hroot@trames:~# [Kroot@trames:~# 
+WINCH_RECEIVED
+printf '\nSIZE:'; stty size
+[?2004l
+SIZE:43 117
+sh -c 'printf "\nCHILD:%s\n" "$$"; exec sleep 600'
+[?2004hroot@trames:~# sh -c 'printf "\nCHILD:%s\n" "$$"; exec sleep 600'
+[?2004l
+CHILD:7
+^C
+result=$?; printf '\nINTERRUPTED:%s\n' "$result"

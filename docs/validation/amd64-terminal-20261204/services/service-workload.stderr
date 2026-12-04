@@ -1,0 +1,4 @@
+{"service": "python", "cycle": 0, "requests": 64, "elapsed": 8.851281017999998}
+{"service": "python", "cycle": 1, "requests": 64, "elapsed": 8.555347690000001}
+{"service": "node", "cycle": 0, "requests": 80, "elapsed": 9.779484723000003}
+{"service": "node", "cycle": 1, "requests": 88, "elapsed": 9.457034885000013}

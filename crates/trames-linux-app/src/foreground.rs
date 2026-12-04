@@ -819,7 +819,11 @@ fn run_inner(
     } else {
         None
     };
-    if command.request.tty {
+    // The persistent shell launcher needs its own controlling console even
+    // when the owner has no host TTY. Otherwise dash cannot enable monitor
+    // mode, and asynchronous login shells inherit ignored SIGINT/SIGQUIT.
+    // systemd provisioning already supplies its private console.
+    if command.request.tty || (terminals.is_some() && init.is_none()) {
         let mut terminal = trames_session::Terminal::default();
         if let Some((rows, columns)) = window_size() {
             terminal.window[..2].copy_from_slice(&rows.to_le_bytes());
