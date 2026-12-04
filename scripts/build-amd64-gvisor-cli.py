@@ -14,6 +14,7 @@ p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--sysroot',type=Path,required=True)
 p.add_argument('--llvm-ar',type=Path,required=True)
 p.add_argument('--out',type=Path,required=True)
+p.add_argument('--profile',choices=['dev','release'],default='dev')
 a=p.parse_args()
 root=Path(__file__).resolve().parents[1]
 pin=subprocess.check_output(['git','-C',str(root/'runtime'),'rev-parse','HEAD'],text=True).strip()
@@ -26,6 +27,7 @@ linker=rust/f'lib/rustlib/{host}/bin/rust-lld'
 flags=['-Zunstable-options','-Clinker-flavor=gnu-lld','-Clink-arg=--sysroot='+str(sdk),'-Lnative='+str(libs),*['-Clink-arg='+str(libs/name) for name in ['Scrt1.o','crti.o','crtn.o']],'-Clink-arg=--dynamic-linker=/lib64/ld-linux-x86-64.so.2']
 env=os.environ|dict(CARGO_PROFILE_DEV_DEBUG='0',CARGO_INCREMENTAL='0',CC_x86_64_unknown_linux_gnu='clang',CFLAGS_x86_64_unknown_linux_gnu=shlex.join(['--target=x86_64-linux-gnu','--sysroot='+str(sdk)]),AR_x86_64_unknown_linux_gnu=str(ar),RANLIB_x86_64_unknown_linux_gnu=str(ar.with_name('llvm-ranlib')),CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=str(linker),CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS=shlex.join(flags))
 cmd=['cargo','build','-p','trames-linux-app','--features','guest-amd64','--target','x86_64-unknown-linux-gnu','--locked','--offline','--message-format=json-render-diagnostics']
+cmd += ['--profile',a.profile]
 output=subprocess.check_output(cmd,cwd=root,env=env,text=True)
 artifacts=[Path(j['executable']) for line in output.splitlines() if (j:=json.loads(line)).get('reason')=='compiler-artifact' and j.get('executable') and j['target']['name']=='trames']
 assert len(artifacts)==1
