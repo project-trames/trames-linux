@@ -1,0 +1,44 @@
+[
+  {
+    "Package": "libasound2-data",
+    "Version": "1.2.14-1+deb13u1",
+    "Filename": "pool/main/a/alsa-lib/libasound2-data_1.2.14-1+deb13u1_all.deb",
+    "SHA256": "04688afdff3769c0f685541daed7b2f6f0cb946799ddf1d5847ddf11fe245559"
+  },
+  {
+    "Package": "libasound2-dev",
+    "Version": "1.2.14-1+deb13u1",
+    "Filename": "pool/main/a/alsa-lib/libasound2-dev_1.2.14-1+deb13u1_amd64.deb",
+    "SHA256": "dfa8e8a133ef8704093d03464d86a3e86d26232baf1e3827aa030cb68c437e1c"
+  },
+  {
+    "Package": "libasound2t64",
+    "Version": "1.2.14-1+deb13u1",
+    "Filename": "pool/main/a/alsa-lib/libasound2t64_1.2.14-1+deb13u1_amd64.deb",
+    "SHA256": "5495496142d57e5ad6d581ac5456ec3c87f872c109a2bfb815d154b673eebc67"
+  },
+  {
+    "Package": "libgcc-s1",
+    "Version": "14.2.0-19",
+    "Filename": "pool/main/g/gcc-14/libgcc-s1_14.2.0-19_amd64.deb",
+    "SHA256": "3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150"
+  },
+  {
+    "Package": "libc6",
+    "Version": "2.41-12+deb13u5",
+    "Filename": "pool/main/g/glibc/libc6_2.41-12+deb13u5_amd64.deb",
+    "SHA256": "b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf"
+  },
+  {
+    "Package": "libc6-dev",
+    "Version": "2.41-12+deb13u5",
+    "Filename": "pool/main/g/glibc/libc6-dev_2.41-12+deb13u5_amd64.deb",
+    "SHA256": "858f4d477cc39324f3c6582cdebcf38928fb385bb17b40518c77a7dccd296428"
+  },
+  {
+    "Package": "linux-libc-dev",
+    "Version": "6.12.117-1",
+    "Filename": "pool/main/l/linux/linux-libc-dev_6.12.117-1_all.deb",
+    "SHA256": "8b4848725a2705e5b1612f2135c44300716690ba762368ab87df127e9a5ed416"
+  }
+]

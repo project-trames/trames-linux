@@ -65,6 +65,18 @@ cycle joins the stream, eventfd, source and host queue.
 
 ## Compile-time ABI checks and validation
 
+For Linux/amd64, `runtime/scripts/build-audio-guest.py --arch amd64` builds the
+SysV guest plugin with a matching ALSA/libc toolchain. The Runtime installer
+selects the ELF machine and glibc plugin directory at compile time. Installing
+the plugin does not grant playback or capture; those remain separate options.
+
+`scripts/build-amd64-audio-tests.py` cross-builds the normal Linux CLI with GNU
+dynamic linkage, the original ALSA client, guest plugin and test clock PCM.
+`scripts/validate-amd64-audio.py` runs its prebuilt bundle on Linux/amd64 KVM;
+it never compiles or installs host packages. Static musl smoke executables alone
+cannot establish that host `libasound.so.2` loading works. The amd64 software
+PCM validation is recorded in [the hardware result](../validation/amd64-alsa-pcm-20261204.md).
+
 `runtime/scripts/check-alsa-abi.py` translates the actual Rust FFI declarations
 into C type assertions and compiles them against the installed ALSA headers.
 It also asserts the constants used by the adapter. CI installs `libasound2-dev`
