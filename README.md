@@ -269,8 +269,11 @@ shared transfer waits with 1/2/4-worker hardware coverage; see
 The amd64 [Session audio bridge](docs/validation/amd64-audio-session-20261204.md)
 passes real KVM authorization, capability and process-lifecycle tests. The
 [ALSA plugin and software PCM playback/capture](docs/validation/amd64-alsa-pcm-20261204.md)
-also pass native/KVM sample comparisons with one and four workers. Physical audio
-hardware and automatic named-environment component setup remain unvalidated. Compute/allocator,
+also pass native/KVM sample comparisons with one and four workers.
+[Named-environment audio setup](docs/validation/amd64-managed-audio-20261204.md)
+installs the matching bundled plugin and preserves user configuration across
+output/input permission changes. Physical audio hardware and musl PCM execution
+remain unvalidated. Compute/allocator,
 Vulkan and video accelerators still fail explicitly in this profile. These headless
 results do not establish desktop or GPU acceptance; those bridges and other guest
 CLI host actions remain integration work. Execution is same-ISA only, with KVM on

@@ -772,6 +772,17 @@ fn run_inner(
         trames_distro::install_vulkan_icd(&mut std::fs::File::open(path)?, &mut vfs)
             .map_err(|error| format!("install guest Vulkan ICD: {error}"))?;
     }
+    if named.is_some() && (host.runtime.audio_output || host.runtime.audio_input) {
+        let bundle = match std::env::var_os("TRAMES_GUEST_ASSETS") {
+            Some(path) => std::path::PathBuf::from(path),
+            None => std::env::current_exe()?
+                .parent()
+                .ok_or("executable has no parent directory")?
+                .join("guest"),
+        };
+        trames_distro::audio::prepare(&bundle, &mut vfs)
+            .map_err(|error| format!("prepare guest audio: {error}"))?;
+    }
     if init.is_some() && desktop_server.is_some() {
         trames_distro::systemd::file(&mut vfs,b"/run/systemd/system/console-getty.service.d/60-wayland.conf",b"[Service]\nEnvironment=XDG_RUNTIME_DIR=/run/user/0 WAYLAND_DISPLAY=wayland-0 GDK_BACKEND=wayland\n")?;
     }

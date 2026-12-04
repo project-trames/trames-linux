@@ -17,6 +17,32 @@ ALSA PCM plugin; there is no direct PipeWire provider in this batch. A missing
 library or incompatible symbol returns ENOTSUP; device-open/configuration errors
 retain ALSA's errno. Headless sessions never initialize an audio library/device.
 
+Named environments use `components.audio` and `components.audio_input`. At an
+enabled cold start, the product installs the matching ALSA plugin from the
+`guest` directory beside its executable. The layout is
+`guest/<amd64|aarch64>/<glibc|musl>/libasound_module_pcm_trames.so`. The
+`TRAMES_GUEST_ASSETS` host environment variable can select a different bundle
+root. For login services, that override must be in the service environment;
+the adjacent directory works without an environment override.
+
+For example, with an amd64 glibc compiler and ALSA development files:
+
+```sh
+python3 runtime/scripts/build-audio-guest.py --arch amd64 \
+  --out target/release/guest/amd64/glibc
+target/release/trames -e work config set components.audio true
+target/release/trames env restart work
+```
+
+Cross builds pass the matching `--cc`, `--cflags` and `--ldflags` described by
+that builder. Guest applications still use their distribution's ALSA library.
+The existing guest loader chooses glibc or musl during startup; unknown or mixed
+libc roots produce a diagnostic. A missing bundle can reuse a valid installed
+plugin. A missing or wrong-ISA plugin fails startup before audio configuration
+is seeded. Existing `/etc/asound.conf` survives updates and restarts. Turning
+both components off revokes the runtime capability without deleting user files
+or consulting the audio bundle. Changes take effect on the next environment start.
+
 ## Transfer and timing
 
 Native PCM opens nonblocking with interleaved S16_LE or FLOAT_LE, one/two channels

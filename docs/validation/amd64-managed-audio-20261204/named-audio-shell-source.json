@@ -1,0 +1,6 @@
+{
+  "archive": "../debian-amd64-source/rootfs.tar.gz",
+  "archive_sha256": "40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+  "member": "usr/bin/dash",
+  "binary_sha256": "a6f559e00b69a4aa4d8cb607be18d9386c5aee55c509e2c075549dcf00e00fc7"
+}

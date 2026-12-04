@@ -1,0 +1,113 @@
+Running as unit: trames-amd64-managed-audio-final-20261204.service; invocation ID: f65669ac470247dfa54ee6547c078d6d
+audio: OK
+guest/amd64/glibc/libasound_module_pcm_trames.so: OK
+libasound_module_pcm_trames_clock.so: OK
+read-file: OK
+rootfs/bin/sh: OK
+rootfs/lib64/ld-linux-x86-64.so.2: OK
+rootfs/test/asound.conf: OK
+rootfs/test/audio: OK
+rootfs/test/read-file: OK
+rootfs/usr/lib/x86_64-linux-gnu/alsa-lib/libasound_module_pcm_trames.so: OK
+rootfs/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2: OK
+rootfs/usr/lib/x86_64-linux-gnu/libasound.so.2: OK
+rootfs/usr/lib/x86_64-linux-gnu/libc.so.6: OK
+rootfs/usr/lib/x86_64-linux-gnu/libm.so.6: OK
+rootfs/usr/share/alsa/alsa.conf: OK
+rootfs/usr/share/alsa/cards/AACI.conf: OK
+rootfs/usr/share/alsa/cards/ATIIXP-MODEM.conf: OK
+rootfs/usr/share/alsa/cards/ATIIXP-SPDMA.conf: OK
+rootfs/usr/share/alsa/cards/ATIIXP.conf: OK
+rootfs/usr/share/alsa/cards/AU8810.conf: OK
+rootfs/usr/share/alsa/cards/AU8820.conf: OK
+rootfs/usr/share/alsa/cards/AU8830.conf: OK
+rootfs/usr/share/alsa/cards/Audigy.conf: OK
+rootfs/usr/share/alsa/cards/Audigy2.conf: OK
+rootfs/usr/share/alsa/cards/Aureon51.conf: OK
+rootfs/usr/share/alsa/cards/Aureon71.conf: OK
+rootfs/usr/share/alsa/cards/CA0106.conf: OK
+rootfs/usr/share/alsa/cards/CMI8338-SWIEC.conf: OK
+rootfs/usr/share/alsa/cards/CMI8338.conf: OK
+rootfs/usr/share/alsa/cards/CMI8738-MC6.conf: OK
+rootfs/usr/share/alsa/cards/CMI8738-MC8.conf: OK
+rootfs/usr/share/alsa/cards/CMI8788.conf: OK
+rootfs/usr/share/alsa/cards/CS46xx.conf: OK
+rootfs/usr/share/alsa/cards/EMU10K1.conf: OK
+rootfs/usr/share/alsa/cards/EMU10K1X.conf: OK
+rootfs/usr/share/alsa/cards/ENS1370.conf: OK
+rootfs/usr/share/alsa/cards/ENS1371.conf: OK
+rootfs/usr/share/alsa/cards/ES1968.conf: OK
+rootfs/usr/share/alsa/cards/Echo_Echo3G.conf: OK
+rootfs/usr/share/alsa/cards/FM801.conf: OK
+rootfs/usr/share/alsa/cards/FWSpeakers.conf: OK
+rootfs/usr/share/alsa/cards/FireWave.conf: OK
+rootfs/usr/share/alsa/cards/GUS.conf: OK
+rootfs/usr/share/alsa/cards/HDA-Intel.conf: OK
+rootfs/usr/share/alsa/cards/HdmiLpeAudio.conf: OK
+rootfs/usr/share/alsa/cards/ICE1712.conf: OK
+rootfs/usr/share/alsa/cards/ICE1724.conf: OK
+rootfs/usr/share/alsa/cards/ICH-MODEM.conf: OK
+rootfs/usr/share/alsa/cards/ICH.conf: OK
+rootfs/usr/share/alsa/cards/ICH4.conf: OK
+rootfs/usr/share/alsa/cards/Loopback.conf: OK
+rootfs/usr/share/alsa/cards/Maestro3.conf: OK
+rootfs/usr/share/alsa/cards/NFORCE.conf: OK
+rootfs/usr/share/alsa/cards/PC-Speaker.conf: OK
+rootfs/usr/share/alsa/cards/PMac.conf: OK
+rootfs/usr/share/alsa/cards/PMacToonie.conf: OK
+rootfs/usr/share/alsa/cards/PS3.conf: OK
+rootfs/usr/share/alsa/cards/RME9636.conf: OK
+rootfs/usr/share/alsa/cards/RME9652.conf: OK
+rootfs/usr/share/alsa/cards/SB-XFi.conf: OK
+rootfs/usr/share/alsa/cards/SI7018.conf: OK
+rootfs/usr/share/alsa/cards/TRID4DWAVENX.conf: OK
+rootfs/usr/share/alsa/cards/USB-Audio.conf: OK
+rootfs/usr/share/alsa/cards/VIA686A.conf: OK
+rootfs/usr/share/alsa/cards/VIA8233.conf: OK
+rootfs/usr/share/alsa/cards/VIA8233A.conf: OK
+rootfs/usr/share/alsa/cards/VIA8237.conf: OK
+rootfs/usr/share/alsa/cards/VX222.conf: OK
+rootfs/usr/share/alsa/cards/VXPocket.conf: OK
+rootfs/usr/share/alsa/cards/VXPocket440.conf: OK
+rootfs/usr/share/alsa/cards/YMF744.conf: OK
+rootfs/usr/share/alsa/cards/aliases.conf: OK
+rootfs/usr/share/alsa/cards/pistachio-card.conf: OK
+rootfs/usr/share/alsa/cards/vc4-hdmi.conf: OK
+rootfs/usr/share/alsa/ctl/default.conf: OK
+rootfs/usr/share/alsa/pcm/center_lfe.conf: OK
+rootfs/usr/share/alsa/pcm/default.conf: OK
+rootfs/usr/share/alsa/pcm/dmix.conf: OK
+rootfs/usr/share/alsa/pcm/dpl.conf: OK
+rootfs/usr/share/alsa/pcm/dsnoop.conf: OK
+rootfs/usr/share/alsa/pcm/front.conf: OK
+rootfs/usr/share/alsa/pcm/hdmi.conf: OK
+rootfs/usr/share/alsa/pcm/iec958.conf: OK
+rootfs/usr/share/alsa/pcm/modem.conf: OK
+rootfs/usr/share/alsa/pcm/rear.conf: OK
+rootfs/usr/share/alsa/pcm/side.conf: OK
+rootfs/usr/share/alsa/pcm/surround21.conf: OK
+rootfs/usr/share/alsa/pcm/surround40.conf: OK
+rootfs/usr/share/alsa/pcm/surround41.conf: OK
+rootfs/usr/share/alsa/pcm/surround50.conf: OK
+rootfs/usr/share/alsa/pcm/surround51.conf: OK
+rootfs/usr/share/alsa/pcm/surround71.conf: OK
+trames: OK
+validate-amd64-audio-environment.py: OK
+validate-amd64-audio.py: OK
+{"case": "disabled-does-not-install", "passed": true}
+{"case": "missing-and-wrong-isa-assets-rejected", "passed": true}
+{"case": "output-installs-plugin-and-preserves-capture-permission", "passed": true, "samples_sha256": "fbda3880735221a64bb3503bdfebb3bf8af25a37afb6214a76722ebf0360d1cc"}
+{"case": "input-only-reuses-installed-plugin-and-custom-config", "passed": true}
+{"case": "disable-revokes-capability-without-removing-user-files", "passed": true}
+managed amd64 audio acceptance passed
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 8.190s
+CPU time consumed: 7.383s
+Memory peak: 41.9M (swap: 0B)
+degraded
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6564         181          84        1395        1210
+Swap:           7771         727        7044
+some avg10=0.00 avg60=0.00 avg300=0.00 total=5570113
+full avg10=0.00 avg60=0.00 avg300=0.00 total=4979834

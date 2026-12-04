@@ -1,0 +1,43 @@
+{
+  "arch": "amd64",
+  "elf_machine": 62,
+  "profile": 65544,
+  "auxv_key": "0x5452000a",
+  "caps_auxv_key": "0x5452000b",
+  "record_bytes": 128,
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "command": [
+    "clang",
+    "--target=x86_64-linux-gnu",
+    "--sysroot=/Users/main/dev/trames/target/amd64-research/alsa-sysroot",
+    "--ld-path=/Users/main/dev/trames/target/amd64-research/named-audio-acceptance/ld.lld",
+    "-nodefaultlibs",
+    "-nostartfiles",
+    "-O2",
+    "-fPIC",
+    "-DPIC",
+    "-shared",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-audio/guest/alsa.c",
+    "/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-audio/guest/calls-amd64.S",
+    "-L/Users/main/dev/trames/target/amd64-research/alsa-sysroot/usr/lib/x86_64-linux-gnu",
+    "-lasound",
+    "-lc",
+    "-Wl,-z,noexecstack",
+    "-o",
+    "/Users/main/dev/trames/target/amd64-research/named-audio-acceptance/guest-plugin/libasound_module_pcm_trames.so"
+  ],
+  "source_sha256": {
+    "crates/trames-audio/guest/alsa.c": "a1399ae0a7f2d8283c4c590331a5e4d77ddb5a619ffcdfc0fc1bc5fa0e30e2b4",
+    "crates/trames-audio/guest/calls-amd64.S": "28c4d85eaaabd8e275cf7beb01a3f07c761a819908d5e9121803282cccdf643f",
+    "crates/trames-audio/guest/asound.conf": "7305dbdadad8577a299e07999380bf0f27cb4c750db229a23fad1e7f36b85ef3",
+    "scripts/build-audio-guest.py": "3004c11944244cd37c1fe72221efbbcc14dce0b0d8f092bee0fe31f581739e4b"
+  },
+  "sha256": {
+    "libasound_module_pcm_trames.so": "052f6d2dfab3c0b5609357421854034a3dffa16171c20873a719092082c77661",
+    "asound.conf": "7305dbdadad8577a299e07999380bf0f27cb4c750db229a23fad1e7f36b85ef3",
+    "asound-system.conf": "1559368d434d42e6375078cd2a5d5caf81cf7b7956ad31204b19ca19c8825818"
+  }
+}
