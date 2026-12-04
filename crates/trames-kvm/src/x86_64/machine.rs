@@ -56,9 +56,9 @@ pub(crate) fn require_host() -> Result<()> {
     Ok(())
 }
 pub(crate) fn configure_vm(fd: &VmFd, requested: crate::Transport) -> Result<(bool, u64)> {
-    if requested != crate::Transport::Auto {
+    if !matches!(requested, crate::Transport::Auto | crate::Transport::Out) {
         return Err(Error(
-            "amd64 KVM uses the Runtime OUT transport; select auto".into(),
+            "amd64 KVM uses the Runtime OUT transport; select auto or out".into(),
         ));
     }
     // Keep KVM's implicit legacy controls below the canonical arena GPA base,

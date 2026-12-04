@@ -250,8 +250,15 @@ target/debug/trames doctor --json --require-kvm
 For a weak test host, cross-build on the development machine with
 `scripts/build-amd64-cli-tests.py` and upload its bundle. That acceptance bundle
 also needs the default ARM guest asset for a wrong-ISA rejection case. The amd64
-profile pins Alpine's amd64 image; its built-in Debian catalog, normal `probe`,
+profile pins Alpine's amd64 image; its built-in Debian catalog,
 Vulkan trampolines and other guest CLI host actions still need integration.
+
+The native amd64 `probe` now accepts `auto` or `out`, validates canonical memory,
+single-page permission recovery, NX and monitor isolation, and interrupts an
+executing syscall-free loop. Its JSON uses `monitor_isolated`; the original ARM
+`el1_isolated` key remains present on ARM reports. See
+[amd64 probe validation](docs/validation/amd64-probe-20261204.md). The cross-build
+script's `--probe-only` mode packages just the CLI and scoped probe validator.
 
 Cross-build its scoped KVM tests and original Runtime ELF fixture locally with
 `scripts/build-amd64-kvm-tests.py --out <directory> --llvm-ar <llvm-ar>`. The bundle

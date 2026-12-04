@@ -22,6 +22,10 @@ pub(super) struct ImportedChunk {
 unsafe impl Send for ImportedChunk {}
 unsafe impl Sync for ImportedChunk {}
 impl ImportedChunk {
+    #[cfg(all(target_arch = "x86_64", feature = "guest-amd64"))]
+    pub(super) fn registered_bytes(&self) -> usize {
+        self.length
+    }
     fn pointer(&self, index: usize) -> *mut u8 {
         unsafe { self.hardware.pointer.as_ptr().add(index * PAGE) }
     }

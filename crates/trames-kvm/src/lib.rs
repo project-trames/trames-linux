@@ -170,6 +170,7 @@ pub enum Transport {
     Auto,
     Smccc,
     Mmio,
+    Out,
 }
 impl std::str::FromStr for Transport {
     type Err = Error;
@@ -178,8 +179,9 @@ impl std::str::FromStr for Transport {
             "auto" => Ok(Self::Auto),
             "smccc" => Ok(Self::Smccc),
             "mmio" => Ok(Self::Mmio),
+            "out" => Ok(Self::Out),
             _ => Err(Error(format!(
-                "unknown transport {s:?}; use auto, smccc or mmio"
+                "unknown transport {s:?}; use auto, smccc, mmio or out"
             ))),
         }
     }
@@ -231,7 +233,12 @@ pub struct ProbeReport {
     pub permission_fault: bool,
     pub permission_resume: bool,
     pub unmapped_fault: bool,
-    pub el1_isolated: bool,
+    pub monitor_isolated: bool,
+    /// Retained ARM JSON key. amd64 validates ring 0 through monitor_isolated.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub el1_isolated: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub execute_fault: Option<bool>,
     pub deadline_interrupted: bool,
     pub deadline_elapsed_ns: u128,
 }
@@ -239,11 +246,26 @@ pub fn probe(options: &ProbeOptions) -> Result<ProbeReport> {
     options.validate()?;
     let host = Doctor::inspect();
     host.require_probe()?;
-    #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+    #[cfg(all(
+        target_os = "linux",
+        target_arch = "aarch64",
+        not(feature = "guest-amd64")
+    ))]
     {
         aarch64::probe(host, options)
     }
-    #[cfg(not(all(target_os = "linux", target_arch = "aarch64")))]
+    #[cfg(all(target_os = "linux", target_arch = "x86_64", feature = "guest-amd64"))]
+    {
+        x86_64::engine::probe::probe(host, options)
+    }
+    #[cfg(not(any(
+        all(
+            target_os = "linux",
+            target_arch = "aarch64",
+            not(feature = "guest-amd64")
+        ),
+        all(target_os = "linux", target_arch = "x86_64", feature = "guest-amd64")
+    )))]
     {
         Err(Error("unsupported execution host".into()))
     }

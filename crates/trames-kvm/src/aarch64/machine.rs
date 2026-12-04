@@ -339,6 +339,9 @@ fn require(condition: bool, message: &str) -> Result<()> {
 }
 
 pub(crate) fn probe(host: Doctor, options: &ProbeOptions) -> Result<ProbeReport> {
+    if options.transport == Transport::Out {
+        return Err(Error("OUT transport requires amd64".into()));
+    }
     let transport = match options.transport {
         Transport::Auto if host.smccc_forwarding => Transport::Smccc,
         Transport::Auto => Transport::Mmio,
@@ -498,7 +501,9 @@ pub(crate) fn probe(host: Doctor, options: &ProbeOptions) -> Result<ProbeReport>
         permission_fault: true,
         permission_resume: true,
         unmapped_fault: true,
-        el1_isolated: true,
+        monitor_isolated: true,
+        el1_isolated: Some(true),
+        execute_fault: None,
         deadline_interrupted: true,
         deadline_elapsed_ns: deadline_elapsed,
     })

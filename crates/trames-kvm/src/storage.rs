@@ -166,6 +166,31 @@ impl Vm {
                 .filter(|chunk| chunk.strong_count() != 0)
                 .count()
     }
+    #[cfg(all(target_arch = "x86_64", feature = "guest-amd64"))]
+    pub fn registered_memory(&self) -> (usize, usize) {
+        let arenas: Vec<_> = self
+            .arenas
+            .lock()
+            .unwrap()
+            .iter()
+            .filter_map(Weak::upgrade)
+            .collect();
+        let imports: Vec<_> = self
+            .imports
+            .lock()
+            .unwrap()
+            .values()
+            .filter_map(Weak::upgrade)
+            .collect();
+        (
+            arenas.len() + imports.len(),
+            arenas.len() * ARENA
+                + imports
+                    .iter()
+                    .map(|chunk| chunk.registered_bytes())
+                    .sum::<usize>(),
+        )
+    }
     pub fn publish_code(&self, gpa: u64, pointer: *mut u8) -> Result<()> {
         let arenas = self.arenas.lock().unwrap();
         if let Some(arena) = arenas

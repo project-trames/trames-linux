@@ -51,6 +51,9 @@ pub(crate) fn configure_vm(
     fd: &kvm_ioctls::VmFd,
     requested: crate::Transport,
 ) -> Result<(bool, u64)> {
+    if requested == crate::Transport::Out {
+        return Err(Error("OUT transport requires amd64".into()));
+    }
     super::clock::configure(fd)?;
     let attr = kvm_device_attr {
         group: KVM_ARM_VM_SMCCC_CTRL,

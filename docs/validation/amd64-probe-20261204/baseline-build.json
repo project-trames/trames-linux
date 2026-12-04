@@ -1,0 +1,10 @@
+{
+  "target": "x86_64-unknown-linux-musl",
+  "built_on": "aarch64-apple-darwin",
+  "probe_only": true,
+  "runtime_commit": "c04fbd4818ac0992f8fe0d8bc92e7d92c4d9ce25",
+  "sha256": {
+    "trames": "c070ad5ebefde57ba54dc888381ef41e523d17849493267945cbeebc3f997b96",
+    "validate-amd64-probe.py": "e7da2695f8e630d52764097966a5682a78435c0e011285e249086b8752542fbe"
+  }
+}

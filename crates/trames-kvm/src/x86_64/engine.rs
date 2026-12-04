@@ -503,5 +503,7 @@ impl Drop for Executor {
     }
 }
 
+#[cfg(feature = "guest-amd64")]
+pub(crate) mod probe;
 #[cfg(test)]
 mod tests;
