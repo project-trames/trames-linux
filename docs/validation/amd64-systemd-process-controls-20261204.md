@@ -1,5 +1,7 @@
 # amd64 personality 与 guest 关机入口
 
+后续已接通预分配并通过服务生命周期，见 [文件分配验收](amd64-systemd-allocation-20261204.md)。
+
 2026-12-04，独立 `research/amd64-kvm`，Runtime
 `f44f0d4b87da1073960d252536fbaf1dae044e77`。
 

@@ -1,0 +1,124 @@
+e555f12a4d2a106d9513c9e3dc2fc6260cedfada9887f901b901c5035a37b846  /var/tmp/trames-amd64-apps-20261204/trames-allocate
+c997070602d6a9b0fc566b597ed45eb55075d74dc5a5b830500e11e8bb555606  /var/tmp/trames-amd64-apps-20261204/systemd-debug.py
+Running as unit: trames-amd64-systemd-allocate-20261204.service
+Application records: /var/tmp/trames-amd64-apps-20261204/systemd-debug/systemd-luwy2c3a
+before exit= 0
+memory exit= 0
+systemd-mode exit= 0
+start exit= 0
+systemd-service exit= 0
+systemd-stop exit= 0
+systemd-stopped exit= 0
+shell-mode exit= 0
+verification-start exit= 0
+graceful-stop-marker exit= 0
+systemd-logs exit= 0
+stop exit= 0
+stopped exit= 0
+{
+  "config": {
+    "boot": {
+      "mode": "shell"
+    },
+    "components": {
+      "audio": false,
+      "audio_input": false,
+      "thunking": "auto",
+      "vaapi": "auto",
+      "vulkan": "auto"
+    },
+    "display": {
+      "windows": true
+    },
+    "environment": {
+      "name": "native",
+      "type": "linux",
+      "uuid": "f8452685-7298-49da-9f2a-3ed45dbd3111"
+    },
+    "flags": {
+      "interpreter_cached_extensions": true,
+      "interpreter_cooperative": true,
+      "interpreter_data_tlb": true,
+      "interpreter_fusion": true,
+      "jit_cooperative": true,
+      "jit_index_spans": true,
+      "jit_loop_alignment": true,
+      "jit_memory_groups": true,
+      "jit_regions": true,
+      "jit_shared_batches": true,
+      "jit_shared_memory": true,
+      "jit_stats": false,
+      "native_stub_fusion": true
+    },
+    "image": {
+      "distribution": "debian",
+      "sha256": "40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+      "source": null
+    },
+    "interop": {
+      "clipboard": {
+        "enabled": true
+      },
+      "files": {
+        "enabled": true
+      },
+      "host_cli": {
+        "enabled": true
+      },
+      "host_exec": {
+        "enabled": true
+      },
+      "host_ui": {
+        "enabled": true
+      },
+      "mounts": {
+        "enabled": true
+      },
+      "ports": {
+        "enabled": true
+      }
+    },
+    "kernel": {
+      "sysctl": {}
+    },
+    "mounts": [],
+    "network": {
+      "bridge": null,
+      "mode": "host",
+      "publish": []
+    },
+    "resources": {
+      "cpus": 1,
+      "memory": "512MiB",
+      "memory_limit": null
+    },
+    "session": {
+      "cwd": "",
+      "shell": [],
+      "user": "root"
+    },
+    "version": 1
+  },
+  "directory": "/var/tmp/trames-amd64-debian-cli-20261204-001/bundle/cli-work-btbn02j5/registry/environments/f8452685-7298-49da-9f2a-3ed45dbd3111",
+  "distribution": "debian",
+  "error": null,
+  "last_exit": {
+    "code": 0,
+    "error": null
+  },
+  "name": "native",
+  "running": false,
+  "service": {
+    "enabled": false,
+    "installed": false,
+    "path": "/root/.config/systemd/user/trames-f8452685-7298-49da-9f2a-3ed45dbd3111-4f0e86c00ef3.service",
+    "unit": "trames-f8452685-7298-49da-9f2a-3ed45dbd3111-4f0e86c00ef3.service"
+  },
+  "state": "stopped",
+  "uuid": "f8452685-7298-49da-9f2a-3ed45dbd3111"
+}
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 3min 49.063s
+CPU time consumed: 3min 47.839s
+Memory peak: 190.9M (swap: 0B)

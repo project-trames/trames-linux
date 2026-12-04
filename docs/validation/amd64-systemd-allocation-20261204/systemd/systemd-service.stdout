@@ -1,0 +1,15 @@
+SYSTEM_STATE:degraded
+  UNIT                   LOAD   ACTIVE SUB    DESCRIPTION
+* systemd-initctl.socket loaded failed failed initctl Compatibility Named Pipe
+
+Legend: LOAD   -> Reflects whether the unit definition was properly loaded.
+        ACTIVE -> The high-level unit activation state, i.e. generalization of SUB.
+        SUB    -> The low-level unit activation state, values depend on unit type.
+
+1 loaded units listed.
+SYSTEMD_STAGE:daemon-reload
+SYSTEMD_STAGE:start
+SYSTEMD_STAGE:restart
+SYSTEMD_STAGE:stop
+SYSTEMD_STAGE:start
+systemd-service-amd64 ok

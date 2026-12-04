@@ -1,0 +1,12 @@
+Running as unit: trames-amd64-allocate-20261204.service
+amd64-session: OK
+session-allocation.elf: OK
+run-tests.sh: OK
+allocation-amd64 ok
+{"hardware_executed":true,"production_session":true,"fallocate":true,"keep_size":true,"shared_mapping":true}
+allocation exit=Exit { code: 0, instructions: 0 }, stdout=[97, 108, 108, 111, 99, 97, 116, 105, 111, 110, 45, 97, 109, 100, 54, 52, 32, 111, 107, 10], stderr=[], syscalls=36
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 314ms
+CPU time consumed: 293ms
+Memory peak: 5.2M (swap: 0B)
