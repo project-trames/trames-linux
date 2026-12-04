@@ -1,0 +1,14 @@
+Running as unit: trames-amd64-wayland-musl-20261204.service
+wayland-1-desktop: passed
+wayland-1-copy: passed
+wayland-1-paste: passed
+wayland-1-ime: passed
+wayland-4-desktop: passed
+wayland-4-copy: passed
+wayland-4-paste: passed
+wayland-4-ime: passed
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 7.211s
+CPU time consumed: 7.071s
+Memory peak: 180.7M (swap: 0B)

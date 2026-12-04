@@ -1,0 +1,16 @@
+[
+  "/var/tmp/trames-amd64-xwm-adoption-20261204/trames",
+  "run",
+  "--rootfs",
+  "/var/tmp/trames-amd64-wayland-host-20261204/acceptance-separated/wayland-4-paste/rootfs",
+  "--desktop",
+  "wayland",
+  "--desktop-renderer",
+  "software",
+  "--cpus",
+  "4",
+  "--timeout-ms",
+  "45000",
+  "--",
+  "/test/interop-client"
+]

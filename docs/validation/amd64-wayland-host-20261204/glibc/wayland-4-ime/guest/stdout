@@ -1,0 +1,22 @@
+selection 0
+size 240 160
+size 240 160
+focus-in keys=0
+modifiers 0 0
+text-enter
+selection 1
+size 240 160
+modifiers 0 0
+modifiers 0 0
+selection 1
+frame 1
+size 240 160
+text-ready
+frame 2
+frame 3
+preedit 拼音 6 6
+text-done 1
+delete 3 0
+commit 中文输入 ✅
+text-done 1
+interop-done

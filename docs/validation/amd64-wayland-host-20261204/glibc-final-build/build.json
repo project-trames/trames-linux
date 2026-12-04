@@ -1,0 +1,25 @@
+{
+  "build_host": "macOS-27.0.1-arm64-arm-64bit",
+  "target": "x86_64-linux-gnu",
+  "guest_libc": "glibc",
+  "runtime_commit": "009b62b349635ad59f3ad83fa5bad67337ed89ee",
+  "xwayland": false,
+  "ime": false,
+  "wayland_host_manifest_sha256": "d24602d32df1841c0919da3dc308e3f24d324bb4350782d6ca08732a45985be6",
+  "application_binaries": {},
+  "runner_sha256": "8e350ae02e850ee6a411981e0a3f41a0b2bd7ff1c8ac12c1b09746ce7c65ae59",
+  "wsi_manifest_sha256": "86c3685c4a322943b58f0311c87dec2238164ec63639b7fdafcc9520e9e89793",
+  "sources": {
+    "tests/fixtures/desktop-client.c": "c346d428ccb9305aa609b0f05dfca5ce595afb4e6d71068cce8d580c8bfb1310",
+    "tests/fixtures/interop-client.c": "5bfda05ffdd1723ba43a128aa246a7fd2a0e5644b25037289643a604039de77e",
+    "tests/fixtures/desktop-probe.c": "bf5d9e486ec03de85bb52b8921b08335dc046668ad2231a134576f4dcc227c63",
+    "tests/fixtures/interop-xclip.c": "fe3ace26f8aeacee28b2857d50b9543da39e0ea51ce149fd73c2ecb7cd80d170",
+    "tests/fixtures/interop-input-method.c": "d9e152469e40c6ed91312a6e501d13f3cd726afa4b10e09fe57a5b97913e54d2",
+    "docs/validation/windows-20261127/interop-release/tools/xdg-shell-protocol.c": "ca9058caf606fcf97a04a8fcf9255cb7fd3146b6d3dbbff2b5ad36c4a7a2f7aa",
+    "docs/validation/windows-20261127/interop-release/tools/xdg-shell-client-protocol.h": "068108d7b2a0340585a4471b807e906a2e568f24e21681c733bba53759afce95",
+    "docs/validation/windows-20261127/interop-release/tools/text-input-v3-protocol.c": "011e67316fb3c9c7676141c8f6a5554cee29bb5018811e139b61ebf5f14ca91d",
+    "docs/validation/windows-20261127/interop-release/tools/text-input-v3-client-protocol.h": "54829f1dcb2002ea303baa3e14811c709e90de7b067513b5f7d942029d454ad8",
+    "docs/validation/windows-20261127/interop-release/tools/input-method-v1-client-protocol.h": "0fa25a069fbe3f55f1da8643814f4568f6aa987650c80618c8e99e3bdf83dcff",
+    "docs/validation/windows-20261127/interop-release/tools/input-method-v1-protocol.c": "9fe8c2f8ed80327e9c3cba7ce9c6c2a07ba798b39faae3599a6654d3f121238a"
+  }
+}

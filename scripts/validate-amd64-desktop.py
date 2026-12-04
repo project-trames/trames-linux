@@ -25,8 +25,9 @@ p.add_argument('--output',type=Path,required=True)
 p.add_argument('--runner',type=Path,help='explicit prebuilt CLI matching build.json')
 p.add_argument('--weston-sysroot',type=Path,help='checksum-verified original Debian Weston/Xwayland sysroot')
 p.add_argument('--xterm-sysroot',type=Path,help='checksum-verified original Debian xterm sysroot')
+p.add_argument('--wayland-host-sysroot',type=Path,help='original Weston host sysroot, independent of guest libc')
 p.add_argument('--native-xwm-probe',type=Path,help='prebuilt native late-adoption regression directory with build.json')
-p.add_argument('--case',action='append',choices=[f'kvm-{cpus}-{kind}' for cpus in [1,4] for kind in ['desktop','clipboard','xwayland','alarm','ime-wayland','ime-x11']]+['native-alarm','native-xwm-adoption','terminal-weston','terminal-xterm'],
+p.add_argument('--case',action='append',choices=[f'kvm-{cpus}-{kind}' for cpus in [1,4] for kind in ['desktop','clipboard','xwayland','alarm','ime-wayland','ime-x11']]+[f'wayland-{cpus}-{kind}' for cpus in [1,4] for kind in ['desktop','copy','paste','ime']]+['native-alarm','native-xwm-adoption','terminal-weston','terminal-xterm'],
     help='run only selected cells; retain prior passing evidence for other cells')
 a = p.parse_args()
 base = Path(__file__).resolve().parent; wsi = a.wsi_bundle.resolve()
@@ -39,12 +40,19 @@ if a.case and 'native-xwm-adoption' in a.case and not a.native_xwm_probe:
     p.error('native-xwm-adoption requires --native-xwm-probe')
 if a.native_xwm_probe and not applications:
     p.error('the native XWM probe requires both application sysroots')
+wayland_host = bool(a.case and any(c.startswith('wayland-') for c in a.case))
+wayland_sdk = a.wayland_host_sysroot or a.weston_sysroot
+if wayland_host and not wayland_sdk: p.error('Wayland host cases require --wayland-host-sysroot')
 out = a.output.resolve(); out.mkdir(parents=True,exist_ok=False)
 digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
-for directory in [base,wsi]+([a.weston_sysroot.resolve(),a.xterm_sysroot.resolve()] if applications else []):
+directories = [base,wsi]+([a.weston_sysroot.resolve(),a.xterm_sysroot.resolve()] if applications else [])
+if wayland_host: directories.append(wayland_sdk.resolve())
+for directory in dict.fromkeys(directories):
     subprocess.run(['sha256sum','-c','SHA256SUMS'],cwd=directory,check=True,stdout=subprocess.DEVNULL)
 build = json.loads((base/'build.json').read_text())
 assert digest(runner) == build['runner_sha256']
+if a.wayland_host_sysroot:
+    assert digest(a.wayland_host_sysroot/'SHA256SUMS') == build['wayland_host_manifest_sha256']
 if applications: assert build.get('xwayland') and build.get('guest_libc') == 'glibc'
 ime = build.get('ime',False) and (not a.case or any('ime-' in c for c in a.case))
 if a.case and any('ime-' in c for c in a.case): assert ime, 'IME fixtures missing'
@@ -132,7 +140,13 @@ with tempfile.TemporaryDirectory(prefix='amd64-desktop-',dir=out) as temporary:
                 finally:
                     child.close()
                     if owner: owner.close()
-            if applications:
+            if wayland_host:
+                spec = importlib.util.spec_from_file_location('wayland_host',base/'validate-amd64-wayland-host.py')
+                wh = importlib.util.module_from_spec(spec); spec.loader.exec_module(wh)
+                def record(row):
+                    rows.append(row); save(False); print(row['case']+(': passed' if row['passed'] else ': failed'),flush=True)
+                wh.run_cases(base,wsi,wayland_sdk.resolve(),xroot,out,env,runner,a.case,d,record)
+            if applications and (not a.case or any(not c.startswith('wayland-') for c in a.case)):
                 name = 'application-setup'
                 sdk = a.weston_sysroot.resolve(); xterm = a.xterm_sysroot.resolve()
                 for binary,directory in [('Xwayland',sdk),('weston-terminal',sdk),('xterm',xterm)]:
@@ -279,7 +293,8 @@ with tempfile.TemporaryDirectory(prefix='amd64-desktop-',dir=out) as temporary:
             if a.case: assert {r['case'] for r in rows} == set(a.case)
             save(True)
         except Exception as error:
-            rows.append(dict(case=locals().get('name','startup'),passed=False,error=str(error))); save(False); raise
+            if not rows or rows[-1]['passed']: rows.append(dict(case=locals().get('name','startup'),passed=False,error=str(error)))
+            save(False); raise
         finally:
             if server.poll() is None:
                 os.killpg(server.pid,signal.SIGTERM)

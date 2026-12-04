@@ -1,0 +1,20 @@
+Running as unit: trames-amd64-wayland-host-20261204.service; invocation ID: 044fbe9b60394460abffac683b179f0d
+wayland-1-desktop: passed
+Traceback (most recent call last):
+  File "/var/tmp/trames-amd64-wayland-host-20261204/validate-amd64-desktop.py", line 140, in <module>
+    wh.run_cases(base,wsi,a.weston_sysroot.resolve(),xroot,out,env,runner,a.case,d,record)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trames-amd64-wayland-host-20261204/validate-amd64-wayland-host.py", line 95, in run_cases
+    with compositor(case,operation=='ime'):
+         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/var/tmp/trames-amd64-wayland-host-20261204/validate-amd64-wayland-host.py", line 75, in compositor
+    if process.poll() is not None or time.monotonic()>deadline: raise RuntimeError('Weston startup failed')
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Weston startup failed
+Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+Service runtime: 1.766s
+CPU time consumed: 1.566s
+Memory peak: 168M (swap: 0B)

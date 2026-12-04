@@ -25,6 +25,7 @@ p.add_argument('--weston-sysroot',type=Path,help='original Debian Weston/Xwaylan
 p.add_argument('--xterm-sysroot',type=Path,help='original Debian xterm binary to bind into the application manifest')
 p.add_argument('--ime-sysroot', type=Path, help='original Xlib headers and shared library')
 p.add_argument('--xim-peer', type=Path, help='prebuilt native XIM protocol peer directory')
+p.add_argument('--wayland-host-sysroot',type=Path,help='original Weston host sysroot, independent of guest libc')
 a = p.parse_args()
 if bool(a.ime_sysroot) != bool(a.xim_peer): p.error('IME requires both --ime-sysroot and --xim-peer')
 if a.ime_sysroot and not a.xwayland_launcher_sysroot: p.error('IME currently requires GNU application fixtures')
@@ -55,6 +56,8 @@ cc = ['clang','--target=x86_64-linux-gnu','--sysroot='+str(sdk),
 commands = {
     'desktop-client':[fixtures/'desktop-client.c',protocols/'xdg-shell-protocol.c','-l:libwayland-client.so.0'],
     'interop-client':[fixtures/'interop-client.c',protocols/'xdg-shell-protocol.c',protocols/'text-input-v3-protocol.c','-l:libwayland-client.so.0'],
+    'host-interop-client':[fixtures/'interop-client.c',protocols/'xdg-shell-protocol.c',protocols/'text-input-v3-protocol.c','-l:libwayland-client.so.0'],
+    'input-method':[fixtures/'interop-input-method.c',protocols/'input-method-v1-protocol.c','-l:libwayland-client.so.0'],
     'probe':[fixtures/'desktop-probe.c','-l:libxcb.so.1','-l:libxcb-xtest.so.0'],
     'xclip':[fixtures/'interop-xclip.c','-l:libxcb.so.1'],
 }
@@ -120,10 +123,10 @@ else:
         copy(dlibs/name,out/'rootfs/usr/lib/x86_64-linux-gnu'/name)
 for name in ['libxcb-xtest.so.0','libxkbcommon-x11.so.0','libxcb-xkb.so.1','libxkbcommon.so.0']:
     copy(dlibs/name,out/'host/lib'/name)
-for name in ['validate-amd64-desktop.py','validate-desktop.py']:
+for name in ['validate-amd64-desktop.py','validate-amd64-wayland-host.py','validate-desktop.py']:
     copy(repo/'scripts'/name,out/name)
-inputs = [fixtures/name for name in ['desktop-client.c','interop-client.c','desktop-probe.c','interop-xclip.c']]
-inputs += [protocols/name for name in ['xdg-shell-protocol.c','xdg-shell-client-protocol.h','text-input-v3-protocol.c','text-input-v3-client-protocol.h']]
+inputs = [fixtures/name for name in ['desktop-client.c','interop-client.c','desktop-probe.c','interop-xclip.c','interop-input-method.c']]
+inputs += [protocols/name for name in ['xdg-shell-protocol.c','xdg-shell-client-protocol.h','text-input-v3-protocol.c','text-input-v3-client-protocol.h','input-method-v1-client-protocol.h','input-method-v1-protocol.c']]
 if a.xwayland_launcher_sysroot:
     inputs += [fixtures/'desktop-x11.c',fixtures/'amd64-alarm.c',repo/'tools/xwayland-launcher.c']
 if a.ime_sysroot: inputs += [fixtures/'interop-xim-client.c', fixtures/'xim-control.c', repo/'crates/trames-linux-app/src/interop_tests.rs']
@@ -131,6 +134,7 @@ if a.ime_sysroot: inputs += [fixtures/'interop-xim-client.c', fixtures/'xim-cont
     guest_libc='musl' if a.musl_sysroot else 'glibc',
     runtime_commit=subprocess.check_output(['git','-C',repo/'runtime','rev-parse','HEAD'],text=True).strip(),
     xwayland=a.xwayland_launcher_sysroot is not None, ime=a.ime_sysroot is not None,
+    wayland_host_manifest_sha256=digest(a.wayland_host_sysroot/'SHA256SUMS') if a.wayland_host_sysroot else None,
     application_binaries={name:digest(directory/'usr/bin'/name) for name,directory in
         [('Xwayland',a.weston_sysroot),('weston-terminal',a.weston_sysroot),('xterm',a.xterm_sysroot)]}
         if a.xwayland_launcher_sysroot else {},
