@@ -1,0 +1,14 @@
+{
+  "runtime_commit": "4c15efc3737591046d495eee033adbca670b0fd7",
+  "linux_product_commit": "f3800d2",
+  "target": "x86_64-unknown-linux-musl",
+  "built_on": "aarch64-apple-darwin",
+  "execution": "amd64 host and amd64 KVM, real host PTY, normal CLI",
+  "trames_sha256": "1a6c16c98587b559539874cc834b6272c6d349a1145ba1d1d3c421ef4109e2ba",
+  "binary_reused_from": "../amd64-terminal-20261204/build.json",
+  "fixture_sha256": {
+    "scripts/validate-amd64-terminal.py": "e2380ced66ce8bcf6231c2421b4d56e07fd5c8995482984e4c134eafb31c5e20",
+    "scripts/validate-amd64-apps.py": "19367d2952c0c6964dfe1e2e7e692eee7ee3f837bd5fc34bce3df09076efd661"
+  },
+  "remote_hashes_verified": true
+}

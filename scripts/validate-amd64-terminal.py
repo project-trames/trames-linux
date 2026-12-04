@@ -64,6 +64,26 @@ def validate(binary, env, work):
         assert result.stderr == b''
         return json.loads(result.stdout)
 
+    def task_stat(pid, label):
+        result = subprocess.run([str(binary), '-e', 'native', 'exec', '--', '/bin/cat',
+                                 f'/proc/{pid}/stat'], env=env, capture_output=True,
+                                timeout=20, check=True)
+        assert result.stderr == b''
+        (work / (label + '.stat')).write_bytes(result.stdout)
+        fields = result.stdout.rsplit(b') ', 1)[1].split()
+        return {'state': fields[0].decode(), 'group': int(fields[2]),
+                'session': int(fields[3]), 'foreground': int(fields[5])}
+
+    def await_stat(pid, label, predicate):
+        # Test-only observation of actual kernel state, bounded by a deadline.
+        deadline = time.monotonic() + 15
+        while True:
+            state = task_stat(pid, label)
+            if predicate(state):
+                return state
+            assert time.monotonic() < deadline, (label, state)
+            time.sleep(0.05)
+
     try:
         sid = attach(['shell'])
         shell_pid = int(command("printf '\\nSHELL:%s\\n' \"$$\"", rb'\r\nSHELL:(\d+)\r\n').group(1))
@@ -113,6 +133,41 @@ def validate(binary, env, work):
             raise
         command(f"if kill -0 {child} 2>/dev/null; then printf '\\nCHILD_ALIVE\\n'; else printf '\\nCHILD_REAPED\\n'; fi", rb'\r\nCHILD_REAPED\r\n')
         checks.append('ctrl-c-foreground-child-reaped-shell-alive')
+        offset = len(transcript)
+        send(b"sh -c 'printf \"\nJOB:%s\n\" \"$$\"; exec sleep 600'\n")
+        job = int(receive(rb'\r\nJOB:(\d+)\r\n', offset).group(1))
+        await_stat(job, 'job-before-stop', lambda state: state['group'] == state['foreground'])
+        send(b'\x1a')
+        command("result=$?; printf '\\nSTOPPED:%s\\n' \"$result\"", rb'\r\nSTOPPED:148\r\n')
+        stopped = await_stat(job, 'job-stopped', lambda state: state['state'] == 'T')
+        assert stopped['foreground'] == shell_pid and stopped['group'] != shell_pid
+        command(f"printf '\\nSTOP_JOB:'; jobs -sp", fr'\r\nSTOP_JOB:{job}\r\n'.encode())
+        checks.append('ctrl-z-stops-foreground-and-returns-terminal')
+        command("bg %+; printf '\\nBG:%s\\n' \"$?\"", rb'\r\nBG:0\r\n')
+        resumed = await_stat(job, 'job-background', lambda state: state['state'] in ('R', 'S'))
+        assert resumed['foreground'] == shell_pid
+        checks.append('bg-resumes-with-shell-foreground')
+        send(b'fg %+\n')
+        await_stat(job, 'job-foreground', lambda state: state['state'] in ('R', 'S') and state['foreground'] == state['group'])
+        send(b'\x03')
+        command("result=$?; printf '\\nFG_EXIT:%s\\n' \"$result\"", rb'\r\nFG_EXIT:130\r\n')
+        command(f"if kill -0 {job} 2>/dev/null; then printf '\\nJOB_ALIVE\\n'; else printf '\\nJOB_REAPED\\n'; fi", rb'\r\nJOB_REAPED\r\n')
+        checks.append('fg-restores-terminal-and-interrupt-reaps-job')
+        reader = int(command("cat & reader=$!; printf '\\nREADER:%s\\n' \"$reader\"", rb'\r\nREADER:(\d+)\r\n').group(1))
+        stopped = await_stat(reader, 'background-reader-stopped', lambda state: state['state'] == 'T')
+        assert stopped['foreground'] == shell_pid and stopped['group'] != shell_pid
+        command(f"printf '\\nREAD_STOP:'; jobs -sp", fr'\r\nREAD_STOP:{reader}\r\n'.encode())
+        command("wait \"$reader\"; result=$?; printf '\\nREAD_SIGNAL:%s\\n' \"$result\"", rb'\r\nREAD_SIGNAL:149\r\n')
+        checks.append('background-terminal-read-stops-with-sigttin')
+        send(b'fg %+\n')
+        await_stat(reader, 'reader-foreground', lambda state: state['state'] in ('R', 'S') and state['foreground'] == state['group'])
+        offset = len(transcript)
+        send(b'job-control-input\n')
+        receive(rb'job-control-input\r\n.*job-control-input\r\n', offset)
+        send(b'\x04')
+        command("result=$?; printf '\\nREADER_EXIT:%s\\n' \"$result\"", rb'\r\nREADER_EXIT:0\r\n')
+        command(f"if kill -0 {reader} 2>/dev/null; then printf '\\nREADER_ALIVE\\n'; else printf '\\nREADER_REAPED\\n'; fi", rb'\r\nREADER_REAPED\r\n')
+        checks.append('fg-resumes-terminal-reader-and-eof-reaps-it')
         command("export TRAMES_PTY_MARK=retained; printf '\\nBEFORE_DETACH\\n'", rb'\r\nBEFORE_DETACH\r\n')
         send(b'\x1d')
         finish()
