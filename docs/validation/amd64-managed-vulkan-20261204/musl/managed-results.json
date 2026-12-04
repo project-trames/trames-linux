@@ -1,0 +1,28 @@
+[
+  {
+    "case": "default-disabled-does-not-install",
+    "passed": true,
+    "guest_libc": "musl"
+  },
+  {
+    "case": "missing-and-wrong-isa-assets-rejected",
+    "passed": true,
+    "guest_libc": "musl"
+  },
+  {
+    "case": "enable-installs-matching-icd-and-computes",
+    "passed": true,
+    "guest_libc": "musl",
+    "stdout": "coherent unmap/remap preserves CPU writes: ok\npipeline compile with active peer: ok\nparallel pipeline callers preserve default/specialized outputs: ok\ncompute round 1: 4096 uint32 values correct\ncompute round 2: 4096 uint32 values correct\ncompute round 3: 4096 uint32 values correct\ncoherent persistent mappings without flush/invalidate preserve independent CPU input and GPU output ranges: ok\ncompute semaphore chain 1: 4096 specialized uint32 values correct\ncompute semaphore chain 2: 4096 specialized uint32 values correct\nbinary semaphore reuse and empty submissions: ok\npartial mapping, offset flush/invalidate and remap persistence: ok\nunaligned map offset preserves Vulkan pointer alignment: ok\nvulkan-compute-ok\n"
+  },
+  {
+    "case": "restart-without-bundle-reuses-installed-icd",
+    "passed": true,
+    "guest_libc": "musl"
+  },
+  {
+    "case": "disable-revokes-capability-and-preserves-files",
+    "passed": true,
+    "guest_libc": "musl"
+  }
+]

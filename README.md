@@ -283,7 +283,9 @@ coherent mappings, concurrent pipeline compilation, semaphores and cold SDK inst
 Foreground `run --vulkan-icd` and `--vulkan` are enabled.
 [Alpine/musl Vulkan](docs/validation/amd64-vulkan-musl-20261204.md) passes the same
 compute and installation checks with the original musl loader and ICD.
-Named-environment Vulkan and window presentation remain unvalidated; compute/allocator
+[Named-environment Vulkan](docs/validation/amd64-managed-vulkan-20261204.md) supports
+explicit enablement, matching glibc/musl ICD preparation and reuse across restarts;
+amd64's default `auto` remains disabled. Window presentation remains unvalidated; compute/allocator
 and video accelerators are still disabled. These headless results do not establish desktop
 acceptance. Execution is same-ISA only, with KVM on Linux/amd64; there is no amd64
 interpreter. Windows/WHP is a future host port.

@@ -48,14 +48,19 @@ fn cpus(c: &Manifest) -> Result<usize> {
             .min(32),
     )
 }
+// Keep amd64 Auto disabled until automatic host/SDK availability negotiation exists.
+// ARM retains its original supported-component policy.
+fn vulkan_enabled(c: &Manifest) -> Result<bool> {
+    let supported = !cfg!(feature = "guest-amd64")
+        || matches!(&c.components.vulkan, model::Switch::Enabled(true));
+    c.components.vulkan.resolve(supported)
+}
 pub(crate) fn validate(c: &Manifest) -> Result<()> {
     c.validate()?;
     cpus(c)?;
     c.components.thunking.resolve(false)?;
     c.components.vaapi.resolve(false)?;
-    c.components
-        .vulkan
-        .resolve(!cfg!(feature = "guest-amd64"))?;
+    vulkan_enabled(c)?;
     if c.environment.kind != trames_distro::boot::Target::Linux {
         return Err("managed Android boot is not implemented by the Linux product".into());
     }
@@ -830,10 +835,7 @@ fn serve(r: &Registry, n: &str, mut ready: Option<UnixStream>, systemd: bool) ->
             }
             .into(),
         ];
-        if c.components
-            .vulkan
-            .resolve(!cfg!(feature = "guest-amd64"))?
-        {
+        if vulkan_enabled(&c)? {
             args.push("--vulkan".into());
         }
         if c.components.audio {

@@ -18,6 +18,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 for name in ['product', 'headers', 'shader', 'sysroot', 'vulkan-sysroot', 'out', 'llvm-ar']:
     parser.add_argument('--' + name, type=Path, required=True)
 parser.add_argument('--musl-sysroot', type=Path, help='Alpine amd64 musl/loader sysroot for the guest; host/reference remain GNU')
+parser.add_argument('--shell', type=Path, help='matching amd64 guest /bin/sh; enables named-environment acceptance')
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 if subprocess.check_output(['git', '-C', root / 'runtime', 'status', '--porcelain'], text=True).strip():
@@ -91,12 +92,25 @@ else:
 copy(bundle / ('vulkan-compute-guest' if musl else 'vulkan-compute'), guest / 'test/vulkan-compute')
 (bundle / 'vulkan-profile.json').write_text(json.dumps({
     'guest_libc': guest_libc, 'native_libc': 'glibc',
+    'bundled_icd': f'guest/amd64/{guest_libc}/libtrames_vulkan_icd.so',
     'reference': 'same original C source; native GNU driver, selected guest libc/loader/ICD',
 }, indent=2) + '\n')
 copy(bundle / 'vulkan-compute.spv', guest / 'test/vulkan-compute.spv')
 # An installed ICD is needed for the default-disabled test. Enabled tests also
 # exercise the normal cold-start --vulkan-icd installer against these files.
 copy(icd, guest / 'usr/lib/libtrames_vulkan_icd.so')
+copy(icd, bundle / f'guest/amd64/{guest_libc}/libtrames_vulkan_icd.so')
+if args.shell:
+    header = args.shell.read_bytes()[:64]
+    if header[:7] != b'\x7fELF\x02\x01\x01' or int.from_bytes(header[18:20], 'little') != 62:
+        parser.error('--shell must be an amd64 ELF for the selected libc')
+    copy(args.shell, guest / 'bin/sh')
+    subprocess.run([*guest_cc, '-pie', str(guest_libs / 'Scrt1.o'), str(guest_libs / 'crti.o'),
+                    str(root / 'tests/fixtures/read-file.c'), '-lc', str(guest_libs / 'crtn.o'),
+                    '-Wl,--dynamic-linker=' + guest_loader, '-o', str(bundle / 'read-file')], check=True)
+    elf(bundle / 'read-file', 3)
+    copy(bundle / 'read-file', guest / 'test/read-file')
+    copy(root / 'scripts/validate-amd64-vulkan-environment.py', bundle / 'validate-amd64-vulkan-environment.py')
 manifest = guest / 'usr/share/vulkan/icd.d/trames.json'
 manifest.parent.mkdir(parents=True, exist_ok=True)
 manifest.write_text(json.dumps({'file_format_version': '1.0.0', 'ICD': {
@@ -132,7 +146,7 @@ hashes = {p.relative_to(bundle).as_posix(): digest(p) for p in files}
 (bundle / 'SHA256SUMS').write_text(''.join(value + '  ' + name + '\n' for name, value in hashes.items()))
 (out / 'build.json').write_text(json.dumps({
     'built_on': host, 'target': 'x86_64-unknown-linux-gnu', 'wire_revision': 22,
-    'guest_libc': guest_libc, 'native_libc': 'glibc',
+    'guest_libc': guest_libc, 'native_libc': 'glibc', 'managed_vulkan': args.shell is not None,
     'runtime_commit': subprocess.check_output(['git', '-C', root / 'runtime', 'rev-parse', 'HEAD'], text=True).strip(),
     'product_commit': subprocess.check_output(['git', '-C', product, 'rev-parse', 'HEAD'], text=True).strip(),
     'product_sources_dirty': bool(subprocess.check_output(['git', '-C', product, 'status', '--porcelain', '--',

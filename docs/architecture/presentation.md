@@ -18,15 +18,36 @@ rootfs/mount namespace and enables the GPU context. Supply an original SDK built
 for the guest architecture and libc. `--vulkan` enables an already installed SDK;
 omit `--display` for headless execution. `--display-size` accepts dimensions from
 1 through 4096. Installing the SDK writes the explicitly selected environment.
-SDK packaging and cross-libc builds remain separate work.
+The guest Vulkan loader must also be available in that rootfs.
 
 amd64 foreground headless compute is validated with the original glibc ICD and
 Intel UHD 600 native/KVM comparisons, including cold SDK installation and reuse.
 See [amd64 compute acceptance](../validation/amd64-vulkan-compute-20261204.md) for
-cross-build inputs and the private-driver procedure. amd64 named-environment
-Vulkan remains disabled. [musl guest compute](../validation/amd64-vulkan-musl-20261204.md)
+cross-build inputs and the private-driver procedure. [musl guest compute](../validation/amd64-vulkan-musl-20261204.md)
 is also validated against the GNU native reference; window presentation remains
 unvalidated on amd64.
+
+amd64 named environments support explicit `components.vulkan=true`; their default
+`auto` remains disabled until host/SDK availability negotiation is implemented.
+At enabled startup, the product prepares
+`guest/amd64/<glibc|musl>/libtrames_vulkan_icd.so` beside the executable, selecting
+libc from the guest loader. `TRAMES_GUEST_ASSETS` overrides the `guest` bundle root.
+The override must be in the host service environment when using login services.
+If the bundle is absent, a valid installed ICD can be reused. Missing or wrong-ISA
+assets fail startup; identical bytes retain their inode and a missing manifest
+is repaired by the original installer. Explicit `--vulkan-icd` takes precedence.
+Disabling the component revokes GPU access without deleting the installed SDK or
+user files. Changes take effect on the next start:
+
+```sh
+trames -e work config set components.vulkan true
+trames env restart work
+```
+
+This asset preparation runs before guest tasks, with compile-time ISA selection.
+ARM keeps its existing component defaults and SDK setup. See
+[named-environment GPU acceptance](../validation/amd64-managed-vulkan-20261204.md)
+for glibc/musl installation, restart, disable and real Intel GPU results.
 
 ## Native targets and ownership
 

@@ -765,11 +765,16 @@ fn run_inner(
     if command.request.tty && !envp.iter().any(|s| s.starts_with("TERM=")) {
         envp.push("TERM=xterm-256color".into());
     }
+    let supplied_vulkan_icd = host.vulkan_icd.is_some();
     if let Some(path) = host.vulkan_icd {
         trames_distro::install_vulkan_icd(&mut std::fs::File::open(path)?, &mut vfs)
             .map_err(|error| format!("install guest Vulkan ICD: {error}"))?;
     }
-    if named.is_some() && (host.runtime.audio_output || host.runtime.audio_input) {
+    // The new amd64 opt-in path prepares assets before any guest task starts.
+    // ARM keeps its existing SDK setup and default component policy.
+    let prepare_vulkan = cfg!(feature = "guest-amd64") && named.is_some()
+        && !supplied_vulkan_icd && host.runtime.vulkan_accelerator;
+    if named.is_some() && (host.runtime.audio_output || host.runtime.audio_input || prepare_vulkan) {
         let bundle = match std::env::var_os("TRAMES_GUEST_ASSETS") {
             Some(path) => std::path::PathBuf::from(path),
             None => std::env::current_exe()?
@@ -777,8 +782,14 @@ fn run_inner(
                 .ok_or("executable has no parent directory")?
                 .join("guest"),
         };
-        trames_distro::audio::prepare(&bundle, &mut vfs)
-            .map_err(|error| format!("prepare guest audio: {error}"))?;
+        if host.runtime.audio_output || host.runtime.audio_input {
+            trames_distro::audio::prepare(&bundle, &mut vfs)
+                .map_err(|error| format!("prepare guest audio: {error}"))?;
+        }
+        if prepare_vulkan {
+            trames_distro::prepare_vulkan_icd(&bundle, &mut vfs)
+                .map_err(|error| format!("prepare guest Vulkan: {error}"))?;
+        }
     }
     if init.is_some() && desktop_server.is_some() {
         trames_distro::systemd::file(&mut vfs,b"/run/systemd/system/console-getty.service.d/60-wayland.conf",b"[Service]\nEnvironment=XDG_RUNTIME_DIR=/run/user/0 WAYLAND_DISPLAY=wayland-0 GDK_BACKEND=wayland\n")?;
