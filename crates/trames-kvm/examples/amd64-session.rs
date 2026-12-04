@@ -17,6 +17,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some("--mmsg-only") => Some("mmsg"),
         Some("--locks-only") => Some("locks"),
         Some("--statfs-only") => Some("statfs"),
+        Some("--memory-queries-only") => Some("memory-queries"),
         Some("--udp-errors-only") => Some("udp-errors"),
         _ => None,
     };
@@ -66,6 +67,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"io_uring\":true,\"registered_resources\":true,\"pipe_wakeup\":true,\"epoll_eventfd\":true,\"timeouts\":true,\"seccomp_native_entry\":true}}");
         } else if fixture == "mmsg" {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"mmsg\":true,\"unix_rights\":true,\"udp_loopback\":true,\"thread_wakeup\":true,\"partial_fault\":true,\"seccomp_native_entry\":true}}");
+        } else if fixture == "memory-queries" {
+            println!("{{\"hardware_executed\":true,\"production_session\":true,\"msync\":true,\"mincore\":true,\"madvise\":true,\"cow_writeback\":true}}");
         } else if fixture == "statfs" {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"lp64_statfs\":true,\"libc_statvfs\":true}}");
         } else if fixture == "udp-errors" {

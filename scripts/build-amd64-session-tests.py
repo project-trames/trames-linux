@@ -20,6 +20,7 @@ mode = parser.add_mutually_exclusive_group()
 mode.add_argument('--uring-only', action='store_true', help='build only the native/Session io_uring comparison')
 mode.add_argument('--mmsg-only', action='store_true', help='build only the native/Session message batch comparison')
 mode.add_argument('--udp-errors-only', action='store_true', help='build native/Session UDP error queue comparison')
+mode.add_argument('--memory-queries-only', action='store_true', help='build native/Session memory advice, residency and writeback comparison')
 mode.add_argument('--statfs-only', action='store_true', help='build native/Session filesystem statistics comparison')
 mode.add_argument('--locks-only', action='store_true', help='build only the native/Session record lock comparison')
 parser.add_argument('--linux-headers', type=Path, help='Linux UAPI include root, used after musl headers')
@@ -70,7 +71,14 @@ def build_c(source, name, extra=()):
                     musl / 'crt1.o', musl / 'crti.o', obj, '-L' + str(musl), '-lc',
                     musl / 'crtn.o', '-o', bundle / (name + '.elf')], check=True)
 
-if args.statfs_only:
+if args.memory_queries_only:
+    build_c('amd64-session-memory-queries.c', 'session-memory-queries')
+    commands = '''mkdir -p native-work
+(cd native-work && ../session-memory-queries.elf)
+./amd64-session --memory-queries-only session-memory-queries.elf
+'''
+    names = ['amd64-session', 'session-memory-queries.elf', 'run-tests.sh']
+elif args.statfs_only:
     build_c('amd64-session-statfs.c', 'session-statfs')
     commands = '''mkdir -p native-work
 (cd native-work && ../session-statfs.elf)
