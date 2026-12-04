@@ -1,0 +1,15 @@
+{
+  "runtime_commit": "cdf22e32b226a1cad3b658b17607ef09f71ca986",
+  "sha256": {
+    "runtime/crates/trames-linux/src/abi.rs": "17a2dcb76a28ce6fbc5c0decb7cf33f5055505c3ef9991a77d841f0a695089d7",
+    "runtime/crates/trames-linux/src/abi/tests.rs": "cc9dc3735d124750bd29f6ec8cf174eb3086ec32fd25fd1ffe4be738d67ca370",
+    "runtime/crates/trames-linux/src/direct/namespace.rs": "0a7fab0c55200dccc09985198eea01f91ab2273adf5005a1b4c87b748fbc5aae",
+    "crates/trames-kvm/tests/amd64-session-xattr.c": "2047878da7a864f797680a2d71581e58d80a9021a21ec32cecb45f14c66b621e",
+    "crates/trames-kvm/examples/amd64-session.rs": "ab9d51c384e3b1e60b0b49cd1483dfd5638f7db16c6b20b6c16179ac62cc1af0",
+    "scripts/build-amd64-session-tests.py": "3ebbe9267056098be2a550d469322b058eb9947a88383b04e2acbbfaabe24101",
+    "crates/trames-kvm/tests/amd64-python.py": "806ff620ee04d4c5d283bb82de7453d250561f3d9f5ec88386f5cc8b1eb475ea",
+    "scripts/validate-amd64-apps.py": "b07a41c8b626b9a94697f4923e1afdaf53edb55f43083fbf3f42ec61dd55c591"
+  },
+  "musl_syscall_header_sha256": "2575768e9afc64aa3ffe571f3cef3e7696249c943dadf6bf5ad8f98853f8f8fb",
+  "cli_sha256": "fe0038f1d987d9203b7cd1dfd0b514e64c65234ef10484ce5a8ad9388f29a559"
+}

@@ -1,0 +1,15 @@
+fe0038f1d987d9203b7cd1dfd0b514e64c65234ef10484ce5a8ad9388f29a559  /var/tmp/trames-amd64-apps-20261204/trames-xattr
+b07a41c8b626b9a94697f4923e1afdaf53edb55f43083fbf3f42ec61dd55c591  /var/tmp/trames-amd64-apps-20261204/validate-amd64-apps.py
+806ff620ee04d4c5d283bb82de7453d250561f3d9f5ec88386f5cc8b1eb475ea  /var/tmp/trames-amd64-apps-20261204/amd64-python.py
+Running as unit: trames-amd64-xattr-python-20261204.service
+usage: validate-amd64-apps.py [-h] --trames TRAMES --registry REGISTRY
+                              --out OUT
+                              --step {dns,update,install,configure,workloads,python,node,services,terminal,systemd-probe,systemd-install,systemd}
+                              [--apt-timeout APT_TIMEOUT]
+                              [--fixtures FIXTURES]
+validate-amd64-apps.py: error: application workloads require --fixtures
+Finished with result: exit-code
+Main processes terminated with: code=exited, status=2/INVALIDARGUMENT
+Service runtime: 144ms
+CPU time consumed: 114ms
+Memory peak: 8.3M (swap: 0B)

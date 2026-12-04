@@ -1,0 +1,13 @@
+Running as unit: trames-amd64-xattr-python-20261204.service
+Application records: /var/tmp/trames-amd64-apps-20261204/xattr-python/python-6j0z9rna
+before exit= 0
+memory exit= 0
+start exit= 0
+python-workload exit= 0
+stop exit= 0
+stopped exit= 0
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 12.764s
+CPU time consumed: 12.349s
+Memory peak: 131.8M (swap: 0B)

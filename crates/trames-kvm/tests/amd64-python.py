@@ -1,14 +1,16 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Original distro Python: threads, fork, mmap, SQLite and asyncio sockets."""
+"""Original distro Python: threads, fork, mmap, xattrs, SQLite and asyncio sockets."""
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
+import errno
 import mmap
 import multiprocessing
 import os
 from pathlib import Path
 import platform
 import sqlite3
+import shutil
 import subprocess
 import tempfile
 
@@ -61,6 +63,30 @@ if __name__ == '__main__':
                 region[2048:2054] = b'native'
                 region.flush()
         assert path.read_bytes()[2048:2054] == b'native'
+        attribute = 'user.trames'
+        value = b'preserve\0metadata'
+        os.setxattr(path, attribute, value, os.XATTR_CREATE)
+        assert os.getxattr(path, attribute) == value
+        assert attribute in os.listxattr(path)
+        copied = Path(directory) / 'python-copy'
+        shutil.copy2(path, copied)
+        assert os.getxattr(copied, attribute) == value
+        coreutils = Path(directory) / 'coreutils-copy'
+        subprocess.run(['/bin/cp', '--preserve=xattr', str(path), str(coreutils)], check=True)
+        assert os.getxattr(coreutils, attribute) == value
+        symlink = Path(directory) / 'symlink'
+        symlink.symlink_to(path.name)
+        assert os.getxattr(symlink, attribute) == value
+        try:
+            os.getxattr(symlink, attribute, follow_symlinks=False)
+        except OSError as error:
+            assert error.errno == errno.ENODATA
+        else:
+            raise AssertionError('nofollow xattr must not read the target')
+        with copied.open('rb') as file:
+            copied.unlink()
+            assert os.getxattr(file.fileno(), attribute) == value
+            os.removexattr(file.fileno(), attribute)
         with sqlite3.connect(str(Path(directory) / 'test.db')) as database:
             database.execute('create table records (id integer primary key, value text)')
             database.executemany('insert into records(value) values (?)', [('one',), ('two',)])

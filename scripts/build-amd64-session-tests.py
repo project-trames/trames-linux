@@ -21,6 +21,7 @@ mode.add_argument('--uring-only', action='store_true', help='build only the nati
 mode.add_argument('--mmsg-only', action='store_true', help='build only the native/Session message batch comparison')
 mode.add_argument('--udp-errors-only', action='store_true', help='build native/Session UDP error queue comparison')
 mode.add_argument('--memory-queries-only', action='store_true', help='build native/Session memory advice, residency and writeback comparison')
+mode.add_argument('--xattr-only', action='store_true', help='build native/Session extended attribute comparison')
 mode.add_argument('--nodes-only', action='store_true', help='build native/Session mknod and FIFO lifecycle comparison')
 mode.add_argument('--allocation-only', action='store_true', help='build native/Session file allocation and shared mapping comparison')
 mode.add_argument('--process-controls-only', action='store_true', help='build personality native/Session comparison and guest-only halt/poweroff checks')
@@ -77,7 +78,11 @@ def build_c(source, name, extra=()):
                     musl / 'crt1.o', musl / 'crti.o', obj, '-L' + str(musl), '-lc',
                     musl / 'crtn.o', '-o', bundle / (name + '.elf')], check=True)
 
-if args.nodes_only:
+if args.xattr_only:
+    build_c('amd64-session-xattr.c', 'session-xattr')
+    commands = 'mkdir -p native-work\n(cd native-work && ../session-xattr.elf)\n./amd64-session --xattr-only session-xattr.elf\n'
+    names = ['amd64-session', 'session-xattr.elf', 'run-tests.sh']
+elif args.nodes_only:
     build_c('amd64-session-nodes.c', 'session-nodes')
     commands = 'mkdir -p native-work\n(cd native-work && ../session-nodes.elf)\n./amd64-session --nodes-only session-nodes.elf\n'
     names = ['amd64-session', 'session-nodes.elf', 'run-tests.sh']
@@ -166,6 +171,7 @@ checksums = {name: hashlib.sha256((bundle / name).read_bytes()).hexdigest() for 
 (out / 'build.json').write_text(json.dumps({'target': 'x86_64-unknown-linux-musl',
     'built_on': host, 'guest_task_profile': 'amd64', 'production_session': True,
     'musl_archive_sha256': hashlib.sha256((musl / 'libc.a').read_bytes()).hexdigest(),
+    'xattr_only': args.xattr_only,
     'nodes_only': args.nodes_only,
     'allocation_only': args.allocation_only,
     'process_controls_only': args.process_controls_only,
