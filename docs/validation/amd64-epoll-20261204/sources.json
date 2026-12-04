@@ -1,0 +1,10 @@
+{
+  "linux_base": "b07fc37c2260e6a3ce8873a0f4c802d4a8b188bb",
+  "runtime": "94ab3c56863bd0368b8eba95e42da71dfedcf365",
+  "sha256": {
+    "crates/trames-kvm/examples/amd64-session.rs": "b133efe7ea3b3b785af26668ced340fe7aff9a97b89fbd7a1f444f9b2ac804cc",
+    "crates/trames-kvm/tests/amd64-session-libc.c": "0e1dc5b36dde4341be667a5c9aca68357ad8c222fd40d85dcbba42ae182eac20",
+    "scripts/build-amd64-session-tests.py": "e5a0d446b768ff094ce1258fb554718dc5320b934470af31ebb6f003055d6e91",
+    "runtime-version.json": "91704e1682cc013053962b3cc1cd06850155e02c009bbd717320ca1350e28f0a"
+  }
+}

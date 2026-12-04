@@ -73,7 +73,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         );
         assert_eq!(exit.code, 0);
         assert_eq!(output.stdout.snapshot(), b"libc-amd64 ok\n");
-        println!("{{\"native_musl\":true,\"pthread_tls\":true,\"pipe_readv_writev\":true,\"join\":true,\"file_stat\":true,\"mmap_mprotect\":true}}");
+        println!("{{\"native_musl\":true,\"pthread_tls\":true,\"pipe_readv_writev\":true,\"join\":true,\"file_stat\":true,\"mmap_mprotect\":true,\"packed_epoll\":true,\"epoll_wait_pwait_pwait2\":true,\"epoll_seccomp_raw\":true}}");
     }
     Ok(())
 }
