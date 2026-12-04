@@ -16,6 +16,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some("--uring-only") => Some("uring"),
         Some("--mmsg-only") => Some("mmsg"),
         Some("--locks-only") => Some("locks"),
+        Some("--sandbox-only") => Some("sandbox"),
         Some("--inotify-only") => Some("inotify"),
         Some("--system-info-only") => Some("system-info"),
         Some("--statfs-only") => Some("statfs"),
@@ -71,6 +72,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"mmsg\":true,\"unix_rights\":true,\"udp_loopback\":true,\"thread_wakeup\":true,\"partial_fault\":true,\"seccomp_native_entry\":true}}");
         } else if fixture == "memory-queries" {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"msync\":true,\"mincore\":true,\"madvise\":true,\"cow_writeback\":true}}");
+        } else if fixture == "sandbox" {
+            println!("{{\"hardware_executed\":true,\"production_session\":true,\"capabilities\":true,\"mount_namespace\":true,\"permission_enforcement\":true}}");
         } else if fixture == "inotify" {
             println!("{{\"hardware_executed\":true,\"production_session\":true,\"inotify\":true,\"watch_lifecycle\":true}}");
         } else if fixture == "system-info" {

@@ -1,5 +1,7 @@
 # amd64 systemd 启动接入：统计、UTS、inotify 与控制台
 
+后续已定位并修复 generators 缺口，见 [capabilities 与挂载接入](amd64-systemd-sandbox-20261204.md)。
+
 2026-12-04，独立 `research/amd64-kvm`，最终 Runtime pin
 `af34d37e0a782ef9afefa474a5f772e885a35a42`。**systemd 尚未完整启动，服务管理及
 优雅关机尚未通过**；本轮把启动从物理内存断言推进到 generators 沙箱创建阶段。

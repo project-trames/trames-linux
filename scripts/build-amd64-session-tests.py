@@ -21,6 +21,7 @@ mode.add_argument('--uring-only', action='store_true', help='build only the nati
 mode.add_argument('--mmsg-only', action='store_true', help='build only the native/Session message batch comparison')
 mode.add_argument('--udp-errors-only', action='store_true', help='build native/Session UDP error queue comparison')
 mode.add_argument('--memory-queries-only', action='store_true', help='build native/Session memory advice, residency and writeback comparison')
+mode.add_argument('--sandbox-only', action='store_true', help='build native/Session capability and mount namespace comparison')
 mode.add_argument('--inotify-only', action='store_true', help='build native/Session inotify event comparison')
 mode.add_argument('--system-info-only', action='store_true', help='build native/Session system statistics and UTS comparison')
 mode.add_argument('--statfs-only', action='store_true', help='build native/Session filesystem statistics comparison')
@@ -73,7 +74,11 @@ def build_c(source, name, extra=()):
                     musl / 'crt1.o', musl / 'crti.o', obj, '-L' + str(musl), '-lc',
                     musl / 'crtn.o', '-o', bundle / (name + '.elf')], check=True)
 
-if args.inotify_only:
+if args.sandbox_only:
+    build_c('amd64-session-sandbox.c', 'session-sandbox')
+    commands = 'mkdir -p native-work\n(cd native-work && ../session-sandbox.elf)\n./amd64-session --sandbox-only session-sandbox.elf\n'
+    names = ['amd64-session', 'session-sandbox.elf', 'run-tests.sh']
+elif args.inotify_only:
     build_c('amd64-session-inotify.c', 'session-inotify')
     commands = 'mkdir -p native-work\n(cd native-work && ../session-inotify.elf)\n./amd64-session --inotify-only session-inotify.elf\n'
     names = ['amd64-session', 'session-inotify.elf', 'run-tests.sh']
@@ -143,6 +148,7 @@ checksums = {name: hashlib.sha256((bundle / name).read_bytes()).hexdigest() for 
 (out / 'build.json').write_text(json.dumps({'target': 'x86_64-unknown-linux-musl',
     'built_on': host, 'guest_task_profile': 'amd64', 'production_session': True,
     'musl_archive_sha256': hashlib.sha256((musl / 'libc.a').read_bytes()).hexdigest(),
+    'sandbox_only': args.sandbox_only,
     'inotify_only': args.inotify_only,
     'system_info_only': args.system_info_only,
     'uring_only': args.uring_only,

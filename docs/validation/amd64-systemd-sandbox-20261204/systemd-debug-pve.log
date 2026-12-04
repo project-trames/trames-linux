@@ -1,0 +1,136 @@
+Running as unit: trames-amd64-generators-debug-20261204b.service
+Application records: /var/tmp/trames-amd64-apps-20261204/systemd-debug/systemd-wxu9qser
+before exit= 0
+memory exit= 0
+systemd-mode exit= 0
+start exit= 0
+systemd-service exit= 2
+systemd-logs exit= 0
+stop exit= 2
+stopped exit= 0
+restore-shell-mode exit= 0
+Traceback (most recent call last):
+  File "/var/tmp/trames-amd64-apps-20261204/validate-amd64-apps.py", line 94, in <module>
+    output = run('systemd-service', *prefix, '/bin/sh', '-ec', script, timeout=240)
+  File "/var/tmp/trames-amd64-apps-20261204/validate-amd64-apps.py", line 49, in run
+    assert code == 0, (label, stdout[-4096:].decode(errors='replace'), stderr[-4096:].decode(errors='replace'))
+           ^^^^^^^^^
+AssertionError: ('systemd-service', '', 'trames: exec connection closed before exit status\n')
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/tmp/trames-amd64-apps-20261204/validate-amd64-apps.py", line 143, in <module>
+    run('stop', 'env', 'stop', 'native', timeout=65)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trames-amd64-apps-20261204/validate-amd64-apps.py", line 49, in run
+    assert code == 0, (label, stdout[-4096:].decode(errors='replace'), stderr[-4096:].decode(errors='replace'))
+           ^^^^^^^^^
+AssertionError: ('stop', '', 'trames: environment stop failed; inspect env logs\n')
+{
+  "config": {
+    "boot": {
+      "mode": "shell"
+    },
+    "components": {
+      "audio": false,
+      "audio_input": false,
+      "thunking": "auto",
+      "vaapi": "auto",
+      "vulkan": "auto"
+    },
+    "display": {
+      "windows": true
+    },
+    "environment": {
+      "name": "native",
+      "type": "linux",
+      "uuid": "f8452685-7298-49da-9f2a-3ed45dbd3111"
+    },
+    "flags": {
+      "interpreter_cached_extensions": true,
+      "interpreter_cooperative": true,
+      "interpreter_data_tlb": true,
+      "interpreter_fusion": true,
+      "jit_cooperative": true,
+      "jit_index_spans": true,
+      "jit_loop_alignment": true,
+      "jit_memory_groups": true,
+      "jit_regions": true,
+      "jit_shared_batches": true,
+      "jit_shared_memory": true,
+      "jit_stats": false,
+      "native_stub_fusion": true
+    },
+    "image": {
+      "distribution": "debian",
+      "sha256": "40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+      "source": null
+    },
+    "interop": {
+      "clipboard": {
+        "enabled": true
+      },
+      "files": {
+        "enabled": true
+      },
+      "host_cli": {
+        "enabled": true
+      },
+      "host_exec": {
+        "enabled": true
+      },
+      "host_ui": {
+        "enabled": true
+      },
+      "mounts": {
+        "enabled": true
+      },
+      "ports": {
+        "enabled": true
+      }
+    },
+    "kernel": {
+      "sysctl": {}
+    },
+    "mounts": [],
+    "network": {
+      "bridge": null,
+      "mode": "host",
+      "publish": []
+    },
+    "resources": {
+      "cpus": 1,
+      "memory": "512MiB",
+      "memory_limit": null
+    },
+    "session": {
+      "cwd": "",
+      "shell": [],
+      "user": "root"
+    },
+    "version": 1
+  },
+  "directory": "/var/tmp/trames-amd64-debian-cli-20261204-001/bundle/cli-work-btbn02j5/registry/environments/f8452685-7298-49da-9f2a-3ed45dbd3111",
+  "distribution": "debian",
+  "error": null,
+  "last_exit": {
+    "code": 0,
+    "error": null
+  },
+  "name": "native",
+  "running": false,
+  "service": {
+    "enabled": false,
+    "installed": false,
+    "path": "/root/.config/systemd/user/trames-f8452685-7298-49da-9f2a-3ed45dbd3111-4f0e86c00ef3.service",
+    "unit": "trames-f8452685-7298-49da-9f2a-3ed45dbd3111-4f0e86c00ef3.service"
+  },
+  "state": "stopped",
+  "uuid": "f8452685-7298-49da-9f2a-3ed45dbd3111"
+}
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 13.300s
+CPU time consumed: 12.592s
+Memory peak: 76.1M (swap: 0B)
