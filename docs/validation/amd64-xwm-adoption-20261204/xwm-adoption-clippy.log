@@ -1,0 +1,16 @@
+    Checking libc v0.2.190
+    Checking errno v0.3.14
+    Checking parking_lot_core v0.9.12
+    Checking rustix v1.1.5
+    Checking parking_lot v0.12.5
+    Checking wayland-backend v0.3.17 (/Users/main/dev/trames/target/amd64-research/runtime/vendor/wayland-backend)
+    Checking trames-shared v1.3.0 (/Users/main/dev/trames/target/amd64-research/runtime/crates/trames-shared)
+    Checking gethostname v1.1.0
+    Checking x11rb v0.13.2
+    Checking trames-memory v1.3.0 (/Users/main/dev/trames/target/amd64-research/runtime/crates/trames-memory)
+    Checking wayland-server v0.31.14
+    Checking xim v0.5.0
+    Checking wayland-protocols v0.32.13
+    Checking trames-graphics v1.3.0 (/Users/main/dev/trames/target/amd64-research/runtime/crates/trames-graphics)
+    Checking trames-wayland v1.3.0 (/Users/main/dev/trames/target/amd64-research/runtime/crates/trames-wayland)
+    Finished `dev` profile [unoptimized] target(s) in 2.38s

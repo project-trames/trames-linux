@@ -1,5 +1,10 @@
 # AMD64 original GUI applications and alarm — 2026-12-04
 
+Follow-up: the first-buffer failure retained below is resolved by the
+[XWM startup/adoption fix](amd64-xwm-adoption-20261204.md), with original
+one/four-worker X11 interaction and deterministic native regression evidence.
+This document preserves the preceding batch's results and identities.
+
 Original Debian Weston Terminal and xterm now accept a keyboard-entered shell
 command under AMD64 KVM, and the CLI continues after closing the application.
 This phase fixes the Xwayland asset installer and implements AMD64 `alarm(37)`.

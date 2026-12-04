@@ -1,0 +1,20 @@
+Fri Dec  4 12:46:34 UTC 2026
+degraded
+  UNIT                                                      LOAD   ACTIVE SUB    DESCRIPTION
+● trames-amd64-adoption-before-20261204.service             loaded failed failed [systemd-run] /usr/bin/python3 /var/tmp/trames-amd64-xwayland-alarm-20261204/xwayland-adoption-test.py --native-runner /var/tmp/trames-amd64-xwayland-alarm-20261204/xwayland-adoption-before --wsi-bundle /var/tmp/trames-amd64-wsi-glibc-20261204 --runner /var/tmp/trames-amd64-xwayland-alarm-20261204/trames --weston-sysroot /var/tmp/trames-amd64-weston-sysroot-20261204 --xterm-sysroot /var/tmp/trames-amd64-xterm-sysroot-20261204 --output /var/tmp/trames-amd64-xwayland-alarm-20261204/adoption-before --case native-adoption
+● trames-amd64-adoption-before-20261204b.service            loaded failed failed [systemd-run] /usr/bin/python3 /var/tmp/trames-amd64-xwayland-alarm-20261204/xwayland-adoption-test.py --native-runner /var/tmp/trames-amd64-xwayland-alarm-20261204/xwayland-adoption-before --wsi-bundle /var/tmp/trames-amd64-wsi-glibc-20261204 --runner /var/tmp/trames-amd64-xwayland-alarm-20261204/trames --weston-sysroot /var/tmp/trames-amd64-weston-sysroot-20261204 --xterm-sysroot /var/tmp/trames-amd64-xterm-sysroot-20261204 --output /var/tmp/trames-amd64-xwayland-alarm-20261204/adoption-before-autolisten --case native-adoption
+● trames-amd64-adoption-regression-before-20261204.service  loaded failed failed [systemd-run] /usr/bin/python3 /var/tmp/trames-amd64-xwm-adoption-20261204/xwayland-adoption-test.py --native-runner /var/tmp/trames-amd64-xwm-adoption-20261204/xwayland-adoption-before --wsi-bundle /var/tmp/trames-amd64-wsi-glibc-20261204 --runner /var/tmp/trames-amd64-xwm-adoption-20261204/trames --weston-sysroot /var/tmp/trames-amd64-weston-sysroot-20261204 --xterm-sysroot /var/tmp/trames-amd64-xterm-sysroot-20261204 --output /var/tmp/trames-amd64-xwm-adoption-20261204/regression-before --case native-adoption
+● trames-amd64-adoption-regression-before-20261204b.service loaded failed failed [systemd-run] /usr/bin/python3 /var/tmp/trames-amd64-xwm-adoption-20261204/xwayland-adoption-test.py --native-runner /var/tmp/trames-amd64-xwm-adoption-20261204/xwayland-adoption-before --wsi-bundle /var/tmp/trames-amd64-wsi-glibc-20261204 --runner /var/tmp/trames-amd64-xwm-adoption-20261204/trames --weston-sysroot /var/tmp/trames-amd64-weston-sysroot-20261204 --xterm-sysroot /var/tmp/trames-amd64-xterm-sysroot-20261204 --output /var/tmp/trames-amd64-xwm-adoption-20261204/regression-before-blocking --case native-adoption
+● trames-amd64-xwayland-pixels-20261204.service             loaded failed failed [systemd-run] /usr/bin/python3 /var/tmp/trames-amd64-xwayland-alarm-20261204/xwayland-read-pixels.py --wsi-bundle /var/tmp/trames-amd64-wsi-glibc-20261204 --runner /var/tmp/trames-amd64-xwayland-alarm-20261204/trames --weston-sysroot /var/tmp/trames-amd64-weston-sysroot-20261204 --xterm-sysroot /var/tmp/trames-amd64-xterm-sysroot-20261204 --output /var/tmp/trames-amd64-xwayland-alarm-20261204/diagnostic-read-pixels --case kvm-1-xwayland
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+5 loaded units listed.
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6492         456          84        1192        1282
+Swap:           7771         763        7008
+some avg10=0.00 avg60=0.00 avg300=0.00 total=5931428
+full avg10=0.00 avg60=0.00 avg300=0.00 total=5317959
+-- No entries --

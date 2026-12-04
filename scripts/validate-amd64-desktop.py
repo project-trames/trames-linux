@@ -25,15 +25,20 @@ p.add_argument('--output',type=Path,required=True)
 p.add_argument('--runner',type=Path,help='explicit prebuilt CLI matching build.json')
 p.add_argument('--weston-sysroot',type=Path,help='checksum-verified original Debian Weston/Xwayland sysroot')
 p.add_argument('--xterm-sysroot',type=Path,help='checksum-verified original Debian xterm sysroot')
-p.add_argument('--case',action='append',choices=[f'kvm-{cpus}-{kind}' for cpus in [1,4] for kind in ['desktop','clipboard','xwayland','alarm']]+['native-alarm','terminal-weston','terminal-xterm'],
+p.add_argument('--native-xwm-probe',type=Path,help='prebuilt native late-adoption regression directory with build.json')
+p.add_argument('--case',action='append',choices=[f'kvm-{cpus}-{kind}' for cpus in [1,4] for kind in ['desktop','clipboard','xwayland','alarm']]+['native-alarm','native-xwm-adoption','terminal-weston','terminal-xterm'],
     help='run only selected cells; retain prior passing evidence for other cells')
 a = p.parse_args()
 base = Path(__file__).resolve().parent; wsi = a.wsi_bundle.resolve()
 runner = a.runner.resolve() if a.runner else wsi/'trames'
 if bool(a.weston_sysroot) != bool(a.xterm_sysroot): p.error('both application sysroots are required together')
 applications = a.weston_sysroot is not None
-if a.case and any('xwayland' in c or c.startswith('terminal-') for c in a.case) and not applications:
+if a.case and any('xwayland' in c or c.startswith('terminal-') or c == 'native-xwm-adoption' for c in a.case) and not applications:
     p.error('application cases require both sysroots')
+if a.case and 'native-xwm-adoption' in a.case and not a.native_xwm_probe:
+    p.error('native-xwm-adoption requires --native-xwm-probe')
+if a.native_xwm_probe and not applications:
+    p.error('the native XWM probe requires both application sysroots')
 out = a.output.resolve(); out.mkdir(parents=True,exist_ok=False)
 digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
 for directory in [base,wsi]+([a.weston_sysroot.resolve(),a.xterm_sysroot.resolve()] if applications else []):
@@ -156,6 +161,26 @@ with tempfile.TemporaryDirectory(prefix='amd64-desktop-',dir=out) as temporary:
                 (out/'application-sources.json').write_text(json.dumps(sources,indent=2)+'\n')
                 (out/'application-rootfs.json').write_text(json.dumps({str(f.relative_to(template)):digest(f)
                     for f in sorted(template.rglob('*')) if f.is_file()},indent=2)+'\n')
+                name = 'native-xwm-adoption'
+                if a.native_xwm_probe and (not a.case or name in a.case):
+                    directory = a.native_xwm_probe.resolve(); binary = directory/'xwm-adoption'
+                    manifest = json.loads((directory/'build.json').read_text())
+                    assert manifest['runtime_commit'] == build['runtime_commit']
+                    assert digest(binary) == manifest['binary_sha256']
+                    (out/'native-xwm-build.json').write_text(json.dumps(manifest,indent=2)+'\n')
+                    root = temp/name; shutil.copytree(template,root)
+                    os.mknod(root/'dev/null',0o020666,os.makedev(1,3))
+                    child = d.Process([binary,root],env,out/name)
+                    try:
+                        child.expect(b'mapped-before-xwm\n',seconds=15)
+                        child.expect(b'adopted-initial-pixel\n',seconds=10)
+                        child.expect(b'adopted-repaint-pixel\n',seconds=10)
+                        child.finish()
+                        assert digest(binary) == manifest['binary_sha256']
+                        rows.append(dict(case=name,passed=True,native_only=True,
+                            late_mapping=True,initial_pixel=True,repaint_pixel=True))
+                        save(False); print(name+': passed',flush=True)
+                    finally: child.close()
                 prefix = 'trames-xwayland :0 -ac >&2 & xpid=$!; trap "kill $xpid" EXIT; while [ ! -S /tmp/.X11-unix/X0 ]; do sleep .05; done; '
                 def app(cpus,command,case):
                     root = temp/case.name; shutil.copytree(template,root)

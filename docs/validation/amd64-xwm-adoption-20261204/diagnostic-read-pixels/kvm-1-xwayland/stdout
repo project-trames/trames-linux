@@ -1,0 +1,2 @@
+expose 0 0 240 160 count=0
+x11-pixel depth=24 bytes=4 value=40c02000

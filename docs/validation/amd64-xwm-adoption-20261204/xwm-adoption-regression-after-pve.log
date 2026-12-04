@@ -1,0 +1,7 @@
+Running as unit: trames-amd64-adoption-regression-after-20261204.service; invocation ID: 0e173ed92b0c4b728859af54213379ae
+native-xwm-adoption: passed
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 2.564s
+CPU time consumed: 2.483s
+Memory peak: 285M (swap: 0B)

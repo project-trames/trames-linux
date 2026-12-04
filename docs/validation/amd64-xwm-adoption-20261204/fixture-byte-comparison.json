@@ -1,0 +1,30 @@
+{
+  "desktop-client": {
+    "tested": "d8303aa51fd8435cce50dce6da30e4882b9188e83c11847a0abe3064a76a11d4",
+    "final": "d8303aa51fd8435cce50dce6da30e4882b9188e83c11847a0abe3064a76a11d4"
+  },
+  "interop-client": {
+    "tested": "0eb152d0c77816591662e30be32f50480f86ee3283e8f72fc4f331e851719c65",
+    "final": "0eb152d0c77816591662e30be32f50480f86ee3283e8f72fc4f331e851719c65"
+  },
+  "probe": {
+    "tested": "7b8b367a3caa683a2f51c0c6c0a1675f93438d6dca35981813b4e9582c7758b5",
+    "final": "7b8b367a3caa683a2f51c0c6c0a1675f93438d6dca35981813b4e9582c7758b5"
+  },
+  "xclip": {
+    "tested": "267526b768c1bed5cb5aa5cf9739655d57f76a6454fd4dc09556f69846d576bb",
+    "final": "267526b768c1bed5cb5aa5cf9739655d57f76a6454fd4dc09556f69846d576bb"
+  },
+  "x11-client": {
+    "tested": "bbc05575a6188b79cf1997f066ff6f8a8c98faaa30d0ab3055498cd757d30dee",
+    "final": "bbc05575a6188b79cf1997f066ff6f8a8c98faaa30d0ab3055498cd757d30dee"
+  },
+  "alarm-client": {
+    "tested": "c7acdac1318d95d9caa585d0912ab1b82dab148b6e0b095af99dd3cb8692c14f",
+    "final": "c7acdac1318d95d9caa585d0912ab1b82dab148b6e0b095af99dd3cb8692c14f"
+  },
+  "launcher": {
+    "tested": "4ff28be437bc851fb904bfd580b6ec203b521b410097b781e6e40bdb87cf1b16",
+    "final": "4ff28be437bc851fb904bfd580b6ec203b521b410097b781e6e40bdb87cf1b16"
+  }
+}

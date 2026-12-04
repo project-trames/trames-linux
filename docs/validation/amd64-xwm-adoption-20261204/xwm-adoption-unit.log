@@ -1,0 +1,76 @@
+   Compiling rustix v1.1.5
+   Compiling parking_lot_core v0.9.12
+   Compiling parking_lot v0.12.5
+   Compiling gethostname v1.1.0
+   Compiling trames-shared v1.3.0 (/Users/main/dev/trames/target/amd64-research/runtime/crates/trames-shared)
+   Compiling wayland-backend v0.3.17 (/Users/main/dev/trames/target/amd64-research/runtime/vendor/wayland-backend)
+   Compiling x11rb v0.13.2
+   Compiling trames-memory v1.3.0 (/Users/main/dev/trames/target/amd64-research/runtime/crates/trames-memory)
+   Compiling wayland-server v0.31.14
+   Compiling xim v0.5.0
+   Compiling wayland-protocols v0.32.13
+   Compiling trames-graphics v1.3.0 (/Users/main/dev/trames/target/amd64-research/runtime/crates/trames-graphics)
+   Compiling trames-wayland v1.3.0 (/Users/main/dev/trames/target/amd64-research/runtime/crates/trames-wayland)
+    Finished `test` profile [unoptimized] target(s) in 3.38s
+     Running unittests src/lib.rs (../cli-distro-check/debug/build/trames-wayland/418121d4dcb3ae59/out/trames_wayland-418121d4dcb3ae59)
+
+running 43 tests
+test frame::tests::delayed_wakeups_do_not_catch_up_in_bursts_and_timestamps_wrap ... ok
+test frame::tests::slow_producer_is_not_delayed_again_after_its_frame_was_presented ... ok
+test frame::tests::callback_only_commits_use_the_advertised_frame_clock ... ok
+test frame::tests::fast_polling_defers_callbacks_without_acknowledging_unpresented_commits ... ok
+test frame::tests::dispatch_jitter_does_not_reduce_the_advertised_refresh_rate ... ok
+test gpu::mailbox_tests::newest_ready_mailbox_frame_wins_without_crossing_fifo ... ok
+test input::native_keyboard_tests::native_permission_handoff_releases_physical_keys_and_retains_group_and_locks ... ok
+test input::native_keyboard_tests::duplicate_host_repeat_does_not_create_a_second_physical_press ... ok
+test input::tests::native_interactions_require_a_live_press_in_the_same_window ... ok
+test input::tests::clipboard_permission_cancels_held_keys_without_repeating_releases ... ok
+test gpu::mailbox_tests::continuous_mailbox_production_does_not_starve_completed_frames ... ok
+test popup::tests::firefox_hamburger_uses_the_native_workspace_in_logical_units ... ok
+test gpu::acquisition_tests::original_surface_release_and_destruction_wake_acquisition_waiters ... ok
+test popup::tests::menu_anchor_gravity_and_flip_precede_slide_or_resize ... ok
+test server::clock_tests::guest_input_and_presentation_share_the_session_monotonic_epoch ... ok
+test input::tests::non_grabbing_popup_click_keeps_the_parent_keyboard_focus ... ok
+test input::tests::native_refocus_preserves_nested_popup_clicks_and_keyboard_state ... ok
+test input::tests::popup_workspace_is_relative_to_the_current_parent_geometry ... ok
+test input::tests::nested_popup_unmap_restores_mapped_ancestors_without_stealing_other_focus ... ok
+test server::clock_tests::native_acknowledgement_can_release_the_last_server_on_its_event_loop ... ok
+test shm::tests::disconnect_cancels_a_nonready_import_and_its_buffered_fd_without_retry ... ok
+test shm::tests::terminal_mapping_error_disconnects_only_its_original_client ... ok
+test monitors::tests::same_density_outputs_keep_identity_and_logical_metadata ... ok
+test viewport::tests::source_crop_and_destination_are_independent ... ok
+test tests::standard_display_sync_replies_and_preserves_connection_identity ... ok
+test shm::tests::original_import_preserves_buffered_fds_and_surface_commit_without_blocking_other_clients ... ok
+test window::tests::coalesced_field_requests_preserve_order_and_do_not_invent_other_actions ... ok
+test tests::excessive_frame_requests_disconnect_only_the_bad_client_without_panicking ... ok
+test window::tests::late_native_confirmation_cannot_erase_an_undispatched_request ... ok
+test window::tests::native_state_waits_for_host_confirmation_and_preserves_restore_size ... ok
+test window::tests::parent_cycles_are_rejected_without_replacing_the_existing_tree ... ok
+test android::tests::native_plane_bounds_survive_stale_waydroid_resize_metadata ... FAILED
+test monitors::tests::duplicate_fractional_addon_uses_standard_error ... ok
+test xwayland::tests::shell_global_requires_live_launcher_credentials ... ok
+test xwayland::tests::committed_serials_are_scoped_to_client_and_remap_retires_old_surface ... ok
+test xwm::tests::teardown_interrupts_an_unanswered_x11_handshake ... ok
+test wsi::tests::wsi_capability_follows_inode_and_expires_with_protocol_object ... ok
+test tests::parent_presentation_does_not_signal_unmapped_subsurface_callbacks ... ok
+test monitors::tests::surface_fractional_scale_subsurface_inheritance_and_hot_unplug ... ok
+test monitors::tests::fullscreen_keeps_requested_monitor_and_unset_clears_it ... ok
+test wsi::tests::wsi_other_connection_cannot_rebind_an_existing_capability ... ok
+test tests::host_managed_shm_pools_cross_old_128_mib_ceiling_without_protocol_disconnect ... ok
+test tests::disconnected_clients_cancel_unconsumed_shared_fd_transfers ... ok
+
+failures:
+
+---- android::tests::native_plane_bounds_survive_stale_waydroid_resize_metadata stdout ----
+
+thread 'android::tests::native_plane_bounds_survive_stale_waydroid_resize_metadata' (18130459) panicked at crates/trames-wayland/src/android.rs:282:18:
+called `Result::unwrap()` on an `Err` value: Os { code: 95, kind: Uncategorized, message: "EMULTIHOP (Reserved)" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    android::tests::native_plane_bounds_survive_stale_waydroid_resize_metadata
+
+test result: FAILED. 42 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `-p trames-wayland --lib`
