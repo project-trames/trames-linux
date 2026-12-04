@@ -1,0 +1,12 @@
+{
+  "changed_existing_files": {
+    "validate-amd64-vulkan.py": {
+      "before": "03289ad5c4c145926a6a042b3c2e5c81049dc5e75f728a3af111a4d10d254768",
+      "after": "81028f61ec4539ec0de0d45d4586c674d9774e8a6b942b5328e5cfe1474a1c42"
+    }
+  },
+  "added_files": [
+    "vulkan-profile.json"
+  ],
+  "compiled_outputs_identical": true
+}

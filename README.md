@@ -280,9 +280,11 @@ call authorization, user-memory and process-lifecycle checks. The original
 [amd64 glibc Vulkan ICD and hardware compute](docs/validation/amd64-vulkan-compute-20261204.md)
 also pass native/KVM Intel UHD 600 comparisons with one and four workers, including
 coherent mappings, concurrent pipeline compilation, semaphores and cold SDK install.
-Foreground `run --vulkan-icd` and `--vulkan` are enabled. Named-environment Vulkan,
-musl Vulkan and window presentation remain unvalidated; compute/allocator and video
-accelerators are still disabled. These headless results do not establish desktop
+Foreground `run --vulkan-icd` and `--vulkan` are enabled.
+[Alpine/musl Vulkan](docs/validation/amd64-vulkan-musl-20261204.md) passes the same
+compute and installation checks with the original musl loader and ICD.
+Named-environment Vulkan and window presentation remain unvalidated; compute/allocator
+and video accelerators are still disabled. These headless results do not establish desktop
 acceptance. Execution is same-ISA only, with KVM on Linux/amd64; there is no amd64
 interpreter. Windows/WHP is a future host port.
 

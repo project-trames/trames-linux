@@ -17,6 +17,7 @@ import subprocess
 parser = argparse.ArgumentParser(description=__doc__)
 for name in ['product', 'headers', 'shader', 'sysroot', 'vulkan-sysroot', 'out', 'llvm-ar']:
     parser.add_argument('--' + name, type=Path, required=True)
+parser.add_argument('--musl-sysroot', type=Path, help='Alpine amd64 musl/loader sysroot for the guest; host/reference remain GNU')
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 if subprocess.check_output(['git', '-C', root / 'runtime', 'status', '--porcelain'], text=True).strip():
@@ -29,19 +30,30 @@ vulkan = args.vulkan_sysroot.resolve() / 'usr/lib/x86_64-linux-gnu'
 out = args.out.resolve()
 bundle = out / 'bundle'
 bundle.mkdir(parents=True, exist_ok=True)
+musl = args.musl_sysroot is not None
+guest_libc = 'musl' if musl else 'glibc'
+guest_sysroot = args.musl_sysroot.resolve() if musl else sysroot
+guest_libs = guest_sysroot / ('usr/lib' if musl else 'usr/lib/x86_64-linux-gnu')
+guest_loader = '/lib/ld-musl-x86_64.so.1' if musl else '/lib64/ld-linux-x86-64.so.2'
+other_loader = 'lib64/ld-linux-x86-64.so.2' if musl else 'lib/ld-musl-x86_64.so.1'
+if (bundle / 'rootfs' / other_loader).exists():
+    parser.error('use a separate output directory for each guest libc')
 host = next(line[6:] for line in subprocess.check_output(['rustc', '-vV'], text=True).splitlines() if line.startswith('host: '))
 rust = Path(subprocess.check_output(['rustc', '--print', 'sysroot'], text=True).strip())
 linker = rust / f'lib/rustlib/{host}/bin/rust-lld'
 wrapper = out / 'ld.lld'
 wrapper.write_text('#!/bin/sh\nexec ' + shlex.quote(str(linker)) + ' -flavor gnu "$@"\n')
 wrapper.chmod(0o700)
-cc = ['clang', '--target=x86_64-linux-gnu', '--sysroot=' + str(sysroot),
-      '--ld-path=' + str(wrapper), '-nodefaultlibs', '-nostartfiles', '-O2',
-      '-Wall', '-Wextra', '-Werror', '-Wno-misleading-indentation',
-      '-I' + str(args.headers.resolve()), '-L' + str(libs)]
+def compiler(target, sdk, library):
+    return ['clang', '--target=x86_64-linux-' + target, '--sysroot=' + str(sdk),
+            '--ld-path=' + str(wrapper), '-nodefaultlibs', '-nostartfiles', '-O2',
+            '-Wall', '-Wextra', '-Werror', '-Wno-misleading-indentation',
+            '-I' + str(args.headers.resolve()), '-L' + str(library)]
+cc = compiler('gnu', sysroot, libs)
+guest_cc = compiler('musl' if musl else 'gnu', guest_sysroot, guest_libs)
 stub = root / 'runtime/crates/trames-vulkan/guest/calls-amd64.S'
 icd = bundle / 'libtrames_vulkan_icd.so'
-subprocess.run([*cc, '-shared', '-fPIC', '-fvisibility=hidden',
+subprocess.run([*guest_cc, '-shared', '-fPIC', '-fvisibility=hidden',
                 str(source / 'icd.c'), str(stub), '-lc',
                 '-Wl,--no-undefined', '-Wl,-z,noexecstack', '-o', str(icd)], check=True)
 def elf(path, kind):
@@ -50,11 +62,15 @@ def elf(path, kind):
         raise ValueError('wrong amd64 ELF: ' + str(path))
 elf(icd, 3)
 fixture = product / 'tests/fixtures/vulkan-compute.c'
-subprocess.run([*cc, '-pie', str(libs / 'Scrt1.o'), str(libs / 'crti.o'),
-                str(fixture), '-L' + str(vulkan), '-l:libvulkan.so.1', '-lc',
-                str(libs / 'crtn.o'), '-Wl,--dynamic-linker=/lib64/ld-linux-x86-64.so.2',
-                '-o', str(bundle / 'vulkan-compute')], check=True)
-elf(bundle / 'vulkan-compute', 3)
+def build_client(command, library, loader, vulkan_library, output):
+    subprocess.run([*command, '-pie', str(library / 'Scrt1.o'), str(library / 'crti.o'),
+                    str(fixture), '-L' + str(vulkan_library), '-l:libvulkan.so.1', '-lc',
+                    str(library / 'crtn.o'), '-Wl,--dynamic-linker=' + loader,
+                    '-o', str(output)], check=True)
+    elf(output, 3)
+build_client(cc, libs, '/lib64/ld-linux-x86-64.so.2', vulkan, bundle / 'vulkan-compute')
+if musl:
+    build_client(guest_cc, guest_libs, guest_loader, guest_libs, bundle / 'vulkan-compute-guest')
 shader = args.shader.read_bytes()
 if len(shader) < 20 or shader[:4] != b'\x03\x02\x23\x07' or len(shader) % 4:
     parser.error('--shader must be SPIR-V for the original compute fixture')
@@ -63,11 +79,20 @@ def copy(src, dst):
     dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(src, dst)
 guest = bundle / 'rootfs'
-for name in ['libc.so.6', 'libm.so.6', 'ld-linux-x86-64.so.2']:
-    copy(libs / name, guest / 'usr/lib/x86_64-linux-gnu' / name)
-copy(libs / 'ld-linux-x86-64.so.2', guest / 'lib64/ld-linux-x86-64.so.2')
-copy(vulkan / 'libvulkan.so.1', guest / 'usr/lib/x86_64-linux-gnu/libvulkan.so.1')
-copy(bundle / 'vulkan-compute', guest / 'test/vulkan-compute')
+if musl:
+    for name in ['ld-musl-x86_64.so.1', 'libc.musl-x86_64.so.1']:
+        copy(guest_sysroot / 'lib' / name, guest / 'lib' / name)
+    copy(guest_libs / 'libvulkan.so.1', guest / 'usr/lib/libvulkan.so.1')
+else:
+    for name in ['libc.so.6', 'libm.so.6', 'ld-linux-x86-64.so.2']:
+        copy(libs / name, guest / 'usr/lib/x86_64-linux-gnu' / name)
+    copy(libs / 'ld-linux-x86-64.so.2', guest / 'lib64/ld-linux-x86-64.so.2')
+    copy(vulkan / 'libvulkan.so.1', guest / 'usr/lib/x86_64-linux-gnu/libvulkan.so.1')
+copy(bundle / ('vulkan-compute-guest' if musl else 'vulkan-compute'), guest / 'test/vulkan-compute')
+(bundle / 'vulkan-profile.json').write_text(json.dumps({
+    'guest_libc': guest_libc, 'native_libc': 'glibc',
+    'reference': 'same original C source; native GNU driver, selected guest libc/loader/ICD',
+}, indent=2) + '\n')
 copy(bundle / 'vulkan-compute.spv', guest / 'test/vulkan-compute.spv')
 # An installed ICD is needed for the default-disabled test. Enabled tests also
 # exercise the normal cold-start --vulkan-icd installer against these files.
@@ -107,6 +132,7 @@ hashes = {p.relative_to(bundle).as_posix(): digest(p) for p in files}
 (bundle / 'SHA256SUMS').write_text(''.join(value + '  ' + name + '\n' for name, value in hashes.items()))
 (out / 'build.json').write_text(json.dumps({
     'built_on': host, 'target': 'x86_64-unknown-linux-gnu', 'wire_revision': 22,
+    'guest_libc': guest_libc, 'native_libc': 'glibc',
     'runtime_commit': subprocess.check_output(['git', '-C', root / 'runtime', 'rev-parse', 'HEAD'], text=True).strip(),
     'product_commit': subprocess.check_output(['git', '-C', product, 'rev-parse', 'HEAD'], text=True).strip(),
     'product_sources_dirty': bool(subprocess.check_output(['git', '-C', product, 'status', '--porcelain', '--',

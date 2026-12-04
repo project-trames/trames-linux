@@ -1,0 +1,35 @@
+running
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6522         191          84        1427        1251
+Swap:           7771         732        7039
+2026-12-04T10:13:30Z
+Running as unit: trames-amd64-vulkan-musl-20261204.service
+GPL-3.0.txt: OK
+host/libvulkan_intel.so: OK
+libtrames_vulkan_icd.so: OK
+rootfs/lib/ld-musl-x86_64.so.1: OK
+rootfs/lib/libc.musl-x86_64.so.1: OK
+rootfs/test/vulkan-compute: OK
+rootfs/test/vulkan-compute.spv: OK
+rootfs/usr/lib/libtrames_vulkan_icd.so: OK
+rootfs/usr/lib/libvulkan.so.1: OK
+rootfs/usr/share/vulkan/icd.d/trames.json: OK
+trames: OK
+validate-amd64-vulkan.py: OK
+vulkan-compute: OK
+vulkan-compute-guest: OK
+vulkan-compute.spv: OK
+vulkan-profile.json: OK
+{"case": "explicit/native", "passed": true, "code": 0, "guest_libc": "musl", "native_libc": "glibc", "stdout": "pipeline compile with active peer: ok\nparallel pipeline callers preserve default/specialized outputs: ok\ncompute round 1: 4096 uint32 values correct\ncompute round 2: 4096 uint32 values correct\ncompute round 3: 4096 uint32 values correct\ncompute semaphore chain 1: 4096 specialized uint32 values correct\ncompute semaphore chain 2: 4096 specialized uint32 values correct\nbinary semaphore reuse and empty submissions: ok\npartial mapping, offset flush/invalidate and remap persistence: ok\nunaligned map offset preserves Vulkan pointer alignment: ok\nvulkan-compute-ok\n", "stderr": "Vulkan driver: Intel(R) UHD Graphics 600 (GLK 2) (type=1)\n"}
+{"case": "explicit/kvm/1-workers", "passed": true, "code": 0, "guest_libc": "musl", "native_libc": "glibc", "stdout": "pipeline compile with active peer: ok\nparallel pipeline callers preserve default/specialized outputs: ok\ncompute round 1: 4096 uint32 values correct\ncompute round 2: 4096 uint32 values correct\ncompute round 3: 4096 uint32 values correct\ncompute semaphore chain 1: 4096 specialized uint32 values correct\ncompute semaphore chain 2: 4096 specialized uint32 values correct\nbinary semaphore reuse and empty submissions: ok\npartial mapping, offset flush/invalidate and remap persistence: ok\nunaligned map offset preserves Vulkan pointer alignment: ok\nvulkan-compute-ok\n", "stderr": "Vulkan driver: Intel(R) UHD Graphics 600 (GLK 2) (type=1)\n"}
+{"case": "explicit/kvm/4-workers", "passed": true, "code": 0, "guest_libc": "musl", "native_libc": "glibc", "stdout": "pipeline compile with active peer: ok\nparallel pipeline callers preserve default/specialized outputs: ok\ncompute round 1: 4096 uint32 values correct\ncompute round 2: 4096 uint32 values correct\ncompute round 3: 4096 uint32 values correct\ncompute semaphore chain 1: 4096 specialized uint32 values correct\ncompute semaphore chain 2: 4096 specialized uint32 values correct\nbinary semaphore reuse and empty submissions: ok\npartial mapping, offset flush/invalidate and remap persistence: ok\nunaligned map offset preserves Vulkan pointer alignment: ok\nvulkan-compute-ok\n", "stderr": "Vulkan driver: Intel(R) UHD Graphics 600 (GLK 2) (type=1)\n"}
+{"case": "coherent/native", "passed": true, "code": 0, "guest_libc": "musl", "native_libc": "glibc", "stdout": "coherent unmap/remap preserves CPU writes: ok\npipeline compile with active peer: ok\nparallel pipeline callers preserve default/specialized outputs: ok\ncompute round 1: 4096 uint32 values correct\ncompute round 2: 4096 uint32 values correct\ncompute round 3: 4096 uint32 values correct\ncoherent persistent mappings without flush/invalidate preserve independent CPU input and GPU output ranges: ok\ncompute semaphore chain 1: 4096 specialized uint32 values correct\ncompute semaphore chain 2: 4096 specialized uint32 values correct\nbinary semaphore reuse and empty submissions: ok\npartial mapping, offset flush/invalidate and remap persistence: ok\nunaligned map offset preserves Vulkan pointer alignment: ok\nvulkan-compute-ok\n", "stderr": "Vulkan driver: Intel(R) UHD Graphics 600 (GLK 2) (type=1)\n"}
+{"case": "coherent/kvm/1-workers", "passed": true, "code": 0, "guest_libc": "musl", "native_libc": "glibc", "stdout": "coherent unmap/remap preserves CPU writes: ok\npipeline compile with active peer: ok\nparallel pipeline callers preserve default/specialized outputs: ok\ncompute round 1: 4096 uint32 values correct\ncompute round 2: 4096 uint32 values correct\ncompute round 3: 4096 uint32 values correct\ncoherent persistent mappings without flush/invalidate preserve independent CPU input and GPU output ranges: ok\ncompute semaphore chain 1: 4096 specialized uint32 values correct\ncompute semaphore chain 2: 4096 specialized uint32 values correct\nbinary semaphore reuse and empty submissions: ok\npartial mapping, offset flush/invalidate and remap persistence: ok\nunaligned map offset preserves Vulkan pointer alignment: ok\nvulkan-compute-ok\n", "stderr": "Vulkan driver: Intel(R) UHD Graphics 600 (GLK 2) (type=1)\n"}
+{"case": "coherent/kvm/4-workers", "passed": true, "code": 0, "guest_libc": "musl", "native_libc": "glibc", "stdout": "coherent unmap/remap preserves CPU writes: ok\npipeline compile with active peer: ok\nparallel pipeline callers preserve default/specialized outputs: ok\ncompute round 1: 4096 uint32 values correct\ncompute round 2: 4096 uint32 values correct\ncompute round 3: 4096 uint32 values correct\ncoherent persistent mappings without flush/invalidate preserve independent CPU input and GPU output ranges: ok\ncompute semaphore chain 1: 4096 specialized uint32 values correct\ncompute semaphore chain 2: 4096 specialized uint32 values correct\nbinary semaphore reuse and empty submissions: ok\npartial mapping, offset flush/invalidate and remap persistence: ok\nunaligned map offset preserves Vulkan pointer alignment: ok\nvulkan-compute-ok\n", "stderr": "Vulkan driver: Intel(R) UHD Graphics 600 (GLK 2) (type=1)\n"}
+{"case": "disabled-by-default", "passed": true, "code": 0, "guest_libc": "musl", "native_libc": "glibc", "stdout": "vulkan-disabled-ok\n", "stderr": ""}
+amd64 native/KVM Intel Vulkan compute acceptance passed; window presentation untested
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 2.506s
+CPU time consumed: 2.449s
+Memory peak: 22.8M (swap: 0B)

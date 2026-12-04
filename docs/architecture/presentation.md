@@ -24,7 +24,9 @@ amd64 foreground headless compute is validated with the original glibc ICD and
 Intel UHD 600 native/KVM comparisons, including cold SDK installation and reuse.
 See [amd64 compute acceptance](../validation/amd64-vulkan-compute-20261204.md) for
 cross-build inputs and the private-driver procedure. amd64 named-environment
-Vulkan remains disabled; musl and window presentation are not yet validated.
+Vulkan remains disabled. [musl guest compute](../validation/amd64-vulkan-musl-20261204.md)
+is also validated against the GNU native reference; window presentation remains
+unvalidated on amd64.
 
 ## Native targets and ownership
 

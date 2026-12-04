@@ -11,6 +11,7 @@ import tempfile
 root = Path(__file__).resolve().parent
 os.chdir(root)
 subprocess.run(['sha256sum', '-c', 'SHA256SUMS'], check=True)
+profile = json.loads((root / 'vulkan-profile.json').read_text())
 host_manifest = root / 'host/intel.json'
 host_manifest.write_text(json.dumps({'file_format_version': '1.0.0', 'ICD': {
     'api_version': '1.3.0', 'library_path': str(root / 'host/libvulkan_intel.so')}}, indent=2) + '\n')
@@ -22,6 +23,7 @@ env = os.environ | {'VK_DRIVER_FILES': str(host_manifest), 'VK_ICD_FILENAMES': s
 results = []
 def record(case, result, passed):
     data = dict(case=case, passed=passed, code=result.returncode,
+                guest_libc=profile['guest_libc'], native_libc=profile['native_libc'],
                 stdout=result.stdout.decode(errors='replace'), stderr=result.stderr.decode(errors='replace'))
     results.append(data)
     (root / 'results.json').write_text(json.dumps(results, indent=2) + '\n')
