@@ -1061,6 +1061,7 @@ dependencies = [
  "libloading",
  "serde",
  "serde_json",
+ "trames-bridge",
  "trames-cli-common",
  "trames-distro",
  "trames-graphics",

@@ -12,6 +12,7 @@ repository = "https://github.com/project-trames/trames-linux"
 
 [workspace.dependencies]
 trames-net = { path = "runtime/crates/trames-net" }
+trames-bridge = { path = "runtime/crates/trames-bridge" }
 trames-host = { path = "runtime/crates/trames-host" }
 trames-cli-common = { path = "cli/crates/trames-cli-common" }
 trames-shared = { path = "runtime/crates/trames-shared" }

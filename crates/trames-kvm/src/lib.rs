@@ -5,6 +5,20 @@ use std::{fmt, time::Duration};
 pub use trames_execution::Aarch64State;
 pub mod kernel;
 pub mod x86_64;
+#[cfg(not(feature = "guest-amd64"))]
+pub use kernel::Cpu;
+#[cfg(feature = "guest-amd64")]
+pub use x86_64::Cpu;
+
+const NATIVE_BACKEND: bool = cfg!(all(
+    target_os = "linux",
+    target_arch = "aarch64",
+    not(feature = "guest-amd64")
+)) || cfg!(all(
+    target_os = "linux",
+    target_arch = "x86_64",
+    feature = "guest-amd64"
+));
 
 #[cfg(any(all(target_os = "linux", target_arch = "aarch64"), test))]
 mod aarch64;
@@ -107,7 +121,7 @@ impl Doctor {
             max_vcpus: None,
             smccc_forwarding: false,
             arm_ipa_bits: None,
-            backend_implemented: cfg!(all(target_os = "linux", target_arch = "aarch64")),
+            backend_implemented: NATIVE_BACKEND,
             cpu: None,
             issues: Vec::new(),
         };
@@ -126,7 +140,7 @@ impl Doctor {
     }
     pub fn require_probe(&self) -> Result<()> {
         if !self.backend_implemented {
-            return Err(Error("this bring-up backend requires Linux/aarch64; other guest architectures are not implemented".into()));
+            return Err(Error("KVM requires a matching Linux/guest build: default for aarch64, guest-amd64 for x86_64".into()));
         }
         if self.kvm_api_version != Some(12) || !self.user_memory || !self.immediate_exit {
             return Err(Error(format!(
@@ -240,10 +254,18 @@ mod tests {
     use super::*;
     #[test]
     fn unsupported_hosts_cannot_report_a_hardware_pass() {
-        if !cfg!(all(target_os = "linux", target_arch = "aarch64")) {
+        if !NATIVE_BACKEND {
             assert!(Doctor::inspect().require_probe().is_err());
             assert!(probe(&ProbeOptions::default()).is_err());
         }
+    }
+    #[test]
+    fn selected_cpu_has_the_compiled_guest_abi() {
+        #[cfg(feature = "guest-amd64")]
+        fn check<C: trames_engine::Cpu<trames_execution::X86_64Abi>>() {}
+        #[cfg(not(feature = "guest-amd64"))]
+        fn check<C: trames_engine::Cpu<trames_execution::Aarch64Abi>>() {}
+        check::<Cpu>();
     }
     #[test]
     fn user_inputs_are_bounded_and_unknown_transports_fail() {

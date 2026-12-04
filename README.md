@@ -223,7 +223,8 @@ The amd64 research branch also exposes `trames_kvm::x86_64::{Cpu, Engine}` as a
 `Cpu<X86_64Abi>` implementation on Linux/amd64. It uses Runtime's monitor and
 canonical memory with the existing product storage/timer code. The shared Session
 now runs native amd64 ELF tasks, including signals, fork/clone, exec and wait.
-The normal product CLI remains to be connected. See
+The normal product CLI selects its CPU at compile time (`guest-amd64` for the
+amd64 profile, default for ARM64). See
 [amd64 Session validation](docs/validation/amd64-session-20261204.md).
 The scoped bundle also exercises a real static musl program with pthread TLS,
 blocking vector pipe I/O, join, native stat/seccomp and memory mappings; see
@@ -233,6 +234,24 @@ archive into the shared VFS and runs its dynamic musl/BusyBox shell through the
 same Session, including fork/exec pipelines, directory enumeration, native stat
 and file transfers. See [rootfs acceptance](docs/validation/amd64-rootfs-20261204.md)
 and `scripts/build-amd64-rootfs-tests.py` for the scoped cross-build bundle.
+The amd64 CLI now passes standalone guest CLI execution, persistent store
+create/reopen/read-file, and named environment create/start/exec/stop acceptance.
+Named environments install the matching guest CLI and expose read-only session
+information through the shared Broker. See [CLI validation](docs/validation/amd64-cli-20261204.md).
+
+On a Linux/amd64 host, build the source-checked guest asset and selected CLI with:
+
+```sh
+python3 runtime/scripts/build-guest-cli.py --arch amd64
+cargo build -p trames-linux-app --features guest-amd64 --locked
+target/debug/trames doctor --json --require-kvm
+```
+
+For a weak test host, cross-build on the development machine with
+`scripts/build-amd64-cli-tests.py` and upload its bundle. That acceptance bundle
+also needs the default ARM guest asset for a wrong-ISA rejection case. The amd64
+profile pins Alpine's amd64 image; its built-in Debian catalog, normal `probe`,
+Vulkan trampolines and other guest CLI host actions still need integration.
 
 Cross-build its scoped KVM tests and original Runtime ELF fixture locally with
 `scripts/build-amd64-kvm-tests.py --out <directory> --llvm-ar <llvm-ar>`. The bundle

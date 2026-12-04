@@ -53,6 +53,9 @@ pub(crate) fn validate(c: &Manifest) -> Result<()> {
     cpus(c)?;
     c.components.thunking.resolve(false)?;
     c.components.vaapi.resolve(false)?;
+    c.components
+        .vulkan
+        .resolve(!cfg!(feature = "guest-amd64"))?;
     if c.environment.kind != trames_distro::boot::Target::Linux {
         return Err("managed Android boot is not implemented by the Linux product".into());
     }
@@ -424,7 +427,8 @@ fn create(r: &Registry, args: &[String]) -> Result<()> {
     } else {
         c.resolve_login(&mut vfs).shell
     };
-    vfs.executable_file_at(trames_vfs::AT_FDCWD, command.as_bytes(), 0)?;
+    trames_distro::rootfs::validate_command(&mut vfs, &[command])?;
+    model::install_cli(&mut vfs)?;
     vfs.sync()?;
     drop(vfs);
     r.register(&stage.0, &c, explicit)?;
@@ -435,6 +439,7 @@ fn create(r: &Registry, args: &[String]) -> Result<()> {
 fn catalog(d: &str) -> Result<(&'static str, &'static str)> {
     match d {
         "alpine" => Ok((trames_distro::ALPINE_URL, trames_distro::ALPINE_SHA256)),
+        "debian" if cfg!(feature = "guest-amd64") => Err("the built-in Debian catalog is ARM64; import a native amd64 image with --rootfs until an amd64 archive is pinned".into()),
         "debian" => Ok((trames_distro::DEBIAN_URL, trames_distro::DEBIAN_SHA256)),
         _ => Err("distribution must be alpine or debian".into()),
     }
@@ -826,7 +831,10 @@ fn serve(r: &Registry, n: &str, mut ready: Option<UnixStream>, systemd: bool) ->
             }
             .into(),
         ];
-        if c.components.vulkan.resolve(true)? {
+        if c.components
+            .vulkan
+            .resolve(!cfg!(feature = "guest-amd64"))?
+        {
             args.push("--vulkan".into());
         }
         if c.components.audio {

@@ -54,5 +54,12 @@ pub(crate) fn inspect(mut report: Doctor) -> Doctor {
             Err(error) => report.issues.push(format!("KVM_CREATE_VM: {error}")),
         }
     }
+    #[cfg(all(target_arch = "x86_64", feature = "guest-amd64"))]
+    match crate::x86_64::features::profile(&kvm) {
+        Ok(profile) => report.cpu = Some(profile),
+        Err(error) => report
+            .issues
+            .push(format!("KVM CPU feature profile: {error}")),
+    }
     report
 }

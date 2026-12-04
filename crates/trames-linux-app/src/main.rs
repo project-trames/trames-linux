@@ -7,6 +7,7 @@ use trames_kvm::{Doctor, ProbeOptions};
 mod clipboard;
 #[cfg(target_os = "linux")]
 mod clipboard_x11;
+mod control;
 mod desktop;
 #[cfg(target_os = "linux")]
 mod desktop_wayland;

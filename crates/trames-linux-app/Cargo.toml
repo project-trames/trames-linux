@@ -6,11 +6,15 @@ rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 
+[features]
+guest-amd64 = ["trames-kvm/guest-amd64", "trames-session/guest-amd64", "trames-distro/guest-amd64"]
+
 [[bin]]
 name = "trames"
 path = "src/main.rs"
 
 [dependencies]
+trames-bridge.workspace = true
 trames-net.workspace = true
 trames-host.workspace = true
 serde.workspace = true

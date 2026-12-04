@@ -514,6 +514,9 @@ fn run_inner(
     {
         return Err("with --rootfs or --store the program must be an absolute guest path".into());
     }
+    if cfg!(feature = "guest-amd64") && host.runtime.vulkan_accelerator {
+        return Err("amd64 Vulkan trampolines are not connected".into());
+    }
     // Probe before reading an ELF or mounting a host directory on unsupported hosts.
     trames_kvm::Doctor::inspect().require_probe()?;
     let mut vfs = if let Some(named) = &named {
@@ -564,6 +567,10 @@ fn run_inner(
     if named.is_some() {
         trames_distro::boot::prepare_runtime_mounts(&mut vfs)?;
         trames_distro::systemd::ensure_machine_identity(&mut vfs)?;
+        trames_distro::environment::install_cli(&mut vfs)?;
+    }
+    if let Some(named) = &named {
+        crate::control::attach_status(&mut vfs, named.config)?;
     }
     for (guest, path, readonly) in &host.mounts {
         let mut part = String::new();
@@ -793,7 +800,7 @@ fn run_inner(
         .as_ref()
         .map(|p| trames_host::exec::Server::bind(p, envp.clone()))
         .transpose()?;
-    let mut runtime = trames_session::Runtime::<trames_kvm::kernel::Cpu>::load_with_options(
+    let mut runtime = trames_session::Runtime::<trames_kvm::Cpu>::load_with_options(
         &bytes,
         &argv,
         &envp,

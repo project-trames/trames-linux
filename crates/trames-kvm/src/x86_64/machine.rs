@@ -228,41 +228,8 @@ impl Machine {
                 .fd
                 .create_vcpu(id)
                 .map_err(|e| Error::context("create amd64 worker", e))?;
-            let supported = vm
-                .kvm
-                .get_supported_cpuid(KVM_MAX_CPUID_ENTRIES)
-                .map_err(|e| Error::context("read host CPUID", e))?;
-            let mut leaves = Vec::new();
-            for function in [0, 1, 0x8000_0000, 0x8000_0001] {
-                let mut entry = *supported
-                    .as_slice()
-                    .iter()
-                    .find(|e| e.function == function && e.index == 0)
-                    .ok_or_else(|| Error("missing baseline CPUID".into()))?;
-                entry.flags = 0;
-                match function {
-                    0 => entry.eax = 1,
-                    1 => {
-                        entry.ecx = 0;
-                        entry.edx &= 0x0780_8171;
-                    }
-                    0x8000_0000 => entry.eax = 0x8000_0001,
-                    _ => {
-                        let required = (1 << 29) | (1 << 20) | (1 << 11);
-                        if entry.edx & required != required {
-                            return Err(Error("KVM lacks long mode/NX/SYSCALL".into()));
-                        }
-                        entry.ecx = 0;
-                        entry.edx = required;
-                    }
-                }
-                leaves.push(entry);
-            }
-            cpu.set_cpuid2(
-                &CpuId::from_entries(&leaves)
-                    .map_err(|e| Error::context("construct baseline CPUID", e))?,
-            )
-            .map_err(|e| Error::context("install baseline CPUID", e))?;
+            cpu.set_cpuid2(&super::features::baseline(&vm.kvm)?)
+                .map_err(|e| Error::context("install baseline CPUID", e))?;
             let mut special = cpu
                 .get_sregs()
                 .map_err(|e| Error::context("read initial amd64 controls", e))?;
