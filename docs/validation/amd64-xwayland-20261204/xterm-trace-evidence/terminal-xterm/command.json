@@ -1,0 +1,21 @@
+[
+  "/var/tmp/trames-amd64-xwayland-desktop-20261204/trames",
+  "run",
+  "--trace-syscalls",
+  "--rootfs",
+  "/var/tmp/trames-amd64-xwayland-desktop-20261204/acceptance-xterm-trace/amd64-desktop-vqnklixd/terminal-xterm",
+  "--desktop",
+  "x11",
+  "--desktop-renderer",
+  "software",
+  "--xwayland-launcher",
+  "/var/tmp/trames-amd64-xwayland-desktop-20261204/launcher",
+  "--cpus",
+  "4",
+  "--timeout-ms",
+  "60000",
+  "--",
+  "/bin/sh",
+  "-ec",
+  "rm -f /tmp/gui-result; (trames-xwayland :0 -ac >&2 & xpid=$!; trap \"kill $xpid\" EXIT; while [ ! -S /tmp/.X11-unix/X0 ]; do sleep .05; done; DISPLAY=:0 xterm -T \"Trames terminal acceptance\" -fa monospace -e /bin/sh) & pid=$!; while [ ! -f /tmp/gui-result ]; do sleep .05; done; cat /tmp/gui-result; kill \"$pid\"; wait \"$pid\" || :; echo cli-survived; read reply; [ \"$reply\" = resume ]"
+]

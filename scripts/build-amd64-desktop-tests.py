@@ -19,9 +19,17 @@ for name in ['sysroot', 'desktop-sysroot', 'wsi-sysroot', 'wsi-bundle', 'out']:
     p.add_argument('--'+name, type=Path, required=True)
 p.add_argument('--musl-sysroot',type=Path,help='optional Alpine musl/libc development sysroot')
 p.add_argument('--musl-wayland-sysroot',type=Path,help='matching original Alpine Wayland/libffi libraries')
+p.add_argument('--runner',type=Path,help='prebuilt CLI override, verified separately from the reused WSI bundle')
+p.add_argument('--xwayland-launcher-sysroot',type=Path,help='musl development sysroot for the static Xwayland launcher; enables GNU guest X11 fixtures')
+p.add_argument('--weston-sysroot',type=Path,help='original Debian Weston/Xwayland binaries to bind into the application manifest')
+p.add_argument('--xterm-sysroot',type=Path,help='original Debian xterm binary to bind into the application manifest')
 a = p.parse_args()
 if bool(a.musl_sysroot) != bool(a.musl_wayland_sysroot):
     p.error('both musl sysroots are required together')
+if a.xwayland_launcher_sysroot and a.musl_sysroot:
+    p.error('the original distro Xwayland application gate currently requires a GNU guest')
+if any([a.xwayland_launcher_sysroot,a.weston_sysroot,a.xterm_sysroot]) and not all([a.xwayland_launcher_sysroot,a.weston_sysroot,a.xterm_sysroot]):
+    p.error('Xwayland application builds require launcher, Weston and xterm sysroots together')
 repo = Path(__file__).resolve().parents[1]
 out = a.out.resolve(); out.mkdir(parents=True, exist_ok=False)
 sdk = a.sysroot.resolve(); libs = sdk/'usr/lib/x86_64-linux-gnu'
@@ -46,6 +54,9 @@ commands = {
     'probe':[fixtures/'desktop-probe.c','-l:libxcb.so.1','-l:libxcb-xtest.so.0'],
     'xclip':[fixtures/'interop-xclip.c','-l:libxcb.so.1'],
 }
+if a.xwayland_launcher_sysroot:
+    commands['x11-client'] = [fixtures/'desktop-x11.c','-l:libxcb.so.1']
+    commands['alarm-client'] = [fixtures/'amd64-alarm.c']
 guest_cc = cc
 guest_libs = libs
 loader = '/lib64/ld-linux-x86-64.so.2'
@@ -69,8 +80,16 @@ for name, sources in commands.items():
     assert header[:7] == b'\x7fELF\x02\x01\x01' and int.from_bytes(header[18:20],'little') == 62
 def copy(source, target):
     target.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(source,target)
-for name in ['desktop-client','interop-client']:
+for name in ['desktop-client','interop-client'] + (['x11-client','alarm-client'] if a.xwayland_launcher_sysroot else []):
     copy(out/name,out/'rootfs/test'/name)
+if a.xwayland_launcher_sysroot:
+    static_sdk = a.xwayland_launcher_sysroot.resolve(); static_libs = static_sdk/'usr/lib'
+    argv = ['clang','--target=x86_64-linux-musl','--sysroot='+str(static_sdk),
+        '--ld-path='+str(wrapper),'-nostartfiles','-nodefaultlibs','-static','-O2','-Wall','-Wextra','-Werror',
+        str(static_libs/'crt1.o'),str(static_libs/'crti.o'),str(repo/'tools/xwayland-launcher.c'),
+        '-L'+str(static_libs),'-lc',str(static_libs/'crtn.o'),'-o',str(out/'launcher')]
+    (out/'launcher.command.json').write_text(json.dumps(argv,indent=2)+'\n')
+    subprocess.run(argv,check=True)
 if a.musl_sysroot:
     for name in ['ld-musl-x86_64.so.1','libc.musl-x86_64.so.1']:
         copy(musl/'lib'/name,out/'rootfs/lib'/name)
@@ -88,10 +107,16 @@ for name in ['validate-amd64-desktop.py','validate-desktop.py']:
     copy(repo/'scripts'/name,out/name)
 inputs = [fixtures/name for name in ['desktop-client.c','interop-client.c','desktop-probe.c','interop-xclip.c']]
 inputs += [protocols/name for name in ['xdg-shell-protocol.c','xdg-shell-client-protocol.h','text-input-v3-protocol.c','text-input-v3-client-protocol.h']]
+if a.xwayland_launcher_sysroot:
+    inputs += [fixtures/'desktop-x11.c',fixtures/'amd64-alarm.c',repo/'tools/xwayland-launcher.c']
 (out/'build.json').write_text(json.dumps(dict(build_host=platform.platform(),target='x86_64-linux-gnu',
     guest_libc='musl' if a.musl_sysroot else 'glibc',
     runtime_commit=subprocess.check_output(['git','-C',repo/'runtime','rev-parse','HEAD'],text=True).strip(),
-    runner_sha256=digest(base/'trames'),wsi_manifest_sha256=digest(base/'SHA256SUMS'),
+    xwayland=a.xwayland_launcher_sysroot is not None,
+    application_binaries={name:digest(directory/'usr/bin'/name) for name,directory in
+        [('Xwayland',a.weston_sysroot),('weston-terminal',a.weston_sysroot),('xterm',a.xterm_sysroot)]}
+        if a.xwayland_launcher_sysroot else {},
+    runner_sha256=digest(a.runner.resolve() if a.runner else base/'trames'),wsi_manifest_sha256=digest(base/'SHA256SUMS'),
     sources={str(f.relative_to(repo)):digest(f) for f in inputs}),indent=2)+'\n')
 files = sorted(f for f in out.rglob('*') if f.is_file())
 (out/'SHA256SUMS').write_text(''.join(digest(f)+'  '+str(f.relative_to(out))+'\n' for f in files))

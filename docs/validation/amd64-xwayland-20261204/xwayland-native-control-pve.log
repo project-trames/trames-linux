@@ -1,0 +1,8 @@
+Running as unit: trames-amd64-xwayland-native-20261204.service
+{"case": "intel-compositor-started", "passed": true, "guest_libc": "glibc", "driver": "intel", "driver_sha256": "3eca43f4752e44addc2910fa8519e10bb1608332389b99c7d50a641a60c04c77", "display": "weston-gl-xwayland"}
+native Xwayland SHM control observation finished
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 6.010s
+CPU time consumed: 1.284s
+Memory peak: 75.8M (swap: 0B)

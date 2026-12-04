@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Prebuilt amd64 guest Wayland -> host X11 software desktop acceptance.
+
+Run as root in a bounded cgroup. A private Xvfb chroot retains its original
+xkbcomp path without changing the host. No compilation or package installation.
+"""
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import selectors
+import shutil
+import signal
+import subprocess
+import tempfile
+import time
+
+p = argparse.ArgumentParser(description=__doc__)
+p.add_argument('--wsi-bundle',type=Path,required=True)
+p.add_argument('--output',type=Path,required=True)
+p.add_argument('--runner',type=Path,help='explicit prebuilt CLI matching build.json')
+p.add_argument('--weston-sysroot',type=Path,help='checksum-verified original Debian Weston/Xwayland sysroot')
+p.add_argument('--xterm-sysroot',type=Path,help='checksum-verified original Debian xterm sysroot')
+p.add_argument('--case',action='append',choices=[f'kvm-{cpus}-{kind}' for cpus in [1,4] for kind in ['desktop','clipboard','xwayland']]+['terminal-weston','terminal-xterm'],
+    help='run only selected cells; retain prior passing evidence for other cells')
+a = p.parse_args()
+base = Path(__file__).resolve().parent; wsi = a.wsi_bundle.resolve()
+runner = a.runner.resolve() if a.runner else wsi/'trames'
+if bool(a.weston_sysroot) != bool(a.xterm_sysroot): p.error('both application sysroots are required together')
+applications = a.weston_sysroot is not None
+if a.case and any('xwayland' in c or c.startswith('terminal-') for c in a.case) and not applications:
+    p.error('application cases require both sysroots')
+out = a.output.resolve(); out.mkdir(parents=True,exist_ok=False)
+digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+for directory in [base,wsi]+([a.weston_sysroot.resolve(),a.xterm_sysroot.resolve()] if applications else []):
+    subprocess.run(['sha256sum','-c','SHA256SUMS'],cwd=directory,check=True,stdout=subprocess.DEVNULL)
+build = json.loads((base/'build.json').read_text())
+assert digest(runner) == build['runner_sha256']
+if applications: assert build.get('xwayland') and build.get('guest_libc') == 'glibc'
+assert digest(wsi/'SHA256SUMS') == build['wsi_manifest_sha256']
+spec = importlib.util.spec_from_file_location('desktop',base/'validate-desktop.py')
+d = importlib.util.module_from_spec(spec); spec.loader.exec_module(d)
+rows = []
+def save(complete):
+    (out/'results.json').write_text(json.dumps(dict(complete=complete,rows=rows,
+        passed=complete and all(r['passed'] for r in rows),physical_gpu_qualified=False,
+        runner_sha256=build['runner_sha256'],guest_libc=build.get('guest_libc','glibc'),selected_cases=a.case),indent=2)+'\n')
+def send(child,line):
+    child.child.stdin.write((line+'\n').encode()); child.child.stdin.flush()
+with tempfile.TemporaryDirectory(prefix='amd64-desktop-',dir=out) as temporary:
+    temp = Path(temporary); xroot = temp/'xserver'
+    def copy(source,target):
+        dst = xroot/target.lstrip('/'); dst.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(source,dst)
+    deps = set()
+    libenv = os.environ | {'LD_LIBRARY_PATH':str(wsi/'host/lib')}
+    for source,target in [(wsi/'host/bin/Xvfb','/usr/bin/Xvfb'),(wsi/'host/bin/xkbcomp','/usr/bin/xkbcomp'),(Path('/bin/sh'),'/bin/sh')]:
+        copy(source,target)
+        linkage = subprocess.check_output(['ldd',str(source)],env=libenv,text=True)
+        assert 'not found' not in linkage, linkage
+        for path in re.findall(r'(/[\w./+\-]+)',linkage):
+            if Path(path).is_file(): deps.add(Path(path))
+    for path in sorted(deps):
+        copy(path,'/lib/'+path.name if path.is_relative_to(wsi/'host/lib') else str(path))
+    (out/'host-dependencies.json').write_text(json.dumps({str(f):digest(f) for f in sorted(deps)},indent=2)+'\n')
+    shutil.copytree(wsi/'host/xkb',xroot/'usr/share/X11/xkb')
+    (xroot/'tmp').mkdir(mode=0o1777); (xroot/'var/lib/xkb').mkdir(parents=True)
+    xdg = temp/'xdg'; xdg.mkdir(mode=0o700)
+    env = os.environ | {'LC_ALL':'C.UTF-8','XDG_RUNTIME_DIR':str(xdg),
+        'LD_LIBRARY_PATH':str(base/'host/lib'), 'XKB_CONFIG_ROOT':str(wsi/'host/xkb')}
+    def enter(): os.chroot(xroot); os.chdir('/')
+    read,write = os.pipe()
+    with (out/'xvfb.log').open('wb') as log:
+        server = subprocess.Popen(['/usr/bin/Xvfb','-displayfd',str(write),'-screen','0','640x480x24',
+            '-nolisten','tcp','-noreset','-extension','GLX'],preexec_fn=enter,pass_fds=(write,),
+            start_new_session=True,env={'PATH':'/usr/bin:/bin','LD_LIBRARY_PATH':'/lib'},stdout=log,stderr=log)
+        os.close(write)
+        try:
+            with os.fdopen(read,'rb',buffering=0) as stream,selectors.DefaultSelector() as selector:
+                selector.register(stream,selectors.EVENT_READ)
+                assert selector.select(10), 'Xvfb startup timeout'
+                display = stream.readline().decode().strip(); assert display.isdecimal(), display
+            env['DISPLAY'] = ':'+display
+            doctor = subprocess.run([runner,'doctor','--json','--require-kvm'],env=env,capture_output=True,timeout=10)
+            (out/'doctor.stdout').write_bytes(doctor.stdout); (out/'doctor.stderr').write_bytes(doctor.stderr); doctor.check_returncode()
+            def guest(cpus,fixture,case):
+                root = temp/'guest'; shutil.copytree(base/'rootfs',root,dirs_exist_ok=True)
+                return d.Process([runner,'run','--trace-syscalls','--rootfs',root,'--desktop','x11',
+                    '--desktop-renderer','software','--cpus',cpus,'--timeout-ms','45000','--','/test/'+fixture],env,case)
+            for cpus in [1,4]:
+                name = f'kvm-{cpus}-desktop'
+                if not a.case or name in a.case:
+                    child = guest(cpus,'desktop-client',out/name)
+                    try:
+                        details = d.interaction(child,base/'probe',env)
+                        rows.append(dict(case=name,passed=True,**details)); save(False); print(name+': passed',flush=True)
+                    finally: child.close()
+                name = f'kvm-{cpus}-clipboard'
+                if a.case and name not in a.case: continue
+                child = guest(cpus,'interop-client',out/name); owner = None
+                try:
+                    child.expect(b'size ')
+                    # Guest configure acknowledgement precedes native window creation.
+                    # Wait for actual host pixels before sending native focus.
+                    d.pixels(base/'probe',env,d.TITLE,b'pixels 240 160 20c040\n')
+                    d.probe(base/'probe',env,d.TITLE,'focus'); child.expect(b'focus-in')
+                    send(child,'copy'); child.expect(b'clipboard-sent')
+                    value = subprocess.check_output([base/'xclip','get'],env=env,timeout=10)
+                    (out/name/'host-paste.stdout').write_bytes(value)
+                    assert value == 'guest 剪贴板 ✅\n'.encode(), value
+                    start = len(child.data)
+                    owner = d.Process([base/'xclip','own','host 剪贴板 🧪'],env,out/(name+'-owner'))
+                    owner.expect(b'owner-ready'); child.expect(b'selection 1',after=start)
+                    send(child,'paste'); child.expect('paste host 剪贴板 🧪\n'.encode())
+                    send(child,'quit'); child.expect(b'interop-done'); child.finish()
+                    rows.append(dict(case=name,passed=True,clipboard_both_directions=True,utf8=True)); save(False); print(name+': passed',flush=True)
+                finally:
+                    child.close()
+                    if owner: owner.close()
+            if applications:
+                name = 'application-setup'
+                sdk = a.weston_sysroot.resolve(); xterm = a.xterm_sysroot.resolve()
+                for binary,directory in [('Xwayland',sdk),('weston-terminal',sdk),('xterm',xterm)]:
+                    assert digest(directory/'usr/bin'/binary) == build['application_binaries'][binary]
+                template = temp/'applications'; shutil.copytree(base/'rootfs',template)
+                sources = {}; app_deps = set()
+                library_path = ':'.join(str(p) for p in [xterm/'usr/lib/x86_64-linux-gnu',
+                    sdk/'usr/lib/x86_64-linux-gnu',wsi/'host/lib',base/'host/lib'])
+                def install(source,target):
+                    dst = template/target.lstrip('/'); dst.parent.mkdir(parents=True,exist_ok=True)
+                    shutil.copy2(source,dst); sources[str(source)] = dict(target=target,sha256=digest(source))
+                for source,target in [(sdk/'usr/bin/Xwayland','/usr/bin/Xwayland'),
+                    (sdk/'usr/bin/weston-terminal','/usr/bin/weston-terminal'),
+                    (xterm/'usr/bin/xterm','/usr/bin/xterm'),(wsi/'host/bin/xkbcomp','/usr/bin/xkbcomp')]+[
+                    (Path('/bin')/name,'/bin/'+name) for name in ['sh','sleep','cat','rm']]:
+                    install(source,target)
+                    linkage = subprocess.check_output(['ldd',str(source)],env=os.environ|{'LD_LIBRARY_PATH':library_path},text=True)
+                    assert 'not found' not in linkage, linkage
+                    for path in re.findall(r'(/[\w./+\-]+)',linkage):
+                        if Path(path).is_file(): app_deps.add(Path(path))
+                for source in sorted(app_deps):
+                    target = '/lib64/ld-linux-x86-64.so.2' if source.name == 'ld-linux-x86-64.so.2' else '/usr/lib/x86_64-linux-gnu/'+source.name
+                    install(source,target)
+                for source,target in [(wsi/'host/xkb','usr/share/X11/xkb'),
+                    (sdk/'usr/share/weston','usr/share/weston'),(Path('/etc/fonts'),'etc/fonts'),
+                    (Path('/usr/share/fonts'),'usr/share/fonts'),(xterm/'etc/X11/app-defaults','etc/X11/app-defaults')]:
+                    shutil.copytree(source,template/target,dirs_exist_ok=True)
+                helper = xterm/'usr/lib/x86_64-linux-gnu/utempter/utempter'
+                if helper.exists(): install(helper,'/usr/lib/x86_64-linux-gnu/utempter/utempter')
+                for directory in ['tmp','run','root','dev','proc','usr/bin']:
+                    (template/directory).mkdir(parents=True,exist_ok=True)
+                (template/'tmp').chmod(0o1777)
+                (out/'application-sources.json').write_text(json.dumps(sources,indent=2)+'\n')
+                (out/'application-rootfs.json').write_text(json.dumps({str(f.relative_to(template)):digest(f)
+                    for f in sorted(template.rglob('*')) if f.is_file()},indent=2)+'\n')
+                prefix = 'trames-xwayland :0 -ac >&2 & xpid=$!; trap "kill $xpid" EXIT; while [ ! -S /tmp/.X11-unix/X0 ]; do sleep .05; done; '
+                def app(cpus,command,case):
+                    root = temp/case.name; shutil.copytree(template,root)
+                    return d.Process([runner,'run','--trace-syscalls','--rootfs',root,'--desktop','x11',
+                        '--desktop-renderer','software','--xwayland-launcher',base/'launcher',
+                        '--cpus',cpus,'--timeout-ms','60000','--','/bin/sh','-ec',command],env,case)
+                for cpus in [1,4]:
+                    name = f'kvm-{cpus}-xwayland'
+                    if a.case and name not in a.case: continue
+                    child = app(cpus,prefix+'DISPLAY=:0 /test/x11-client',out/name)
+                    try:
+                        details = d.interaction(child,base/'probe',env,x11=True)
+                        rows.append(dict(case=name,passed=True,**details)); save(False); print(name+': passed',flush=True)
+                    finally: child.close()
+                for x11 in [False,True]:
+                    name = 'terminal-'+('xterm' if x11 else 'weston')
+                    if a.case and name not in a.case: continue
+                    title = 'Trames terminal acceptance' if x11 else '*'
+                    program = prefix+'DISPLAY=:0 xterm -T "Trames terminal acceptance" -fa monospace -e /bin/sh' if x11 else 'weston-terminal --shell=/bin/sh'
+                    command = 'rm -f /tmp/gui-result; ('+program+') & pid=$!; while [ ! -f /tmp/gui-result ]; do sleep .05; done; cat /tmp/gui-result; kill "$pid"; wait "$pid" || :; echo cli-survived; read reply; [ "$reply" = resume ]'
+                    child = app(4,command,out/name)
+                    try:
+                        deadline = time.monotonic()+30
+                        while True:
+                            try: d.probe(base/'probe',env,title,'focus'); break
+                            except subprocess.CalledProcessError:
+                                child.drain(.05)
+                                if time.monotonic()>deadline: raise RuntimeError('terminal window missing '+title)
+                        d.type_text(base/'probe',env,title,'echo guiok >/tmp/gui-result\n')
+                        child.expect(b'guiok\n'); child.expect(b'cli-survived\n'); assert child.child.poll() is None
+                        send(child,'resume'); child.finish()
+                        rows.append(dict(case=name,passed=True,keyboard_shell_command=True,cli_survives=True)); save(False); print(name+': passed',flush=True)
+                    finally: child.close()
+            assert digest(runner) == build['runner_sha256']
+            save(True)
+        except Exception as error:
+            rows.append(dict(case=locals().get('name','startup'),passed=False,error=str(error))); save(False); raise
+        finally:
+            if server.poll() is None:
+                os.killpg(server.pid,signal.SIGTERM)
+                try: server.wait(timeout=3)
+                except subprocess.TimeoutExpired: os.killpg(server.pid,signal.SIGKILL); server.wait(timeout=3)

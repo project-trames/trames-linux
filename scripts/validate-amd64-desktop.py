@@ -17,20 +17,30 @@ import shutil
 import signal
 import subprocess
 import tempfile
+import time
 
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--wsi-bundle',type=Path,required=True)
 p.add_argument('--output',type=Path,required=True)
-p.add_argument('--case',action='append',choices=[f'kvm-{cpus}-{kind}' for cpus in [1,4] for kind in ['desktop','clipboard']],
+p.add_argument('--runner',type=Path,help='explicit prebuilt CLI matching build.json')
+p.add_argument('--weston-sysroot',type=Path,help='checksum-verified original Debian Weston/Xwayland sysroot')
+p.add_argument('--xterm-sysroot',type=Path,help='checksum-verified original Debian xterm sysroot')
+p.add_argument('--case',action='append',choices=[f'kvm-{cpus}-{kind}' for cpus in [1,4] for kind in ['desktop','clipboard','xwayland','alarm']]+['native-alarm','terminal-weston','terminal-xterm'],
     help='run only selected cells; retain prior passing evidence for other cells')
 a = p.parse_args()
 base = Path(__file__).resolve().parent; wsi = a.wsi_bundle.resolve()
+runner = a.runner.resolve() if a.runner else wsi/'trames'
+if bool(a.weston_sysroot) != bool(a.xterm_sysroot): p.error('both application sysroots are required together')
+applications = a.weston_sysroot is not None
+if a.case and any('xwayland' in c or c.startswith('terminal-') for c in a.case) and not applications:
+    p.error('application cases require both sysroots')
 out = a.output.resolve(); out.mkdir(parents=True,exist_ok=False)
 digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
-for directory in [base,wsi]:
+for directory in [base,wsi]+([a.weston_sysroot.resolve(),a.xterm_sysroot.resolve()] if applications else []):
     subprocess.run(['sha256sum','-c','SHA256SUMS'],cwd=directory,check=True,stdout=subprocess.DEVNULL)
 build = json.loads((base/'build.json').read_text())
-assert digest(wsi/'trames') == build['runner_sha256']
+assert digest(runner) == build['runner_sha256']
+if applications: assert build.get('xwayland') and build.get('guest_libc') == 'glibc'
 assert digest(wsi/'SHA256SUMS') == build['wsi_manifest_sha256']
 spec = importlib.util.spec_from_file_location('desktop',base/'validate-desktop.py')
 d = importlib.util.module_from_spec(spec); spec.loader.exec_module(d)
@@ -74,11 +84,11 @@ with tempfile.TemporaryDirectory(prefix='amd64-desktop-',dir=out) as temporary:
                 assert selector.select(10), 'Xvfb startup timeout'
                 display = stream.readline().decode().strip(); assert display.isdecimal(), display
             env['DISPLAY'] = ':'+display
-            doctor = subprocess.run([wsi/'trames','doctor','--json','--require-kvm'],env=env,capture_output=True,timeout=10)
+            doctor = subprocess.run([runner,'doctor','--json','--require-kvm'],env=env,capture_output=True,timeout=10)
             (out/'doctor.stdout').write_bytes(doctor.stdout); (out/'doctor.stderr').write_bytes(doctor.stderr); doctor.check_returncode()
             def guest(cpus,fixture,case):
                 root = temp/'guest'; shutil.copytree(base/'rootfs',root,dirs_exist_ok=True)
-                return d.Process([wsi/'trames','run','--rootfs',root,'--desktop','x11',
+                return d.Process([runner,'run','--rootfs',root,'--desktop','x11',
                     '--desktop-renderer','software','--cpus',cpus,'--timeout-ms','45000','--','/test/'+fixture],env,case)
             for cpus in [1,4]:
                 name = f'kvm-{cpus}-desktop'
@@ -110,7 +120,90 @@ with tempfile.TemporaryDirectory(prefix='amd64-desktop-',dir=out) as temporary:
                 finally:
                     child.close()
                     if owner: owner.close()
-            assert digest(wsi/'trames') == build['runner_sha256']
+            if applications:
+                name = 'application-setup'
+                sdk = a.weston_sysroot.resolve(); xterm = a.xterm_sysroot.resolve()
+                for binary,directory in [('Xwayland',sdk),('weston-terminal',sdk),('xterm',xterm)]:
+                    assert digest(directory/'usr/bin'/binary) == build['application_binaries'][binary]
+                template = temp/'applications'; shutil.copytree(base/'rootfs',template)
+                sources = {}; app_deps = set()
+                library_path = ':'.join(str(p) for p in [xterm/'usr/lib/x86_64-linux-gnu',
+                    sdk/'usr/lib/x86_64-linux-gnu',wsi/'host/lib',base/'host/lib'])
+                def install(source,target):
+                    dst = template/target.lstrip('/'); dst.parent.mkdir(parents=True,exist_ok=True)
+                    shutil.copy2(source,dst); sources[str(source)] = dict(target=target,sha256=digest(source))
+                for source,target in [(sdk/'usr/bin/Xwayland','/usr/bin/Xwayland'),
+                    (sdk/'usr/bin/weston-terminal','/usr/bin/weston-terminal'),
+                    (xterm/'usr/bin/xterm','/usr/bin/xterm'),(wsi/'host/bin/xkbcomp','/usr/bin/xkbcomp')]+[
+                    (Path('/bin')/name,'/bin/'+name) for name in ['sh','sleep','cat','rm']]:
+                    install(source,target)
+                    linkage = subprocess.check_output(['ldd',str(source)],env=os.environ|{'LD_LIBRARY_PATH':library_path},text=True)
+                    assert 'not found' not in linkage, linkage
+                    for path in re.findall(r'(/[\w./+\-]+)',linkage):
+                        if Path(path).is_file(): app_deps.add(Path(path))
+                for source in sorted(app_deps):
+                    target = '/lib64/ld-linux-x86-64.so.2' if source.name == 'ld-linux-x86-64.so.2' else '/usr/lib/x86_64-linux-gnu/'+source.name
+                    install(source,target)
+                for source,target in [(wsi/'host/xkb','usr/share/X11/xkb'),
+                    (sdk/'usr/share/weston','usr/share/weston'),(Path('/etc/fonts'),'etc/fonts'),
+                    (Path('/usr/share/fonts'),'usr/share/fonts'),(xterm/'etc/X11/app-defaults','etc/X11/app-defaults')]:
+                    shutil.copytree(source,template/target,dirs_exist_ok=True)
+                helper = xterm/'usr/lib/x86_64-linux-gnu/utempter/utempter'
+                if helper.exists(): install(helper,'/usr/lib/x86_64-linux-gnu/utempter/utempter')
+                for directory in ['tmp','run','root','dev','proc','usr/bin']:
+                    (template/directory).mkdir(parents=True,exist_ok=True)
+                (template/'tmp').chmod(0o1777)
+                (out/'application-sources.json').write_text(json.dumps(sources,indent=2)+'\n')
+                (out/'application-rootfs.json').write_text(json.dumps({str(f.relative_to(template)):digest(f)
+                    for f in sorted(template.rglob('*')) if f.is_file()},indent=2)+'\n')
+                prefix = 'trames-xwayland :0 -ac >&2 & xpid=$!; trap "kill $xpid" EXIT; while [ ! -S /tmp/.X11-unix/X0 ]; do sleep .05; done; '
+                def app(cpus,command,case):
+                    root = temp/case.name; shutil.copytree(template,root)
+                    return d.Process([runner,'run','--rootfs',root,'--desktop','x11',
+                        '--desktop-renderer','software','--xwayland-launcher',base/'launcher',
+                        '--cpus',cpus,'--timeout-ms','60000','--','/bin/sh','-ec',command],env,case)
+                for cpus in [1,4]:
+                    name = f'kvm-{cpus}-xwayland'
+                    if a.case and name not in a.case: continue
+                    child = app(cpus,prefix+'DISPLAY=:0 /test/x11-client',out/name)
+                    try:
+                        details = d.interaction(child,base/'probe',env,x11=True)
+                        rows.append(dict(case=name,passed=True,**details)); save(False); print(name+': passed',flush=True)
+                    finally: child.close()
+                for x11 in [False,True]:
+                    name = 'terminal-'+('xterm' if x11 else 'weston')
+                    if a.case and name not in a.case: continue
+                    title = 'Trames terminal acceptance' if x11 else '*'
+                    program = prefix+'DISPLAY=:0 xterm -T "Trames terminal acceptance" -fa monospace -e /bin/sh' if x11 else 'weston-terminal --shell=/bin/sh'
+                    command = 'rm -f /tmp/gui-result; ('+program+') & pid=$!; while [ ! -f /tmp/gui-result ]; do sleep .05; done; cat /tmp/gui-result; kill "$pid"; wait "$pid" || :; echo cli-survived; read reply; [ "$reply" = resume ]'
+                    child = app(4,command,out/name)
+                    try:
+                        deadline = time.monotonic()+30
+                        while True:
+                            try: d.probe(base/'probe',env,title,'focus'); break
+                            except subprocess.CalledProcessError:
+                                child.drain(.05)
+                                if time.monotonic()>deadline: raise RuntimeError('terminal window missing '+title)
+                        d.type_text(base/'probe',env,title,'echo guiok >/tmp/gui-result\n')
+                        child.expect(b'guiok\n'); child.expect(b'cli-survived\n'); assert child.child.poll() is None
+                        send(child,'resume'); child.finish()
+                        rows.append(dict(case=name,passed=True,keyboard_shell_command=True,cli_survives=True)); save(False); print(name+': passed',flush=True)
+                    finally: child.close()
+            for cpus in [0,1,4]:
+                name = f'kvm-{cpus}-alarm' if cpus else 'native-alarm'
+                if not a.case or name not in a.case: continue
+                argv = [base/'alarm-client'] if not cpus else [runner,'run','--rootfs',base/'rootfs',
+                    '--cpus',str(cpus),'--timeout-ms','10000','--','/test/alarm-client']
+                case = out/name; case.mkdir()
+                (case/'command.json').write_text(json.dumps(list(map(str,argv)),indent=2)+'\n')
+                result = subprocess.run(argv,env=env,capture_output=True,timeout=15)
+                (case/'stdout').write_bytes(result.stdout); (case/'stderr').write_bytes(result.stderr)
+                result.check_returncode()
+                assert result.stdout == b'alarm: scalar-width rounding shared-itimer errno signal passed\n'
+                rows.append(dict(case=name,passed=True,headless=True)); save(False); print(name+': passed',flush=True)
+            assert digest(runner) == build['runner_sha256']
+            assert rows, 'no cases executed'
+            if a.case: assert {r['case'] for r in rows} == set(a.case)
             save(True)
         except Exception as error:
             rows.append(dict(case=locals().get('name','startup'),passed=False,error=str(error))); save(False); raise

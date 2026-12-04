@@ -1,0 +1,6 @@
+Warning: locale not supported by C library, locale unchanged
+Warning: locale not supported by Xlib, locale set to C
+Warning: X locale modifiers not supported, using default
+xterm: Error 14, errno 38: Function not implemented
+Reason: spawn: open() failed on /dev/tty
+trames-xwm: The X11 server closed the connection

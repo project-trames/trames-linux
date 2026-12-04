@@ -1,0 +1,7 @@
+Running as unit: trames-amd64-native-managed-xwm-20261204.service
+kvm-1-xwayland: passed
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 2.200s
+CPU time consumed: 2.162s
+Memory peak: 191.8M (swap: 0B)

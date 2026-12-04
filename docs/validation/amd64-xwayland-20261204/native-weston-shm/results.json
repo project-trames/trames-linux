@@ -1,0 +1,10 @@
+[
+  {
+    "case": "intel-compositor-started",
+    "passed": true,
+    "guest_libc": "glibc",
+    "driver": "intel",
+    "driver_sha256": "3eca43f4752e44addc2910fa8519e10bb1608332389b99c7d50a641a60c04c77",
+    "display": "weston-gl-xwayland"
+  }
+]

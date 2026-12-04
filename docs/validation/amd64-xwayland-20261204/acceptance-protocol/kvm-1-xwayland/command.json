@@ -1,0 +1,22 @@
+[
+  "/var/tmp/trames-amd64-xwayland-desktop-20261204/trames",
+  "run",
+  "--setenv",
+  "WAYLAND_DEBUG=client",
+  "--rootfs",
+  "/var/tmp/trames-amd64-xwayland-desktop-20261204/acceptance-protocol/amd64-desktop-pu16wmep/kvm-1-xwayland",
+  "--desktop",
+  "x11",
+  "--desktop-renderer",
+  "software",
+  "--xwayland-launcher",
+  "/var/tmp/trames-amd64-xwayland-desktop-20261204/launcher",
+  "--cpus",
+  "1",
+  "--timeout-ms",
+  "60000",
+  "--",
+  "/bin/sh",
+  "-ec",
+  "trames-xwayland :0 -ac >&2 & xpid=$!; trap \"kill $xpid\" EXIT; while [ ! -S /tmp/.X11-unix/X0 ]; do sleep .05; done; DISPLAY=:0 /test/x11-client"
+]

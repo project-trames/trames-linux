@@ -1,0 +1,14 @@
+trames-amd64-native-runtime-xwm-20261204.service
+trames-amd64-terminals-20261204a.service
+trames-amd64-xterm-trace-20261204.service
+trames-amd64-xwayland-20261204a.service
+trames-amd64-xwayland-20261204b.service
+trames-amd64-xwayland-20261204c.service
+trames-amd64-xwayland-alarm-20261204.service
+trames-amd64-xwayland-budget-20261204.service
+trames-amd64-xwayland-events-20261204.service
+trames-amd64-xwayland-four-20261204.service
+trames-amd64-xwayland-protocol-20261204.service
+trames-amd64-xwayland-ready-20261204.service
+trames-amd64-xwayland-scheduler-20261204.service
+trames-amd64-xwayland-trace-20261204.service

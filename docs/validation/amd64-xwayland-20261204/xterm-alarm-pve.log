@@ -1,0 +1,7 @@
+Running as unit: trames-amd64-xterm-alarm-20261204.service
+terminal-xterm: passed
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 27.927s
+CPU time consumed: 27.496s
+Memory peak: 359.9M (swap: 0B)

@@ -1,0 +1,52 @@
+{
+  "host": {
+    "arm_ipa_bits": null,
+    "backend_implemented": true,
+    "cpu": {
+      "architecture": "x86_64",
+      "features": "fpu tsc msr pae cx8 cmov mmx fxsr sse sse2 syscall nx lm",
+      "hwcap": 125862257,
+      "hwcap2": 0,
+      "kvm_capabilities": {
+        "ImmediateExit": true,
+        "SetIdentityMapAddr": true,
+        "SetTssAddr": true,
+        "UserMemory": true,
+        "VcpuEvents": true,
+        "Xsave": true
+      },
+      "registers": {
+        "cpuid.00000000.eax": 1,
+        "cpuid.00000000.ebx": 1970169159,
+        "cpuid.00000000.ecx": 1818588270,
+        "cpuid.00000000.edx": 1231384169,
+        "cpuid.00000001.eax": 460449,
+        "cpuid.00000001.ebx": 37750784,
+        "cpuid.00000001.ecx": 0,
+        "cpuid.00000001.edx": 125862257,
+        "cpuid.80000000.eax": 2147483649,
+        "cpuid.80000000.ebx": 0,
+        "cpuid.80000000.ecx": 0,
+        "cpuid.80000000.edx": 0,
+        "cpuid.80000001.eax": 0,
+        "cpuid.80000001.ebx": 0,
+        "cpuid.80000001.ecx": 0,
+        "cpuid.80000001.edx": 537921536
+      }
+    },
+    "host_arch": "x86_64",
+    "host_os": "linux",
+    "host_page_size": 4096,
+    "immediate_exit": true,
+    "issues": [],
+    "kvm_api_version": 12,
+    "max_vcpus": 4096,
+    "memory_slots": 32764,
+    "smccc_forwarding": false,
+    "user_memory": true
+  },
+  "runtime": {
+    "commit": "539b7e6a70cb48182863c9e27d21640882465250",
+    "repository": "https://github.com/project-trames/trames-runtime"
+  }
+}

@@ -1,0 +1,21 @@
+[
+  "clang",
+  "--target=x86_64-linux-musl",
+  "--sysroot=/Users/main/dev/trames/target/amd64-research/alsa-alpine-sysroot",
+  "--ld-path=/Users/main/dev/trames/target/amd64-research/xwayland-desktop-alarm/ld.lld",
+  "-nostartfiles",
+  "-nodefaultlibs",
+  "-static",
+  "-O2",
+  "-Wall",
+  "-Wextra",
+  "-Werror",
+  "/Users/main/dev/trames/target/amd64-research/alsa-alpine-sysroot/usr/lib/crt1.o",
+  "/Users/main/dev/trames/target/amd64-research/alsa-alpine-sysroot/usr/lib/crti.o",
+  "/Users/main/dev/trames/target/amd64-research/linux/tools/xwayland-launcher.c",
+  "-L/Users/main/dev/trames/target/amd64-research/alsa-alpine-sysroot/usr/lib",
+  "-lc",
+  "/Users/main/dev/trames/target/amd64-research/alsa-alpine-sysroot/usr/lib/crtn.o",
+  "-o",
+  "/Users/main/dev/trames/target/amd64-research/xwayland-desktop-alarm/launcher"
+]

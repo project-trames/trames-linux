@@ -1,0 +1,30 @@
+Running as unit: trames-amd64-xterm-trace-20261204.service
+Traceback (most recent call last):
+  File "/var/tmp/trames-amd64-xwayland-desktop-20261204/xwayland-trace.py", line 183, in <module>
+    try: d.probe(base/'probe',env,title,'focus'); break
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trames-amd64-xwayland-desktop-20261204/validate-desktop.py", line 64, in probe
+    def probe(binary,env,title,*args):return subprocess.check_output([str(binary),title,*map(str,args)],env=env,stderr=subprocess.PIPE)
+                                             ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/var/tmp/trames-amd64-xwayland-desktop-20261204/probe', 'Trames terminal acceptance', 'focus']' returned non-zero exit status 2.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/tmp/trames-amd64-xwayland-desktop-20261204/xwayland-trace.py", line 186, in <module>
+    if time.monotonic()>deadline: raise RuntimeError('terminal window missing '+title)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: terminal window missing Trames terminal acceptance
+Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+Service runtime: 32.157s
+CPU time consumed: 29.776s
+Memory peak: 193.5M (swap: 0B)

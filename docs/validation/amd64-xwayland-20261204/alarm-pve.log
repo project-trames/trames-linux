@@ -1,0 +1,9 @@
+Running as unit: trames-amd64-alarm-20261204.service; invocation ID: fb602c81e9fa4d478a7cb1048a259f68
+native-alarm: passed
+kvm-1-alarm: passed
+kvm-4-alarm: passed
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 5.163s
+CPU time consumed: 2.087s
+Memory peak: 207.7M (swap: 0B)
