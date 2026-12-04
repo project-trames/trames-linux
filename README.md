@@ -233,6 +233,9 @@ Native epoll now uses the compile-selected 12-byte event wire layout through the
 same retained waits, including ctl/wait/pwait/pwait2, one-shot delivery and page
 recovery. The musl fixture also covers pipe-thread wakeups, mask restoration and
 raw-entry seccomp checks; see [epoll acceptance](docs/validation/amd64-epoll-20261204.md).
+Native io_uring setup/enter/register now use the same qualified memory and retained
+resource paths, including structural pin registration. One unchanged static ELF
+passes both native Linux and the KVM Session; see [io_uring acceptance](docs/validation/amd64-uring-20261204.md).
 The `amd64-rootfs` example now imports a checksum-verified original Alpine amd64
 archive into the shared VFS and runs its dynamic musl/BusyBox shell through the
 same Session, including fork/exec pipelines, directory enumeration, native stat

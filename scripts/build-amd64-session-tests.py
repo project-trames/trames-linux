@@ -16,7 +16,12 @@ parser.add_argument('--llvm-ar', type=Path, required=True)
 parser.add_argument('--musl-include', type=Path, required=True)
 parser.add_argument('--musl-lib', type=Path, required=True,
                     help='musl compatibility archives, including empty libdl.a')
+parser.add_argument('--uring-only', action='store_true', help='build only the native/Session io_uring comparison')
+parser.add_argument('--linux-headers', type=Path, help='Linux UAPI include root, used after musl headers')
+parser.add_argument('--linux-asm-headers', type=Path, help='target asm UAPI include root, used after musl headers')
 args = parser.parse_args()
+if args.uring_only and (not args.linux_headers or not args.linux_asm_headers):
+    parser.error('--uring-only requires --linux-headers and --linux-asm-headers')
 root = Path(__file__).resolve().parents[1]
 if subprocess.check_output(['git', '-C', 'runtime', 'status', '--porcelain'],
                            cwd=root, text=True).strip():
@@ -50,33 +55,49 @@ executables = [Path(item['executable']) for line in result.stdout.splitlines()
 assert len(executables) == 1, executables
 shutil.copy2(executables[0], bundle / 'amd64-session')
 fixtures = root / 'crates/trames-kvm/tests'
-for name, define in [('session-main', []), ('session-child', ['-DCHILD_IMAGE'])]:
-    obj = out / (name + '.o')
-    subprocess.run(['clang', '--target=x86_64-linux-gnu', *define, '-c',
-                    fixtures / 'amd64-session.S', '-o', obj], check=True)
-    subprocess.run([linker, '-flavor', 'gnu', '-m', 'elf_x86_64', '-T',
-                    fixtures / 'amd64-session.ld', '-o', bundle / (name + '.elf'), obj], check=True)
 musl = sysroot / 'lib/rustlib/x86_64-unknown-linux-musl/lib/self-contained'
-subprocess.run(['clang', '--target=x86_64-unknown-linux-musl', '-isystem',
-                args.musl_include.resolve(), '-O2', '-fno-pie', '-c',
-                fixtures / 'amd64-session-libc.c', '-o', out / 'libc.o'], check=True)
-subprocess.run([linker, '-flavor', 'gnu', '-m', 'elf_x86_64', '-static',
-                musl / 'crt1.o', musl / 'crti.o', out / 'libc.o', '-L' + str(musl), '-lc',
-                musl / 'crtn.o', '-o', bundle / 'session-libc.elf'], check=True)
+def build_c(source, name, extra=()):
+    obj = out / (name + '.o')
+    subprocess.run(['clang', '--target=x86_64-unknown-linux-musl', '-isystem',
+                    str(args.musl_include.resolve()), *extra, '-O2', '-Wall', '-Wextra',
+                    '-Werror', '-fno-pie', '-c', fixtures / source, '-o', obj], check=True)
+    subprocess.run([linker, '-flavor', 'gnu', '-m', 'elf_x86_64', '-static',
+                    musl / 'crt1.o', musl / 'crti.o', obj, '-L' + str(musl), '-lc',
+                    musl / 'crtn.o', '-o', bundle / (name + '.elf')], check=True)
+
+if args.uring_only:
+    build_c('amd64-session-uring.c', 'session-uring', [
+        '-idirafter', str(args.linux_headers.resolve()),
+        '-idirafter', str(args.linux_asm_headers.resolve())])
+    commands = """mkdir -p native-work
+(cd native-work && ../session-uring.elf)
+./amd64-session --uring-only session-uring.elf
+"""
+    names = ['amd64-session', 'session-uring.elf', 'run-tests.sh']
+else:
+    for name, define in [('session-main', []), ('session-child', ['-DCHILD_IMAGE'])]:
+        obj = out / (name + '.o')
+        subprocess.run(['clang', '--target=x86_64-linux-gnu', *define, '-c',
+                        fixtures / 'amd64-session.S', '-o', obj], check=True)
+        subprocess.run([linker, '-flavor', 'gnu', '-m', 'elf_x86_64', '-T',
+                        fixtures / 'amd64-session.ld', '-o', bundle / (name + '.elf'), obj], check=True)
+    build_c('amd64-session-libc.c', 'session-libc')
+    commands = './amd64-session session-main.elf session-child.elf session-libc.elf\n'
+    names = ['amd64-session', 'session-main.elf', 'session-child.elf', 'session-libc.elf', 'run-tests.sh']
 (bundle / 'run-tests.sh').write_text('''#!/bin/sh
 set -eu
 cd "$(dirname "$0")"
 sha256sum -c SHA256SUMS
-./amd64-session session-main.elf session-child.elf session-libc.elf
-''')
+''' + commands)
 (bundle / 'run-tests.sh').chmod(0o700)
-names = ['amd64-session', 'session-main.elf', 'session-child.elf', 'session-libc.elf', 'run-tests.sh']
 checksums = {name: hashlib.sha256((bundle / name).read_bytes()).hexdigest() for name in names}
 (bundle / 'SHA256SUMS').write_text(''.join(value + '  ' + name + '\n'
                                          for name, value in checksums.items()))
 (out / 'build.json').write_text(json.dumps({'target': 'x86_64-unknown-linux-musl',
     'built_on': host, 'guest_task_profile': 'amd64', 'production_session': True,
     'musl_archive_sha256': hashlib.sha256((musl / 'libc.a').read_bytes()).hexdigest(),
+    'uring_only': args.uring_only,
+    'linux_io_uring_header_sha256': hashlib.sha256((args.linux_headers / 'linux/io_uring.h').read_bytes()).hexdigest() if args.uring_only else None,
     'runtime_commit': subprocess.check_output(['git', '-C', 'runtime', 'rev-parse', 'HEAD'],
         cwd=root, text=True).strip(), 'sha256': checksums}, indent=2) + '\n')
 print(f'Built {bundle}; run inside a bounded service on Linux/amd64 KVM.')

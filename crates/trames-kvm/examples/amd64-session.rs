@@ -12,6 +12,42 @@ fn main() {
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     use trames_session::{MemoryLimits, Runtime, RuntimeOptions};
     let arguments: Vec<_> = std::env::args().skip(1).collect();
+    if arguments.first().map(String::as_str) == Some("--uring-only") {
+        assert_eq!(
+            arguments.len(),
+            2,
+            "usage: amd64-session --uring-only URING.elf"
+        );
+        let image = std::fs::read(&arguments[1])?;
+        let mut runtime = Runtime::<trames_kvm::x86_64::Cpu>::load_with_options(
+            &image,
+            &["/uring-test".into()],
+            &[],
+            trames_vfs::Vfs::default(),
+            RuntimeOptions {
+                memory_limits: MemoryLimits {
+                    per_process: 32 << 20,
+                    total: 128 << 20,
+                },
+                ..Default::default()
+            },
+        )?;
+        runtime.cpu_count = 2;
+        runtime.linux.trace = std::env::var_os("TRAMES_SYSCALL_TRACE").is_some();
+        let mut output = trames_linux_abi::CapturedOutput::default();
+        let exit = runtime.run(&mut output, u64::MAX)?;
+        eprintln!(
+            "uring exit={exit:?}, stdout={:?}, stderr={:?}, syscalls={}",
+            output.stdout.snapshot(),
+            output.stderr.snapshot(),
+            runtime.metrics.syscalls
+        );
+        assert_eq!(exit.code, 0);
+        assert_eq!(output.stdout.snapshot(), b"uring-amd64 ok\n");
+        assert!(output.stderr.snapshot().is_empty());
+        println!("{{\"hardware_executed\":true,\"production_session\":true,\"io_uring\":true,\"registered_resources\":true,\"pipe_wakeup\":true,\"epoll_eventfd\":true,\"timeouts\":true,\"seccomp_native_entry\":true}}");
+        return Ok(());
+    }
     assert!(
         (2..=3).contains(&arguments.len()),
         "usage: amd64-session MAIN.elf CHILD.elf [LIBC.elf]"
