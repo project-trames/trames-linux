@@ -10,6 +10,11 @@ import subprocess
 root = Path(__file__).resolve().parent
 os.chdir(root)
 subprocess.run(['sha256sum', '-c', 'SHA256SUMS'], check=True)
+profile = json.loads((root / 'audio-profile.json').read_text())
+native_command = [str(root / 'audio')]
+if profile['native_loader']:
+    native_command = [str(root / profile['native_loader']), '--library-path',
+                      ':'.join(str(root / p) for p in profile['native_library_path']), *native_command]
 samples = root / 'samples.raw'
 config = root / 'host.conf'
 config.write_text('</usr/share/alsa/alsa.conf>\n'
@@ -23,7 +28,7 @@ results = []
 def command(mode, enabled, cpus=2):
     return [str(root / 'trames'), 'run', *enabled, '--cpus', str(cpus), '--rootfs', str(root / 'rootfs'),
             '--timeout-ms', '10000', '--setenv', 'ALSA_CONFIG_PATH=/test/asound.conf',
-            '--setenv', 'ALSA_PLUGIN_DIR=/usr/lib/x86_64-linux-gnu/alsa-lib',
+            '--setenv', 'ALSA_PLUGIN_DIR=/' + str(Path(profile['plugin']).parent),
             '--', '/test/audio', 'trames', mode]
 def record(case, result, passed, **extra):
     data = dict(case=case, passed=passed, code=result.returncode,
@@ -33,7 +38,9 @@ def record(case, result, passed, **extra):
     print(json.dumps(data), flush=True)
     assert passed, data
 for mode, device, flag in [('playback', 'trames_file', '--audio'), ('capture', 'trames_clock', '--audio-input')]:
-    native = subprocess.run([str(root / 'audio'), device, mode], env=env, capture_output=True, timeout=15)
+    native = subprocess.run([*native_command, device, mode],
+                            env=env | {'ALSA_PLUGIN_DIR': str(root / profile['native_plugin_dir'])},
+                            capture_output=True, timeout=15)
     record(mode + '/native', native, native.returncode == 0 and native.stdout == f'{mode}:960 frames\n'.encode())
     reference = samples.read_bytes() if mode == 'playback' else None
     if reference is not None:

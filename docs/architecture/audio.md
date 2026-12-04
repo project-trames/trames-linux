@@ -103,6 +103,14 @@ it never compiles or installs host packages. Static musl smoke executables alone
 cannot establish that host `libasound.so.2` loading works. The amd64 software
 PCM validation is recorded in [the hardware result](../validation/amd64-alsa-pcm-20261204.md).
 
+Pass `--musl-sysroot` to the amd64 builder to select Alpine guest ALSA/musl
+headers and libraries. The host CLI and host clock PCM remain GNU-linked;
+the native reference runs the same musl client through the bundled musl loader,
+with absolute library paths and its own musl clock plugin. No host musl install
+is required. Use separate output directories for glibc and musl bundles.
+Both PCM comparisons and named-environment lifecycle pass with this setup;
+see [Alpine/musl validation](../validation/amd64-musl-audio-20261204.md).
+
 `runtime/scripts/check-alsa-abi.py` translates the actual Rust FFI declarations
 into C type assertions and compiles them against the installed ALSA headers.
 It also asserts the constants used by the adapter. CI installs `libasound2-dev`

@@ -1,0 +1,23 @@
+[
+  {
+    "case": "disabled-does-not-install",
+    "passed": true
+  },
+  {
+    "case": "missing-and-wrong-isa-assets-rejected",
+    "passed": true
+  },
+  {
+    "case": "output-installs-plugin-and-preserves-capture-permission",
+    "passed": true,
+    "samples_sha256": "fbda3880735221a64bb3503bdfebb3bf8af25a37afb6214a76722ebf0360d1cc"
+  },
+  {
+    "case": "input-only-reuses-installed-plugin-and-custom-config",
+    "passed": true
+  },
+  {
+    "case": "disable-revokes-capability-without-removing-user-files",
+    "passed": true
+  }
+]

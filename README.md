@@ -272,8 +272,9 @@ passes real KVM authorization, capability and process-lifecycle tests. The
 also pass native/KVM sample comparisons with one and four workers.
 [Named-environment audio setup](docs/validation/amd64-managed-audio-20261204.md)
 installs the matching bundled plugin and preserves user configuration across
-output/input permission changes. Physical audio hardware and musl PCM execution
-remain unvalidated. Compute/allocator,
+output/input permission changes. [Alpine/musl audio](docs/validation/amd64-musl-audio-20261204.md)
+also passes the same PCM and named-environment acceptance. Physical audio hardware,
+long-running load and latency remain unvalidated. Compute/allocator,
 Vulkan and video accelerators still fail explicitly in this profile. These headless
 results do not establish desktop or GPU acceptance; those bridges and other guest
 CLI host actions remain integration work. Execution is same-ISA only, with KVM on

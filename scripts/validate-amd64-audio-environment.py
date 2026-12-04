@@ -12,8 +12,13 @@ import tempfile
 root = Path(__file__).resolve().parent
 os.chdir(root)
 subprocess.run(['sha256sum', '-c', 'SHA256SUMS'], check=True)
-plugin = 'usr/lib/x86_64-linux-gnu/alsa-lib/libasound_module_pcm_trames.so'
-source = root / 'guest/amd64/glibc/libasound_module_pcm_trames.so'
+profile = json.loads((root / 'audio-profile.json').read_text())
+plugin = profile['plugin']
+source = root / profile['bundled_plugin']
+native_command = [str(root / 'audio')]
+if profile['native_loader']:
+    native_command = [str(root / profile['native_loader']), '--library-path',
+                      ':'.join(str(root / p) for p in profile['native_library_path']), *native_command]
 samples = root / 'managed-samples.raw'
 config = root / 'managed-host.conf'
 config.write_text('</usr/share/alsa/alsa.conf>\npcm.trames_clock {type trames_clock}\n'
@@ -62,14 +67,15 @@ with tempfile.TemporaryDirectory(prefix='managed-audio-', dir=root) as temporary
         assert b'missing guest audio plugin' in failed.stderr, failed.stderr
         assert not json.loads(run('env', 'inspect', 'missing', '--json').stdout)['running']
         wrong = bytearray(source.read_bytes());wrong[18:20] = (183).to_bytes(2, 'little')
-        bad = temp / 'wrong/amd64/glibc';bad.mkdir(parents=True);(bad / source.name).write_bytes(wrong)
+        bad = temp / 'wrong/amd64' / profile['guest_libc'];bad.mkdir(parents=True);(bad / source.name).write_bytes(wrong)
         failed = run('env', 'start', 'missing', code=2, extra={'TRAMES_GUEST_ASSETS': str(temp / 'wrong')})
         assert b'does not match' in failed.stderr, failed.stderr
         record('missing-and-wrong-isa-assets-rejected')
 
         configure('audio', **{'components.audio': True})
         run('env', 'start', 'audio')
-        native = subprocess.run([str(root / 'audio'), 'trames_file', 'playback'], env=base_env,
+        native = subprocess.run([*native_command, 'trames_file', 'playback'],
+                                env=base_env | {'ALSA_PLUGIN_DIR': str(root / profile['native_plugin_dir'])},
                                 capture_output=True, timeout=15, check=True)
         reference = samples.read_bytes();assert len(reference) == 3840;samples.unlink()
         result = execute('audio', '/test/audio', 'trames', 'playback')

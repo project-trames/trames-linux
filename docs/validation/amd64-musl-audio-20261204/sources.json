@@ -1,0 +1,7 @@
+{
+  "scripts/build-amd64-audio-tests.py": "cf12862a83a4d331e63f8d2ac005e0e3c7534456adb8bb6972625effdd174626",
+  "scripts/validate-amd64-audio.py": "fb0821b18077a5ca381f424f05eca4d831afec0cb4f36dcca2501425d88358bc",
+  "scripts/validate-amd64-audio-environment.py": "bf4d90d607cab218a9a96106a206e0d39b4eec7421108a19b62739364edfe2af",
+  "tests/fixtures/audio.c": "e1d5235b5c3de0a73c29ce98de4da95b47d22ca53b43568e16f0f5cd439a894d",
+  "tests/fixtures/read-file.c": "e9006e8d8922add201d944ffa768fb9a3cd43a5d39d3354a4ac1dba7d7449369"
+}
