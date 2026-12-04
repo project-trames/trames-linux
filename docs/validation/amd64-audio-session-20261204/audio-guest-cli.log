@@ -1,0 +1,6 @@
+info: component rust-std for target aarch64-unknown-linux-musl is up to date
+    Finished `release` profile [optimized] target(s) in 0.03s
+Built static guest CLI: /Users/main/dev/trames/target/amd64-research/linux/runtime/target/guest-cli/trames
+info: component rust-std for target x86_64-unknown-linux-musl is up to date
+    Finished `release` profile [optimized] target(s) in 0.02s
+Built static guest CLI: /Users/main/dev/trames/target/amd64-research/linux/runtime/target/guest-cli/amd64/trames

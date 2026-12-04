@@ -1,0 +1,25 @@
+   Compiling trames-accel v1.3.0 (/Users/main/dev/trames/target/amd64-research/runtime/crates/trames-accel)
+    Finished `test` profile [unoptimized] target(s) in 0.61s
+     Running unittests src/lib.rs (../cli-distro-check/debug/build/trames-accel/5fdd363c56656043/out/trames_accel-5fdd363c56656043)
+
+running 17 tests
+test native::tests::cached_stub_tokens_follow_live_backing_aliases_and_eof_checks ... ok
+test native::tests::early_stops_and_precise_fault_leave_destination_untouched ... ok
+test native::tests::copy_overlap_cow_and_tagged_return_are_preserved ... ok
+test native::amd64_entry_tests::architecture_cache_hits_never_authorize_the_other_instruction_layout ... ok
+test native::tests::device_transport_defers_without_effects_and_rechecks_code_before_authorization ... ok
+test native::tests::folded_validation_keeps_former_page_and_256_byte_aliases ... ok
+test native::tests::cached_stubs_recheck_pages_across_fork_remap_protection_and_cross_page_mutation ... ok
+test native::amd64_entry_tests::amd64_media_stub_checks_unaligned_cross_page_bytes_and_live_permissions ... ok
+test native::tests::rejection_and_invalid_large_ranges_have_no_memory_effects ... ok
+test native::raw_reads::tests::word_boundaries_and_early_nul_match_the_original_catalog_algorithms ... ok
+test native::tests::timing_is_optional_without_changing_counts_or_memory ... ok
+test native::tests::zero_length_fill_does_not_access_an_unmapped_destination ... ok
+test native::tests::searches_stop_at_reached_pages_preserve_tags_and_fault_at_reached_unmapped_pages ... ok
+test native::tests::all_pure_entries_match_coordinator_on_parallel_views ... ok
+test native::tests::huge_compare_search_bounds_stop_early_and_complete_past_old_ceiling ... ok
+test native::tests::bulk_ceiling_copy_move_fill_search_and_first_invalid_page ... ok
+test native::tests::multi_megabyte_copy_retires_one_native_entry_and_reverse_overflow_is_a_fault ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 28 filtered out; finished in 0.05s
+

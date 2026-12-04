@@ -266,10 +266,12 @@ Extended attributes also pass original Python/coreutils metadata copies; see
 shared transfer waits with 1/2/4-worker hardware coverage; see
 [pipe transfer acceptance](docs/validation/amd64-splice-20261204.md).
 
-Native accelerator trampolines (compute/allocator, Vulkan, audio and video) still
-fail explicitly in the amd64 profile. These headless application results do not
-establish desktop, GPU or media acceptance; those bridges and other guest CLI
-host actions remain integration work. Execution is same-ISA only, with KVM on
+The amd64 [Session audio bridge](docs/validation/amd64-audio-session-20261204.md)
+now passes real KVM authorization, capability and process-lifecycle tests. ALSA
+plugin packaging and actual PCM playback/capture remain unvalidated. Compute/allocator,
+Vulkan and video accelerators still fail explicitly in this profile. These headless
+results do not establish desktop or GPU acceptance; those bridges and other guest
+CLI host actions remain integration work. Execution is same-ISA only, with KVM on
 Linux/amd64; there is no amd64 interpreter. Windows/WHP is a future host port.
 
 The native amd64 `probe` now accepts `auto` or `out`, validates canonical memory,

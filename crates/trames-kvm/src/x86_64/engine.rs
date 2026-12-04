@@ -522,7 +522,11 @@ impl Executor {
                 // owned by Runtime before effects; ordinary UD2 remains #UD.
                 if state.trap == 6
                     && media.accepts(&state.regs)
-                    && memory.fetch_u32(state.regs.rip) == Ok(trames_x86_64::native::INSTRUCTION)
+                    && trames_x86_64::native::matches_bytes(
+                        state.regs.rip,
+                        &trames_x86_64::native::INSTRUCTION.to_le_bytes(),
+                        |at| memory.fetch_u32(at),
+                    )
                 {
                     (
                         state.trap,

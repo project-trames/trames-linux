@@ -1,0 +1,20 @@
+    Blocking waiting for file lock on build directory
+   Compiling trames-x86_64 v1.3.0 (/Users/main/dev/trames/target/amd64-research/runtime/crates/trames-x86_64)
+    Finished `test` profile [unoptimized] target(s) in 1m 04s
+     Running unittests src/lib.rs (../cli-distro-check/debug/build/trames-x86_64/07467910b4b26dfa/out/trames_x86_64-07467910b4b26dfa)
+
+running 5 tests
+test native::tests::selectors_are_exact_and_enabled_per_media_module ... ok
+test native::tests::wire_bytes_and_return_follow_sysv_registers_without_syscall_decode ... ok
+test paging::tests::allocation_failure_rolls_back_new_links_and_invalid_addresses_never_reach_the_allocator ... ok
+test paging::tests::sparse_four_level_user_and_supervisor_mappings_have_independent_leaf_permissions ... ok
+test paging::tests::detached_tables_stay_alive_until_the_transport_acknowledges_a_real_tlb_flush ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests trames_x86_64
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

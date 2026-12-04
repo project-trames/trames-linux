@@ -1,0 +1,23 @@
+Running as unit: trames-amd64-audio-cpu-20261204.service
+kvm-tests: OK
+run-tests.sh: OK
+
+running 4 tests
+test x86_64::cpu::tests::cpu_trait_uses_canonical_memory_cow_and_permissions ... ok
+test x86_64::cpu::tests::media_entry_is_opt_in_task_local_and_returns_through_hardware_ret ... ok
+test x86_64::cpu::tests::media_entry_rejects_unknown_functions_and_changed_marker ... ok
+test x86_64::cpu::tests::public_cpu_interrupts_uncooperative_code_and_retires_handles ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 25 filtered out; finished in 0.13s
+
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 186ms
+CPU time consumed: 120ms
+Memory peak: 1.7M (swap: 0B)
+running
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6525         196          84        1417        1248
+Swap:           7771         723        7048
+some avg10=0.00 avg60=0.00 avg300=0.00 total=5505900
+full avg10=0.00 avg60=0.00 avg300=0.00 total=4917809

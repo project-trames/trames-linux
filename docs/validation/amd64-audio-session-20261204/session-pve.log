@@ -1,0 +1,17 @@
+Running as unit: trames-amd64-audio-20261204.service
+amd64-session: OK
+session-audio.elf: OK
+run-tests.sh: OK
+{"hardware_executed":true,"production_session":true,"audio_bridge":"audio","host_stream_opened":false}
+audio exit=Exit { code: 0, instructions: 26 }, stdout=[97, 117, 100, 105, 111, 45, 97, 109, 100, 54, 52, 32, 111, 107, 10], stderr=[], syscalls=51
+{"hardware_executed":true,"production_session":true,"audio_bridge":"audio","host_stream_opened":false}
+audio exit=Exit { code: 0, instructions: 26 }, stdout=[97, 117, 100, 105, 111, 45, 97, 109, 100, 54, 52, 32, 111, 107, 10], stderr=[], syscalls=52
+{"hardware_executed":true,"production_session":true,"audio_bridge":"audio","host_stream_opened":false}
+audio exit=Exit { code: 0, instructions: 26 }, stdout=[97, 117, 100, 105, 111, 45, 97, 109, 100, 54, 52, 32, 111, 107, 10], stderr=[], syscalls=52
+{"hardware_executed":true,"production_session":true,"audio_bridge":"audio-disabled","host_stream_opened":false}
+audio-disabled exit=Exit { code: 0, instructions: 0 }, stdout=[97, 117, 100, 105, 111, 45, 100, 105, 115, 97, 98, 108, 101, 100, 45, 97, 109, 100, 54, 52, 32, 111, 107, 10], stderr=[], syscalls=8
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 555ms
+CPU time consumed: 518ms
+Memory peak: 6M (swap: 0B)
