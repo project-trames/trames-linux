@@ -31,14 +31,18 @@ print('Application records:', work, flush=True)
 
 def run(label, *arguments, timeout=30):
     command = [str(options.trames.resolve()), *map(str, arguments)]
-    try:
-        result = subprocess.run(command, env=env, stdin=subprocess.DEVNULL,
-                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout)
-        stdout, stderr, code = result.stdout, result.stderr, result.returncode
-    except subprocess.TimeoutExpired as error:
-        stdout, stderr, code = error.stdout or b'', error.stderr or b'', 'timeout'
-    (work / (label + '.stdout')).write_bytes(stdout)
-    (work / (label + '.stderr')).write_bytes(stderr)
+    stdout_path = work / (label + '.stdout')
+    stderr_path = work / (label + '.stderr')
+    # Keep partial output available while apt is running and if the outer service
+    # deadline terminates the driver; process timeouts still stop the environment.
+    with stdout_path.open('wb') as stdout_file, stderr_path.open('wb') as stderr_file:
+        try:
+            result = subprocess.run(command, env=env, stdin=subprocess.DEVNULL,
+                                    stdout=stdout_file, stderr=stderr_file, timeout=timeout)
+            code = result.returncode
+        except subprocess.TimeoutExpired:
+            code = 'timeout'
+    stdout, stderr = stdout_path.read_bytes(), stderr_path.read_bytes()
     rows.append({'case': label, 'argv': list(map(str, arguments)), 'exit': code})
     print(label, 'exit=', code, flush=True)
     assert code == 0, (label, stdout[-4096:].decode(errors='replace'), stderr[-4096:].decode(errors='replace'))

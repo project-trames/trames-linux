@@ -59,3 +59,27 @@ Python/Node 工作负载；每次保存 argv/退出码/stdout/stderr，finally �
 fixture 覆盖线程、子进程、文件、mmap/SQLite 或异步 I/O、loopback TCP。
 当前 DNS/错误队列已验证；在线包索引、实际安装与这些应用 fixture 另记后续结果，
 不能从本页的通过结果推断它们已经通过。
+
+后续常规 CLI 的 apt update 不再报 DNS 错误，输出开始获取 trixie InRelease
+（140 kB），但在 300 秒内未结束。记录为 **timeout**，并非通过；stop/inspect
+都成功，service 5min 1.836s、CPU 5min 1.332s、peak 63.8M、swap 0B，宿主 running、
+available 1222 MiB、PSI 平均值 0。尚未证明索引下载/签名校验完成，未启动软件包
+安装。驱动后续改为直接写 stdout/stderr 文件，保留运行中与外层超时的部分输出；
+仅调整观察方式不重复已通过的整套验收。
+
+进一步诊断均只运行私有 store 中的 apt，未安装宿主工具：首次 40 秒保存 1681
+条 syscall 的有限样本/尾部/计数，helper 已读出 65536+65536+9348 字节，随后
+utimensat/lchown/chmod 等完成，但未结束。诊断驱动按期限杀掉自己的进程；外层
+服务退出 0 只表示记录成功，guest exit=-9/timeout=true，**不是验收通过**。
+
+后续各 25 秒采样同一测试进程的 /proc 线程状态，第三次短暂停止自己创建的 CPU
+线程读取寄存器后立即恢复。本机 ELF 符号表定位样本，未附加其他服务。第二次
+3.00→23.33 秒，trames-cpu-0 的 user ticks 220→1937、system ticks 28→330，
+guest ticks 3→37；主线程停在 epoll，disk 线程主要停在 futex。第三次 5 个 PC
+样本落在 page-table 枚举/BTree 查找、FP 状态清零及 Session snapshot 等位置。
+这些采样支持宿主准备/上下文处理占主导，但样本少，尚不能证明唯一根因。
+
+下一项：验证 amd64 大程序、多 mm 切换时 shadow mapping 清理/重建与 2 ms 时间片
+的关系，排除准备工作反复耗尽量子造成无进展。保持已有显式 deadline、外部 kick
+和跨短 syscall 复用预算契约；不以无限延长 apt 超时替代修复。当前没有修改 CPU
+调度实现，apt/Python/Node 整体验收仍未完成。
