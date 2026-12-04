@@ -60,3 +60,8 @@ required-features = ["guest-amd64"]
 name = "amd64-runtime"
 path = "examples/amd64-runtime.rs"
 required-features = ["guest-amd64"]
+
+[[example]]
+name = "amd64-legacy-syscalls"
+path = "examples/amd64-legacy-syscalls.rs"
+required-features = ["guest-amd64"]
