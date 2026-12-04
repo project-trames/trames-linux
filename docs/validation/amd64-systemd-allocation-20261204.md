@@ -60,3 +60,5 @@ connected；此时主驱动已完成服务验证并进入关闭/恢复流程，�
 
 CLI SHA-256：`e555f12a4d2a106d9513c9e3dc2fc6260cedfada9887f901b901c5035a37b846`。
 [构建、硬件对照、完整服务生命周期与宿主健康记录](amd64-systemd-allocation-20261204/)。
+
+后续 mknod/mknodat 接通后，[正常配置 running、零失败单元和完整生命周期验收](amd64-systemd-running-20261204.md)已通过。

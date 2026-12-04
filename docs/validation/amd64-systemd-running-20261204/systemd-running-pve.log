@@ -1,0 +1,23 @@
+ebaa3f8f7690856547eaa5d617972aac50ffb68fc59859384da1250c0143104d  /var/tmp/trames-amd64-apps-20261204/trames-nodes
+3a038bc48eee0c7909273ad67c30eefe765c65e756e8909f14346eced7c57dda  /var/tmp/trames-amd64-apps-20261204/amd64-systemd-service.sh
+b07a41c8b626b9a94697f4923e1afdaf53edb55f43083fbf3f42ec61dd55c591  /var/tmp/trames-amd64-apps-20261204/validate-amd64-apps.py
+Running as unit: trames-amd64-systemd-running-20261204.service
+Application records: /var/tmp/trames-amd64-apps-20261204/systemd-running/systemd-4n9n13w9
+before exit= 0
+memory exit= 0
+systemd-mode exit= 0
+start exit= 0
+systemd-service exit= 0
+systemd-stop exit= 0
+systemd-stopped exit= 0
+shell-mode exit= 0
+verification-start exit= 0
+graceful-stop-marker exit= 0
+systemd-logs exit= 0
+stop exit= 0
+stopped exit= 0
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 3min 20.720s
+CPU time consumed: 3min 19.832s
+Memory peak: 182.6M (swap: 0B)

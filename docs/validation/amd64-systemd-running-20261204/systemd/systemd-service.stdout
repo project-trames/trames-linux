@@ -1,0 +1,10 @@
+SYSTEM_STATE:running
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+SYSTEMD_STAGE:daemon-reload
+SYSTEMD_STAGE:start
+SYSTEMD_STAGE:restart
+SYSTEMD_STAGE:stop
+SYSTEMD_STAGE:start
+systemd-service-amd64 ok

@@ -8,9 +8,11 @@ while ! test -S /run/systemd/private; do
     sleep .5
 done
 test "$(cat /proc/1/comm)" = systemd
-state=$(systemctl is-system-running --wait) || test "$state" = degraded
+state=$(systemctl is-system-running --wait)
+test "$state" = running
 printf 'SYSTEM_STATE:%s\n' "$state"
 systemctl --failed --no-pager
+test -z "$(systemctl list-units --state=failed --no-legend --plain --no-pager)"
 mkdir -p /root/trames-amd64-systemd-validation
 rm -f /root/trames-amd64-systemd-validation/started /root/trames-amd64-systemd-validation/stopped
 cat > /run/systemd/system/trames-amd64-validation.service <<'UNIT'

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "trames-nodes",
+    "-e",
+    "native",
+    "exec",
+    "--",
+    "/usr/bin/test",
+    "!",
+    "-e",
+    "/etc/systemd/system.conf.d/99-trames-amd64-debug.conf"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}
