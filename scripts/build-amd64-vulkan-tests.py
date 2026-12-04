@@ -142,6 +142,7 @@ if args.wsi_sysroot:
         copy(wsi_libs / name, bundle / 'host/lib' / name)
     shutil.copytree(wsi / 'usr/share/X11/xkb', bundle / 'host/xkb', dirs_exist_ok=True)
     copy(root / 'scripts/validate-amd64-wsi.py', bundle / 'validate-amd64-wsi.py')
+    copy(root / 'scripts/validate-amd64-weston.py', bundle / 'validate-amd64-weston.py')
     copy(vulkan / 'libvulkan_lvp.so', bundle / 'host/libvulkan_lvp.so')
 copy(root / 'runtime/LICENSE', bundle / 'GPL-3.0.txt')
 env = os.environ.copy()

@@ -1,0 +1,6 @@
+{
+  "guest_libc": "glibc",
+  "native_libc": "glibc",
+  "bundled_icd": "guest/amd64/glibc/libtrames_vulkan_icd.so",
+  "reference": "same original C source; native GNU driver, selected guest libc/loader/ICD"
+}

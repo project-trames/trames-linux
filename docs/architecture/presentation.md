@@ -27,8 +27,13 @@ cross-build inputs and the private-driver procedure. [musl guest compute](../val
 is also validated against the GNU native reference. amd64
 [X11 window acceptance](../validation/amd64-wsi-20261204.md) covers glibc/musl,
 native/KVM pixels, two swapchain lifecycles and host-close cancellation using
-explicit Mesa software Vulkan. Intel hardware presentation requires DRI3, which
-the private Xvfb server does not provide; physical GPU window acceptance remains open.
+explicit Mesa software Vulkan. [Intel hardware presentation](../validation/amd64-weston-intel-20261204.md)
+also passes for both libcs with private GL Weston/Xwayland and a Mesa 26.1.6 ICD.
+This exercises actual GPU rendering and X11 window pixels on a virtual output,
+not a physical monitor or complete guest desktop. Xvfb lacks the DRI3 support
+needed for this path. Mesa 25.0.7 has a native zero-timeout acquire failure
+reproduced outside KVM; the validator requires an explicit checksum-verified ICD
+and does not hide driver errors or silently switch to software rendering.
 
 amd64 named environments support explicit `components.vulkan=true`; their default
 `auto` remains disabled until host/SDK availability negotiation is implemented.

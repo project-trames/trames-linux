@@ -1,0 +1,16 @@
+● trames-amd64-weston-glibc-20261204.service       loaded failed failed [systemd-run] /usr/bin/unshare --mount --propagation private /usr/bin/python3 /var/tmp/trames-amd64-wsi-glibc-20261204/validate-amd64-weston.py --weston-sysroot /var/tmp/trames-amd64-weston-sysroot-20261204
+● trames-amd64-weston-native-20261204.service      loaded failed failed [systemd-run] /usr/bin/unshare --mount --propagation private /usr/bin/python3 /var/tmp/trames-amd64-wsi-glibc-20261204/weston-native-probe.py
+● trames-amd64-weston-native-poll-20261204.service loaded failed failed [systemd-run] /usr/bin/unshare --mount --propagation private /usr/bin/python3 /var/tmp/trames-amd64-wsi-glibc-20261204/weston-native-poll.py
+● trames-amd64-weston-native2-20261204.service     loaded failed failed [systemd-run] /usr/bin/unshare --mount --propagation private /usr/bin/python3 /var/tmp/trames-amd64-wsi-glibc-20261204/weston-native-probe.py
+● trames-amd64-weston-native3-20261204.service     loaded failed failed [systemd-run] /usr/bin/unshare --mount --propagation private /usr/bin/python3 /var/tmp/trames-amd64-wsi-glibc-20261204/weston-native-probe.py
+● trames-amd64-weston-native4-20261204.service     loaded failed failed [systemd-run] /usr/bin/unshare --mount --propagation private /usr/bin/python3 /var/tmp/trames-amd64-wsi-glibc-20261204/weston-native-probe.py
+● trames-amd64-weston-native5-20261204.service     loaded failed failed [systemd-run] /usr/bin/unshare --mount --propagation private /usr/bin/python3 /var/tmp/trames-amd64-wsi-glibc-20261204/weston-native-probe.py
+● trames-amd64-weston-native6-20261204.service     loaded failed failed [systemd-run] /usr/bin/unshare --mount --propagation private /usr/bin/python3 /var/tmp/trames-amd64-wsi-glibc-20261204/weston-native-probe.py
+● trames-amd64-weston-trace-20261204.service       loaded failed failed [systemd-run] /usr/bin/unshare --mount --propagation private /usr/bin/python3 /var/tmp/trames-amd64-wsi-glibc-20261204/validate-amd64-weston.py --weston-sysroot /var/tmp/trames-amd64-weston-sysroot-20261204
+Result=exit-code
+ActiveState=failed
+SubState=failed
+
+Result=exit-code
+ActiveState=failed
+SubState=failed

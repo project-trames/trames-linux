@@ -1,0 +1,6 @@
+{
+  "sha256": "f2e9fcff21b6938c395ac8c321e8670ef5eea94c05d794a48c8830686005e597",
+  "source_sha256": "0fd1a54ab9688ca07a731862326398a552e339036e35c2566e9dadbc18627a06",
+  "built_on": "aarch64-apple-darwin",
+  "target": "x86_64-linux-gnu"
+}

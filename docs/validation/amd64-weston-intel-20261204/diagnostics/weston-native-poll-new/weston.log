@@ -1,0 +1,75 @@
+Date: 2026-12-04 UTC
+[11:07:47.420] weston 14.0.2
+               https://wayland.freedesktop.org
+               Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+               Build: 14.0.2
+[11:07:47.420] Command line: /usr/bin/weston --backend=headless --renderer=gl --width=640 --height=480 --shell=desktop-shell.so --xwayland --no-config --idle-time=0 --socket=trames-weston
+[11:07:47.420] OS: Linux, 6.14.8-2-pve, #1 SMP PREEMPT_DYNAMIC PMX 6.14.8-2 (2025-07-22T10:04Z), x86_64
+[11:07:47.420] Flight recorder: enabled
+[11:07:47.420] Starting with no config file.
+[11:07:47.421] Output repaint window is 7 ms maximum.
+[11:07:47.421] Loading module '/opt/sdk/usr/lib/x86_64-linux-gnu/libweston-14/headless-backend.so'
+[11:07:47.432] Loading module '/opt/sdk/usr/lib/x86_64-linux-gnu/libweston-14/gl-renderer.so'
+[11:07:47.488] Using rendering device: /dev/dri/renderD128
+[11:07:47.491] EGL version: 1.5
+[11:07:47.491] EGL vendor: Mesa Project
+[11:07:47.491] EGL client APIs: OpenGL OpenGL_ES
+[11:07:47.492] EGL features:
+               EGL Wayland extension: yes
+               context priority: yes
+               buffer age: no
+               partial update: yes
+               swap buffers with damage: no
+               configless context: yes
+               surfaceless context: yes
+               dmabuf support: modifiers
+[11:07:47.499] GL version: OpenGL ES 3.2 Mesa 25.0.7-2
+[11:07:47.499] GLSL version: OpenGL ES GLSL ES 3.20
+[11:07:47.499] GL vendor: Intel
+[11:07:47.499] GL renderer: Mesa Intel(R) UHD Graphics 600 (GLK 2)
+[11:07:47.533] GL ES 3.2 - renderer features:
+               read-back format: ARGB8888
+               glReadPixels supports y-flip: yes
+               glReadPixels supports PBO: yes
+               wl_shm 10 bpc formats: yes
+               wl_shm 16 bpc formats: yes
+               wl_shm half-float formats: yes
+               internal R and RG formats: yes
+               OES_EGL_image_external: yes
+[11:07:47.533] Using GL renderer
+[11:07:47.533] Registered plugin API 'weston_windowed_output_api_headless_v2' of size 16
+[11:07:47.533] Color manager: no-op
+                 protocol support: no
+[11:07:47.533] Output 'headless' attempts EOTF mode SDR and colorimetry mode default.
+[11:07:47.533] Output 'headless' using color profile: stock sRGB color profile
+[11:07:47.535] Output 'headless' enabled with head(s) headless
+[11:07:47.535] Compositor capabilities:
+               arbitrary surface rotation: yes
+               screen capture uses y-flip: yes
+               cursor planes: no
+               arbitrary resolutions: no
+               view mask clipping: yes
+               explicit sync: yes
+               color operations: yes
+               presentation clock: CLOCK_MONOTONIC_RAW, id 4
+               presentation clock resolution: 0.000000001 s
+[11:07:47.535] Loading module '/opt/sdk/usr/lib/x86_64-linux-gnu/weston/desktop-shell.so'
+[11:07:47.535] Loading module '/opt/sdk/usr/lib/x86_64-linux-gnu/libweston-14/xwayland.so'
+[11:07:47.537] Registered plugin API 'weston_xwayland_v3' of size 32
+[11:07:47.537] Registered plugin API 'weston_xwayland_surface_v2' of size 24
+[11:07:47.537] xserver listening on display :0
+[11:07:47.537] launching '/usr/libexec/weston-keyboard'
+[11:07:47.540] launching '/usr/libexec/weston-desktop-shell'
+could not load cursor 'dnd-move'
+could not load cursor 'dnd-move'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+could not load cursor 'dnd-none'
+[11:07:47.575] launching '/usr/bin/Xwayland'
+[11:07:48.089] xfixes version: 6.0
+[11:07:48.105] created wm, root 1000
+[11:07:48.478] caught signal 15
+(EE)[11:07:48.478] xserver exited, will restart on demand
+ failed to read Wayland events: Broken pipe
+[11:07:48.479] BUG: finalizing a layer with views still on it.

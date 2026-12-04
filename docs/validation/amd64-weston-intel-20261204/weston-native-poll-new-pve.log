@@ -1,0 +1,7 @@
+Running as unit: trames-amd64-weston-native-poll-new-20261204.service; invocation ID: e79fe911901e4f12b86a28cea0ff5c24
+Intel native WSI passed
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 1.386s
+CPU time consumed: 1.219s
+Memory peak: 120.9M (swap: 0B)

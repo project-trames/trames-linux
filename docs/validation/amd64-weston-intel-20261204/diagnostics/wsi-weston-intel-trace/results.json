@@ -1,0 +1,20 @@
+[
+  {
+    "case": "intel-compositor-started",
+    "passed": true,
+    "guest_libc": "glibc",
+    "driver": "intel",
+    "display": "weston-gl-xwayland"
+  },
+  {
+    "case": "native",
+    "passed": true,
+    "guest_libc": "glibc",
+    "driver": "intel",
+    "display": "weston-gl-xwayland",
+    "frames": 16,
+    "physical_gpu_qualified": true,
+    "pixels_sha256": "e8f77b57402e001c6229330e4e52adb48b0661081838ee00ad5d13b1522c0662",
+    "host_close": false
+  }
+]
