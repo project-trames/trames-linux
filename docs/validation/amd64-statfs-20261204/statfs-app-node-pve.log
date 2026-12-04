@@ -1,0 +1,39 @@
+Running as unit: trames-amd64-app-node-20261204-001.service
+Application records: /var/tmp/trames-amd64-apps-20261204/statfs-apps/node-6ok1a443
+before exit= 0
+memory exit= 0
+start exit= 0
+node-workload exit= 2
+stop exit= 2
+Traceback (most recent call last):
+  File "/var/tmp/trames-amd64-apps-20261204/validate-amd64-apps.py", line 85, in <module>
+    assert run('node-workload', *prefix, '/usr/bin/node', '-e',
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               (options.fixtures / 'amd64-node.js').read_text(), timeout=90) == b'node-amd64 ok\n'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trames-amd64-apps-20261204/validate-amd64-apps.py", line 48, in run
+    assert code == 0, (label, stdout[-4096:].decode(errors='replace'), stderr[-4096:].decode(errors='replace'))
+           ^^^^^^^^^
+AssertionError: ('node-workload', '', 'trames: exec connection closed before exit status\n')
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/tmp/trames-amd64-apps-20261204/validate-amd64-apps.py", line 90, in <module>
+    run('stop', 'env', 'stop', 'native')
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trames-amd64-apps-20261204/validate-amd64-apps.py", line 48, in run
+    assert code == 0, (label, stdout[-4096:].decode(errors='replace'), stderr[-4096:].decode(errors='replace'))
+           ^^^^^^^^^
+AssertionError: ('stop', '', 'trames: environment stop failed; inspect env logs\n')
+Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+Service runtime: 23.739s
+CPU time consumed: 23.524s
+Memory peak: 102.6M (swap: 0B)
+running
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6553         344          84        1241        1221
+Swap:           7771         722        7049
+some avg10=0.00 avg60=0.00 avg300=0.00 total=5281648
+full avg10=0.00 avg60=0.00 avg300=0.00 total=4697631

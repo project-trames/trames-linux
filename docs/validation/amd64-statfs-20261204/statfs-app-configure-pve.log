@@ -1,0 +1,24 @@
+Running as unit: trames-amd64-app-configure-20261204-001.service
+Application records: /var/tmp/trames-amd64-apps-20261204/statfs-apps/configure-6zsgqw9d
+before exit= 0
+memory exit= 0
+start exit= 0
+dpkg-configure exit= 0
+dpkg-audit exit= 0
+package-status exit= 0
+packages exit= 0
+python-version exit= 0
+node-version exit= 0
+stop exit= 0
+stopped exit= 0
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 31.619s
+CPU time consumed: 31.178s
+Memory peak: 114.9M (swap: 0B)
+running
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6584         319          84        1235        1190
+Swap:           7771         722        7049
+some avg10=0.00 avg60=0.00 avg300=0.00 total=5281644
+full avg10=0.00 avg60=0.00 avg300=0.00 total=4697627

@@ -1,0 +1,154 @@
+[
+  {
+    "case": "before",
+    "argv": [
+      "env",
+      "inspect",
+      "native"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "memory",
+    "argv": [
+      "-e",
+      "native",
+      "config",
+      "set",
+      "resources.memory",
+      "512MiB"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "start",
+    "argv": [
+      "env",
+      "start",
+      "native"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "dpkg-configure",
+    "argv": [
+      "-e",
+      "native",
+      "exec",
+      "--setenv",
+      "DEBIAN_FRONTEND=noninteractive",
+      "--setenv",
+      "LC_ALL=C",
+      "--",
+      "/usr/bin/dpkg",
+      "--configure",
+      "-a"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "dpkg-audit",
+    "argv": [
+      "-e",
+      "native",
+      "exec",
+      "--setenv",
+      "DEBIAN_FRONTEND=noninteractive",
+      "--setenv",
+      "LC_ALL=C",
+      "--",
+      "/usr/bin/dpkg",
+      "--audit"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "package-status",
+    "argv": [
+      "-e",
+      "native",
+      "exec",
+      "--setenv",
+      "DEBIAN_FRONTEND=noninteractive",
+      "--setenv",
+      "LC_ALL=C",
+      "--",
+      "/usr/bin/dpkg-query",
+      "-W",
+      "-f=${db:Status-Status}\n",
+      "python3",
+      "nodejs"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "packages",
+    "argv": [
+      "-e",
+      "native",
+      "exec",
+      "--setenv",
+      "DEBIAN_FRONTEND=noninteractive",
+      "--setenv",
+      "LC_ALL=C",
+      "--",
+      "/usr/bin/dpkg-query",
+      "-W",
+      "-f=${Package} ${Version} ${Architecture}\n",
+      "python3",
+      "python3-minimal",
+      "nodejs"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "python-version",
+    "argv": [
+      "-e",
+      "native",
+      "exec",
+      "--setenv",
+      "DEBIAN_FRONTEND=noninteractive",
+      "--setenv",
+      "LC_ALL=C",
+      "--",
+      "/usr/bin/python3",
+      "--version"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "node-version",
+    "argv": [
+      "-e",
+      "native",
+      "exec",
+      "--setenv",
+      "DEBIAN_FRONTEND=noninteractive",
+      "--setenv",
+      "LC_ALL=C",
+      "--",
+      "/usr/bin/node",
+      "--version"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "stop",
+    "argv": [
+      "env",
+      "stop",
+      "native"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "stopped",
+    "argv": [
+      "env",
+      "inspect",
+      "native"
+    ],
+    "exit": 0
+  }
+]

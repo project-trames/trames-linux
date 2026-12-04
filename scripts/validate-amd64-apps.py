@@ -13,14 +13,14 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--trames', type=Path, required=True)
 parser.add_argument('--registry', type=Path, required=True)
 parser.add_argument('--out', type=Path, required=True)
-parser.add_argument('--step', choices=['dns', 'update', 'install', 'workloads'], required=True)
+parser.add_argument('--step', choices=['dns', 'update', 'install', 'configure', 'workloads', 'python', 'node'], required=True)
 parser.add_argument('--apt-timeout', type=float, default=300, help='seconds allowed for apt on the test host')
 parser.add_argument('--fixtures', type=Path, help='directory containing amd64-python.py and amd64-node.js')
 options = parser.parse_args()
 if options.apt_timeout <= 0:
     parser.error('--apt-timeout must be positive')
-if options.step == 'workloads' and not options.fixtures:
-    parser.error('--step workloads requires --fixtures')
+if options.step in ('workloads', 'python', 'node') and not options.fixtures:
+    parser.error('application workloads require --fixtures')
 options.out.mkdir(parents=True, exist_ok=True)
 work = Path(tempfile.mkdtemp(prefix=options.step + '-', dir=options.out))
 env = dict(os.environ, TRAMES_HOME=str(options.registry.resolve()))
@@ -63,19 +63,27 @@ try:
     elif options.step == 'update':
         run('apt-update', *prefix, '/usr/bin/apt-get', '--error-on=any',
             '-o', 'Acquire::Retries=0', '-o', 'Acquire::http::Timeout=15', 'update', timeout=options.apt_timeout)
-    elif options.step == 'install':
-        run('apt-install', *prefix, '/usr/bin/apt-get', '-y', '--no-install-recommends', '--no-remove',
-            '-o', 'Dpkg::Use-Pty=0', '-o', 'Acquire::Retries=0', '-o', 'Acquire::http::Timeout=15',
-            'install', 'python3', 'nodejs', timeout=options.apt_timeout)
+    elif options.step in ('install', 'configure'):
+        if options.step == 'install':
+            run('apt-install', *prefix, '/usr/bin/apt-get', '-y', '--no-install-recommends', '--no-remove',
+                '-o', 'Dpkg::Use-Pty=0', '-o', 'Acquire::Retries=0', '-o', 'Acquire::http::Timeout=15',
+                'install', 'python3', 'nodejs', timeout=options.apt_timeout)
+        else:
+            run('dpkg-configure', *prefix, '/usr/bin/dpkg', '--configure', '-a', timeout=options.apt_timeout)
+        assert not run('dpkg-audit', *prefix, '/usr/bin/dpkg', '--audit', timeout=60).strip()
+        assert run('package-status', *prefix, '/usr/bin/dpkg-query', '-W', '-f=${db:Status-Status}\n',
+                   'python3', 'nodejs') == b'installed\ninstalled\n'
         run('packages', *prefix, '/usr/bin/dpkg-query', '-W', '-f=${Package} ${Version} ${Architecture}\n',
             'python3', 'python3-minimal', 'nodejs')
         run('python-version', *prefix, '/usr/bin/python3', '--version')
         run('node-version', *prefix, '/usr/bin/node', '--version')
     else:
-        assert run('python-workload', *prefix, '/usr/bin/python3', '-c',
-                   (options.fixtures / 'amd64-python.py').read_text(), timeout=90) == b'python-amd64 ok\n'
-        assert run('node-workload', *prefix, '/usr/bin/node', '-e',
-                   (options.fixtures / 'amd64-node.js').read_text(), timeout=90) == b'node-amd64 ok\n'
+        if options.step in ('workloads', 'python'):
+            assert run('python-workload', *prefix, '/usr/bin/python3', '-c',
+                       (options.fixtures / 'amd64-python.py').read_text(), timeout=90) == b'python-amd64 ok\n'
+        if options.step in ('workloads', 'node'):
+            assert run('node-workload', *prefix, '/usr/bin/node', '-e',
+                       (options.fixtures / 'amd64-node.js').read_text(), timeout=90) == b'node-amd64 ok\n'
 finally:
     try:
         if started:
