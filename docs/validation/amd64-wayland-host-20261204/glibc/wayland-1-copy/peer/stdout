@@ -1,0 +1,13 @@
+size 320 240
+focus-in keys=0
+modifiers 0 0
+selection 0
+size 320 240
+pointer 80 60
+frame 1
+selection 1
+paste guest 剪贴板 ✅
+frame 2
+selection 0
+selection 1
+interop-done

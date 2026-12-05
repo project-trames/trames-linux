@@ -1,0 +1,16 @@
+{
+  "glibc": {
+    "trames": true,
+    "libtrames_vulkan_icd.so": true,
+    "wsi-native": true,
+    "x11-probe": true,
+    "rootfs/test/wsi": true
+  },
+  "musl": {
+    "trames": true,
+    "libtrames_vulkan_icd.so": true,
+    "wsi-native": true,
+    "x11-probe": true,
+    "rootfs/test/wsi": true
+  }
+}

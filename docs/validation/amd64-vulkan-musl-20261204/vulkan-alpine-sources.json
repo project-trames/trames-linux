@@ -1,0 +1,14 @@
+{
+  "index_url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz",
+  "index_sha256": "11be1ab8b7ff6907ac0b6f9d808d354a1874584d1f30890bffaf6684d96b9214",
+  "packages": [
+    {
+      "package": "vulkan-loader",
+      "version": "1.4.313.0-r0",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/vulkan-loader-1.4.313.0-r0.apk",
+      "archive_sha256": "e0d9a29c6de88601301b3f98d9a57ceae71c9d8f890041679995c173f872407b",
+      "index_control_sha1": "Q1/13/aZjpkSpayPvZKVGpJ9dTCCM=",
+      "data_sha256": "958d53978dc03f20b864ecaa0030cdd89db679bf40f5ddebe2cae01e9446adbd"
+    }
+  ]
+}

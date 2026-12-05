@@ -1,0 +1,20 @@
+[
+  "/var/tmp/trames-amd64-xwayland-desktop-20261204/trames",
+  "run",
+  "--rootfs",
+  "/var/tmp/trames-amd64-xwayland-desktop-20261204/acceptance-terminals/amd64-desktop-oa5dbryz/terminal-weston",
+  "--desktop",
+  "x11",
+  "--desktop-renderer",
+  "software",
+  "--xwayland-launcher",
+  "/var/tmp/trames-amd64-xwayland-desktop-20261204/launcher",
+  "--cpus",
+  "4",
+  "--timeout-ms",
+  "60000",
+  "--",
+  "/bin/sh",
+  "-ec",
+  "rm -f /tmp/gui-result; (weston-terminal --shell=/bin/sh) & pid=$!; while [ ! -f /tmp/gui-result ]; do sleep .05; done; cat /tmp/gui-result; kill \"$pid\"; wait \"$pid\" || :; echo cli-survived; read reply; [ \"$reply\" = resume ]"
+]

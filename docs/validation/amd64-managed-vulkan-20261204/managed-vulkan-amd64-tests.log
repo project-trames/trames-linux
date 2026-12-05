@@ -1,0 +1,261 @@
+   Compiling trames-memory v1.3.0 (/Users/main/dev/trames/target/amd64-research/runtime/crates/trames-memory)
+warning: unused variable: `source_hardware_addr`
+  --> vendor/smoltcp/src/iface/interface/ipv4.rs:89:9
+   |
+89 |         source_hardware_addr: HardwareAddress,
+   |         ^^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_source_hardware_addr`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> vendor/smoltcp/src/iface/interface/ipv4.rs:480:35
+    |
+480 |         tx_token.consume(tx_len, |mut tx_buffer| {
+    |                                   ----^^^^^^^^^
+    |                                   |
+    |                                   help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> vendor/smoltcp/src/iface/interface/ipv4.rs:457:13
+    |
+457 |         let mut tx_len = ip_len;
+    |             ----^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: unused variable: `source_hardware_addr`
+   --> vendor/smoltcp/src/iface/interface/ipv6.rs:191:9
+    |
+191 |         source_hardware_addr: HardwareAddress,
+    |         ^^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_source_hardware_addr`
+
+warning: variable does not need to be mutable
+    --> vendor/smoltcp/src/iface/interface/mod.rs:1459:51
+     |
+1459 |                         tx_token.consume(tx_len, |mut tx_buffer| {
+     |                                                   ----^^^^^^^^^
+     |                                                   |
+     |                                                   help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> vendor/smoltcp/src/iface/interface/mod.rs:1484:50
+     |
+1484 |                     tx_token.consume(total_len, |mut tx_buffer| {
+     |                                                  ----^^^^^^^^^
+     |                                                  |
+     |                                                  help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> vendor/smoltcp/src/iface/interface/mod.rs:1498:61
+     |
+1498 |             IpRepr::Ipv6(_) => tx_token.consume(total_len, |mut tx_buffer| {
+     |                                                             ----^^^^^^^^^
+     |                                                             |
+     |                                                             help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> vendor/smoltcp/src/iface/interface/mod.rs:1331:13
+     |
+1331 |         let mut total_len = ip_repr.buffer_len();
+     |             ----^^^^^^^^^
+     |             |
+     |             help: remove this `mut`
+
+warning: field `hardware_addr` is never read
+   --> vendor/smoltcp/src/iface/interface/mod.rs:224:5
+    |
+210 | pub struct InterfaceInner {
+    |            -------------- field in this struct
+...
+224 |     hardware_addr: HardwareAddress,
+    |     ^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: variants `NoRoute` and `NeighborPending` are never constructed
+    --> vendor/smoltcp/src/iface/interface/mod.rs:1530:5
+     |
+1525 | enum DispatchError {
+     |      ------------- variants in this enum
+...
+1530 |     NoRoute,
+     |     ^^^^^^^
+...
+1534 |     NeighborPending,
+     |     ^^^^^^^^^^^^^^^
+     |
+     = note: `DispatchError` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: methods `link_local_ipv6_address` and `mldv2_report_packet` are never used
+   --> vendor/smoltcp/src/iface/interface/ipv6.rs:171:8
+    |
+ 21 | impl InterfaceInner {
+    | ------------------- methods in this implementation
+...
+171 |     fn link_local_ipv6_address(&self) -> Option<Ipv6Address> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^
+...
+563 |     pub(super) fn mldv2_report_packet<'any>(
+    |                   ^^^^^^^^^^^^^^^^^^^
+
+warning: variant `HopByHopIcmpv6` is never constructed
+   --> vendor/smoltcp/src/iface/packet.rs:263:5
+    |
+255 | pub(crate) enum IpPayload<'p> {
+    |                 --------- variant in this enum
+...
+263 |     HopByHopIcmpv6(Ipv6HopByHopRepr<'p>, Icmpv6Repr<'p>),
+    |     ^^^^^^^^^^^^^^
+    |
+    = note: `IpPayload` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: type alias `Rest` is never used
+  --> vendor/smoltcp/src/wire/mod.rs:75:14
+   |
+75 |     pub type Rest = ::core::ops::RangeFrom<usize>;
+   |              ^^^^
+
+warning: constant `CUR_HOP_LIMIT` is never used
+   --> vendor/smoltcp/src/wire/icmpv6.rs:220:15
+    |
+220 |     pub const CUR_HOP_LIMIT: usize = 4;
+    |               ^^^^^^^^^^^^^
+
+warning: constant `ROUTER_FLAGS` is never used
+   --> vendor/smoltcp/src/wire/icmpv6.rs:221:15
+    |
+221 |     pub const ROUTER_FLAGS: usize = 5;
+    |               ^^^^^^^^^^^^
+
+warning: constant `ROUTER_LT` is never used
+   --> vendor/smoltcp/src/wire/icmpv6.rs:222:15
+    |
+222 |     pub const ROUTER_LT: Field = 6..8;
+    |               ^^^^^^^^^
+
+warning: constant `REACHABLE_TM` is never used
+   --> vendor/smoltcp/src/wire/icmpv6.rs:223:15
+    |
+223 |     pub const REACHABLE_TM: Field = 8..12;
+    |               ^^^^^^^^^^^^
+
+warning: constant `NEIGH_FLAGS` is never used
+   --> vendor/smoltcp/src/wire/icmpv6.rs:230:15
+    |
+230 |     pub const NEIGH_FLAGS: usize = 4;
+    |               ^^^^^^^^^^^
+
+warning: methods `solicited_node` and `is_solicited_node_multicast` are never used
+   --> vendor/smoltcp/src/wire/ipv6.rs:121:8
+    |
+ 79 | pub(crate) trait AddressExt {
+    |                  ---------- methods in this trait
+...
+121 |     fn solicited_node(&self) -> Address;
+    |        ^^^^^^^^^^^^^^
+...
+131 |     fn is_solicited_node_multicast(&self) -> bool;
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `emit_header` is never used
+   --> vendor/smoltcp/src/wire/udp.rs:264:19
+    |
+221 | impl Repr {
+    | --------- method in this implementation
+...
+264 |     pub(crate) fn emit_header<T>(&self, packet: &mut Packet<&mut T>, payload_len: usize)
+    |                   ^^^^^^^^^^^
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> vendor/smoltcp/src/storage/assembler.rs:330:22
+    |
+330 |     pub fn iter_data(&self, first_offset: usize) -> AssemblerIter {
+    |                      ^^^^^                          ^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                      |
+    |                      the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+330 |     pub fn iter_data(&self, first_offset: usize) -> AssemblerIter<'_> {
+    |                                                                  ++++
+
+warning: `smoltcp` (lib) generated 21 warnings (run `cargo fix --lib -p smoltcp` to apply 9 suggestions)
+   Compiling trames-graphics v1.3.0 (/Users/main/dev/trames/target/amd64-research/runtime/crates/trames-graphics)
+   Compiling trames-net v1.3.0 (/Users/main/dev/trames/target/amd64-research/runtime/crates/trames-net)
+   Compiling trames-elf v1.3.0 (/Users/main/dev/trames/target/amd64-research/runtime/crates/trames-elf)
+   Compiling trames-wayland v1.3.0 (/Users/main/dev/trames/target/amd64-research/runtime/crates/trames-wayland)
+   Compiling trames-vfs v1.3.0 (/Users/main/dev/trames/target/amd64-research/runtime/crates/trames-vfs)
+   Compiling trames-distro v1.3.0 (/Users/main/dev/trames/target/amd64-research/runtime/crates/trames-distro)
+    Finished `test` profile [unoptimized] target(s) in 24.86s
+     Running unittests src/lib.rs (../cli-distro-check/debug/build/trames-distro/b0540925cb950acb/out/trames_distro-b0540925cb950acb)
+
+running 57 tests
+test android::tests::arm64_audio_launcher_preserves_original_service_policy_and_other_sections ... ok
+test bionic::tests::exact_static_patch_is_reversible_and_rejects_mismatch ... ok
+test bionic::tests::rejects_wrong_image_and_abi ... ok
+test android_package::tests::plan_only_accepts_pinned_images_and_legacy_does_not_scan_whole_archive ... ok
+test android_package::tests::invalid_or_tampered_adapters_fail_before_opening_upstream_images ... ok
+test audio::tests::unknown_or_mixed_libc_is_not_guessed ... ok
+test android::tests::package_rejects_foreign_init_missing_hal_and_incompatible_contract ... ok
+test environment::tests::grants_bind_identity_and_mount_authority ... ok
+test environment::tests::guest_requests_never_grant_host_access ... ok
+test audio::tests::missing_or_wrong_architecture_assets_fail_before_config_changes ... ok
+test environment::tests::defaults_roundtrip_and_errors ... ok
+test environment::tests::memory_and_identity ... ok
+test environment::tests::execution_flags_default_to_throughput_and_roundtrip_without_host_grants ... ok
+test environment::tests::owner_defaults_allow_but_imported_config_cannot_authorize_itself ... ok
+test environment::tests::embedded_profile_overrides_defaults_without_authority ... ok
+test environment::tests::resolve_login_uses_passwd_shell_and_home_with_safe_fallback ... ok
+test environment::tests::task_capacity_manifest_and_cli_share_the_live_resource_and_reject_unknown_configuration ... ok
+test progress::tests::reports_real_bytes_and_callback_can_stop_the_import ... ok
+test registry::tests::dotted_batch_rejects_unknown_and_preserves_original_config ... ok
+test android::tests::cold_media_adapter_uses_original_init_and_no_camera_mode ... ok
+test rootfs::directory_tests::entry_validation_uses_the_selected_elf_architecture_through_scripts ... ok
+test android::tests::full_init_profile_keeps_storage_writable_and_derives_primary_zygote ... ok
+test android_package::tests::hwc_adapter_is_digest_checked_and_requires_matching_hal_selection ... ok
+test android::tests::boot_resets_property_socket_state_but_keeps_data_and_user_overlay ... ok
+test audio::tests::selects_libc_retains_custom_config_and_reuses_installed_plugin ... ok
+test systemd::tests::imported_machine_identity_is_renewed_consistently ... ok
+test static_libc::tests::cold_selection_is_idempotent_reversible_and_preserves_unrelated_data ... ok
+test systemd::tests::missing_machine_identity_is_seeded_once_and_existing_identity_is_preserved ... ok
+test systemd::tests::machine_identity_follows_a_linked_etc_directory ... ok
+test systemd::tests::original_notify_endpoint_authenticates_init_and_latches_one_shutdown ... ok
+test tests::mismatch_leaves_namespace_unchanged ... ok
+test tests::invalid_musl_does_not_modify_existing_loader_or_user_data ... ok
+test tests::rejects_host_paths_and_traversal ... ok
+test rootfs::directory_tests::private_import_directory_is_required_and_does_not_change_process_tmpdir ... ok
+test tests::resolver_uses_guest_directory_links_and_preserves_configuration ... ok
+test static_libc::tests::owned_corruption_and_bad_resources_fail_before_replacement ... ok
+test timezone::tests::invalid_timezone_input_leaves_the_namespace_untouched ... ok
+test static_libc::tests::provenance_restores_old_derivative_for_recipe_upgrade ... ok
+test static_libc::tests::unsupported_images_are_not_downgraded_and_changed_loader_restores_owned_code ... ok
+test rootfs::directory_tests::directory_snapshot_imports_sparse_files_as_contiguous_payloads ... ok
+test timezone::tests::timezone_update_replaces_a_dangling_link_preserves_identity_and_is_idempotent ... ok
+test vulkan::tests::egl_adapter_install_is_atomic_and_keeps_apk_owned_mesa ... ok
+test vulkan::tests::refreshes_old_instance_manifest_without_replacing_identical_library ... ok
+test vulkan::tests::alsa_plugin_installs_for_musl_and_glibc_and_preserves_custom_asound_conf ... ok
+test vulkan::tests::repeated_install_keeps_inodes_updates_bundles_and_preserves_user_files ... ok
+test vulkan::tests::wrong_architecture_vulkan_icd_preserves_installed_library_and_manifest ... ok
+test vulkan::assets_tests::ambiguous_loaders_and_oversized_installed_icds_fail_without_leaking_descriptors ... ok
+test xwayland::tests::xwayland_installers_keep_private_storage_behavior ... ok
+test vulkan::tests::paired_gallium_can_exceed_the_small_icd_limit_and_keeps_package_files ... ok
+test environment::tests::cli_installation_replaces_an_older_script_and_remains_executable ... ok
+test vulkan::assets_tests::missing_wrong_libc_and_wrong_isa_bundles_do_not_grant_or_replace_assets ... ok
+test vulkan::assets_tests::selects_both_libcs_and_reuses_installed_icd_without_replacing_inode ... ok
+test xwayland::tests::xwayland_installers_follow_host_namespace_and_keep_identical_inodes ... ok
+test registry::tests::publication_identity_locks_and_profiles_are_independent ... ok
+test vulkan::tests::sdk_installers_follow_host_mount_chroot_and_directory_aliases ... ok
+test networks::tests::stable_membership_authority_and_first_start_remove_race ... ok
+test android_package::tests::ext4_preserves_hardlinks_symlinks_permissions_ids_and_excludes_mutable_payloads ... ok
+
+test result: ok. 57 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+   Doc-tests trames_distro
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

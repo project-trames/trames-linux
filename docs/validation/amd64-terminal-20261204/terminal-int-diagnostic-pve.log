@@ -1,0 +1,26 @@
+Running as unit: trames-amd64-terminal-20261204-05.service
+Application records: /var/tmp/trames-amd64-apps-20261204/terminal-apps/terminal-o9g7hy0i
+before exit= 0
+memory exit= 0
+start exit= 0
+stop exit= 0
+stopped exit= 0
+Traceback (most recent call last):
+  File "/var/tmp/trames-amd64-apps-20261204/validate-amd64-apps.py", line 82, in <module>
+    checks = runpy.run_path(str(Path(__file__).with_name('validate-amd64-terminal.py')))['validate'](
+        options.trames.resolve(), env, work)
+  File "/var/tmp/trames-amd64-apps-20261204/validate-amd64-terminal.py", line 97, in validate
+    command("result=$?; printf '\\nINTERRUPTED:%s\\n' \"$result\"", rb'\r\nINTERRUPTED:130\r\n', timeout=10)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trames-amd64-apps-20261204/validate-amd64-terminal.py", line 40, in command
+    return receive(pattern, offset, timeout)
+  File "/var/tmp/trames-amd64-apps-20261204/validate-amd64-terminal.py", line 32, in receive
+    assert time.monotonic() < deadline, ('terminal timeout', pattern, bytes(transcript[-4096:]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('terminal timeout', b'\\r\\nINTERRUPTED:130\\r\\n', b'Attached terminal 1. Ctrl+] detaches; reconnect with session attach 1.\r\nprintf \'\\nSIZE:\'; stty size\r\n/bin/sh: 1: set: can\'t access tty; job control turned off\n\x1b[?2004hroot@trames:~# printf \'\\nSIZE:\'; stty size\r\n\x1b[?2004l\r\r\nSIZE:31 99\r\ntrap \'printf "\\nWINCH_RECEIVED\\n"\' WINCH; printf \'\\nTRAP_READY\\n\'\r\n\x1b[?2004hroot@trames:~# trap \'printf "\\nWINCH_RECEIVED\\n"\' WINCH; printf \'\\nTRAP_READY\\n\'\r\n\x1b[?2004l\r\r\nTRAP_READY\r\n\x1b[?2004hroot@trames:~# \r\x1b[K\rroot@trames:~# \r\nWINCH_RECEIVED\r\nprintf \'\\nSIZE:\'; stty size\r\n\x1b[?2004l\r\r\nSIZE:43 117\r\nsh -c \'printf "\\nCHILD:%s\\n" "$$"; exec sleep 600\'\r\n\x1b[?2004hroot@trames:~# sh -c \'printf "\\nCHILD:%s\\n" "$$"; exec sleep 600\'\r\n\x1b[?2004l\r\r\nCHILD:7\r\n^C\r\nresult=$?; printf \'\\nINTERRUPTED:%s\\n\' "$result"\r\n')
+Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+Service runtime: 16.246s
+CPU time consumed: 5.915s
+Memory peak: 44.1M (swap: 0B)
+running

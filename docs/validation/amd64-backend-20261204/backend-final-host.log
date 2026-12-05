@@ -1,0 +1,7 @@
+ 03:57:59 up 145 days,  5:42,  1 user,  load average: 0.33, 0.36, 0.39
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6562         227          84        1337        1212
+Swap:           7771         695        7076
+some avg10=0.00 avg60=0.00 avg300=0.00 total=4672511
+full avg10=0.00 avg60=0.00 avg300=0.00 total=4104904
+running

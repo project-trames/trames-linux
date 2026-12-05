@@ -7,6 +7,7 @@ use trames_kvm::{Doctor, ProbeOptions};
 mod clipboard;
 #[cfg(target_os = "linux")]
 mod clipboard_x11;
+mod control;
 mod desktop;
 #[cfg(target_os = "linux")]
 mod desktop_wayland;
@@ -51,7 +52,7 @@ const _: () = {
 const RUNTIME: &str = include_str!("../../../runtime-version.json");
 const HELP: &str = "Trames Linux 0.1.0\n\
 Usage:\n  trames doctor [--json] [--require-kvm]\n  \
-trames probe [--json] [--transport auto|smccc|mmio] [--iterations N] [--deadline-ms N]\n\
+trames probe [--json] [--transport auto|smccc|mmio|out] [--iterations N] [--deadline-ms N]\n\
   trames run [--cpus N] [--timeout-ms N] [--rootfs DIR] [--store DIR] [--audio] [--audio-input] [--trace-syscalls] [--network off|loopback|outbound|full] -- ELF [ARG...]\n\
 The probe checks KVM execution and host requirements.\n\
   trames shell --rootfs DIR [--cpus N] [--timeout-ms N]\n\

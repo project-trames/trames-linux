@@ -1,0 +1,37 @@
+[
+  {
+    "elapsed": 3.0037215929478407,
+    "thread": "trames-cpu-0",
+    "image_offset": "0x366ef10",
+    "symbol": "<core::iter::adapters::enumerate::Enumerate<core::slice::iter::Iter<u64>> as core::iter::traits::iterator::Iterator>::next",
+    "symbol_offset": "0x0"
+  },
+  {
+    "elapsed": 8.01418786868453,
+    "thread": "trames-cpu-0",
+    "image_offset": "0x35c8ba0",
+    "symbol": "<core::slice::iter::Iter<(u8, u64)> as core::iter::traits::iterator::Iterator>::next",
+    "symbol_offset": "0x20"
+  },
+  {
+    "elapsed": 13.083178861066699,
+    "thread": "trames-cpu-0",
+    "image_offset": "0x163a8f6",
+    "symbol": "<core::option::Option<trames_session::worker_syscalls::Snapshot>>::as_ref",
+    "symbol_offset": "0x36"
+  },
+  {
+    "elapsed": 18.111187145113945,
+    "thread": "trames-cpu-0",
+    "image_offset": "0x19d2e0c",
+    "symbol": "<[u32] as core::slice::specialize::SpecFill<u32>>::spec_fill",
+    "symbol_offset": "0x5c"
+  },
+  {
+    "elapsed": 23.139180593192577,
+    "thread": "trames-cpu-0",
+    "image_offset": "0x1988963",
+    "symbol": "<alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Immut, (u8, u64), trames_kvm::x86_64::machine::Page, alloc::collections::btree::node::marker::LeafOrInternal>>::find_key_index::<(u8, u64)>",
+    "symbol_offset": "0xa3"
+  }
+]

@@ -17,6 +17,32 @@ ALSA PCM plugin; there is no direct PipeWire provider in this batch. A missing
 library or incompatible symbol returns ENOTSUP; device-open/configuration errors
 retain ALSA's errno. Headless sessions never initialize an audio library/device.
 
+Named environments use `components.audio` and `components.audio_input`. At an
+enabled cold start, the product installs the matching ALSA plugin from the
+`guest` directory beside its executable. The layout is
+`guest/<amd64|aarch64>/<glibc|musl>/libasound_module_pcm_trames.so`. The
+`TRAMES_GUEST_ASSETS` host environment variable can select a different bundle
+root. For login services, that override must be in the service environment;
+the adjacent directory works without an environment override.
+
+For example, with an amd64 glibc compiler and ALSA development files:
+
+```sh
+python3 runtime/scripts/build-audio-guest.py --arch amd64 \
+  --out target/release/guest/amd64/glibc
+target/release/trames -e work config set components.audio true
+target/release/trames env restart work
+```
+
+Cross builds pass the matching `--cc`, `--cflags` and `--ldflags` described by
+that builder. Guest applications still use their distribution's ALSA library.
+The existing guest loader chooses glibc or musl during startup; unknown or mixed
+libc roots produce a diagnostic. A missing bundle can reuse a valid installed
+plugin. A missing or wrong-ISA plugin fails startup before audio configuration
+is seeded. Existing `/etc/asound.conf` survives updates and restarts. Turning
+both components off revokes the runtime capability without deleting user files
+or consulting the audio bundle. Changes take effect on the next environment start.
+
 ## Transfer and timing
 
 Native PCM opens nonblocking with interleaved S16_LE or FLOAT_LE, one/two channels
@@ -64,6 +90,26 @@ one original eventfd; closing one cannot remove another producer. No strong
 cycle joins the stream, eventfd, source and host queue.
 
 ## Compile-time ABI checks and validation
+
+For Linux/amd64, `runtime/scripts/build-audio-guest.py --arch amd64` builds the
+SysV guest plugin with a matching ALSA/libc toolchain. The Runtime installer
+selects the ELF machine and glibc plugin directory at compile time. Installing
+the plugin does not grant playback or capture; those remain separate options.
+
+`scripts/build-amd64-audio-tests.py` cross-builds the normal Linux CLI with GNU
+dynamic linkage, the original ALSA client, guest plugin and test clock PCM.
+`scripts/validate-amd64-audio.py` runs its prebuilt bundle on Linux/amd64 KVM;
+it never compiles or installs host packages. Static musl smoke executables alone
+cannot establish that host `libasound.so.2` loading works. The amd64 software
+PCM validation is recorded in [the hardware result](../validation/amd64-alsa-pcm-20261204.md).
+
+Pass `--musl-sysroot` to the amd64 builder to select Alpine guest ALSA/musl
+headers and libraries. The host CLI and host clock PCM remain GNU-linked;
+the native reference runs the same musl client through the bundled musl loader,
+with absolute library paths and its own musl clock plugin. No host musl install
+is required. Use separate output directories for glibc and musl bundles.
+Both PCM comparisons and named-environment lifecycle pass with this setup;
+see [Alpine/musl validation](../validation/amd64-musl-audio-20261204.md).
 
 `runtime/scripts/check-alsa-abi.py` translates the actual Rust FFI declarations
 into C type assertions and compiles them against the installed ALSA headers.

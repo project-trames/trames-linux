@@ -1,0 +1,109 @@
+{
+  "index_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+  "packages": [
+    {
+      "Package": "libfontenc1",
+      "Version": "1:1.1.8-1+b2",
+      "Filename": "pool/main/libf/libfontenc/libfontenc1_1.1.8-1+b2_amd64.deb",
+      "SHA256": "49f7330e1bbe3f48946fee5c07870df660374f9f77b378840d6edf1a3b3444cd",
+      "Size": "23328",
+      "Depends": "libc6 (>= 2.38), zlib1g (>= 1:1.1.4)"
+    },
+    {
+      "Package": "libgl1",
+      "Version": "1.7.0-1+b2",
+      "Filename": "pool/main/libg/libglvnd/libgl1_1.7.0-1+b2_amd64.deb",
+      "SHA256": "87fa2f6e5abaed4ed385fac879c8dd735af719ee2300222d901793c66e041678",
+      "Size": "89504",
+      "Depends": "libc6 (>= 2.34), libglvnd0 (= 1.7.0-1+b2), libglx0 (= 1.7.0-1+b2)"
+    },
+    {
+      "Package": "libglvnd0",
+      "Version": "1.7.0-1+b2",
+      "Filename": "pool/main/libg/libglvnd/libglvnd0_1.7.0-1+b2_amd64.deb",
+      "SHA256": "887f74008166549ce9e100c906aa937e95d6e5ce1c8d86efe8c95fd953359b9c",
+      "Size": "51960",
+      "Depends": "libc6 (>= 2.38)"
+    },
+    {
+      "Package": "libglx0",
+      "Version": "1.7.0-1+b2",
+      "Filename": "pool/main/libg/libglvnd/libglx0_1.7.0-1+b2_amd64.deb",
+      "SHA256": "2721fdca0fe3bd963cb39482eabc253af52b88f4a7f6dbb69e475549daf5af3b",
+      "Size": "34892",
+      "Depends": "libc6 (>= 2.38), libglvnd0 (= 1.7.0-1+b2), libx11-6 (>= 2:1.4.99.1), libglx-mesa0"
+    },
+    {
+      "Package": "libxcb1",
+      "Version": "1.17.0-2+b1",
+      "Filename": "pool/main/libx/libxcb/libxcb1_1.17.0-2+b1_amd64.deb",
+      "SHA256": "5c222a72d11b866447da31693254f738430726e3e065a384e82687b2fd2f978b",
+      "Size": "144340",
+      "Depends": "libc6 (>= 2.38), libxau6 (>= 1:1.0.9), libxdmcp6"
+    },
+    {
+      "Package": "libxcb1-dev",
+      "Version": "1.17.0-2+b1",
+      "Filename": "pool/main/libx/libxcb/libxcb1-dev_1.17.0-2+b1_amd64.deb",
+      "SHA256": "669949f8d5dff76616630d839b9047b76af553c62c376458094bd759f8fdb903",
+      "Size": "181152",
+      "Depends": "libxcb1 (= 1.17.0-2+b1), libxau-dev, libxdmcp-dev"
+    },
+    {
+      "Package": "libxfont2",
+      "Version": "1:2.0.6-1+deb13u1",
+      "Filename": "pool/main/libx/libxfont/libxfont2_2.0.6-1+deb13u1_amd64.deb",
+      "SHA256": "79a7f56e4a0c7b1defa706c7b1f3076f7d80aaeea9de253b2a87406253319681",
+      "Size": "132904",
+      "Depends": "libbz2-1.0, libc6 (>= 2.38), libfontenc1 (>= 1:1.1.8), libfreetype6 (>= 2.2.1), zlib1g (>= 1:1.1.4)"
+    },
+    {
+      "Package": "libxkbfile1",
+      "Version": "1:1.1.0-1+b4",
+      "Filename": "pool/main/libx/libxkbfile/libxkbfile1_1.1.0-1+b4_amd64.deb",
+      "SHA256": "989b61e0eb7f1f99d0e969a5957e9a857a95941d5c0e86d5e2b502008b4ac28e",
+      "Size": "76516",
+      "Depends": "libc6 (>= 2.14), libx11-6"
+    },
+    {
+      "Package": "libglx-mesa0",
+      "Version": "25.0.7-2+deb13u1",
+      "Filename": "pool/main/m/mesa/libglx-mesa0_25.0.7-2+deb13u1_amd64.deb",
+      "SHA256": "2e6ab57de9931e890621d3ade04213b06e7142a4ae8a72a1756c44d0271aaeb7",
+      "Size": "143408",
+      "Depends": "libc6 (>= 2.38), libdrm2 (>= 2.4.121), libexpat1 (>= 2.0.1), libx11-6 (>= 2:1.4.99.1), libx11-xcb1, libxcb-dri3-0, libxcb-glx0 (>= 1.8), libxcb-present0, libxcb-shm0, libxcb-xfixes0, libxcb1, libxext6, libxxf86vm1, mesa-libgallium (= 25.0.7-2+deb13u1), libgl1-mesa-dri"
+    },
+    {
+      "Package": "x11-xkb-utils",
+      "Version": "7.7+9",
+      "Filename": "pool/main/x/x11-xkb-utils/x11-xkb-utils_7.7+9_amd64.deb",
+      "SHA256": "745e29c79bb435d057cdbf8bb59a35fa33e818e566cb754674f44d381ccd4317",
+      "Size": "158552",
+      "Depends": "libc6 (>= 2.38), libx11-6, libxaw7 (>= 2:1.0.14), libxkbfile1 (>= 1:1.1.0), libxrandr2 (>= 2:1.2.99.2), libxt6t64"
+    },
+    {
+      "Package": "xkb-data",
+      "Version": "2.42-1",
+      "Filename": "pool/main/x/xkeyboard-config/xkb-data_2.42-1_all.deb",
+      "SHA256": "196ff18533382f64e057ea49df2bb486bd4275a4cc0917361edb560b8756dada",
+      "Size": "789736",
+      "Depends": null
+    },
+    {
+      "Package": "xserver-common",
+      "Version": "2:21.1.16-1.3+deb13u4",
+      "Filename": "pool/main/x/xorg-server/xserver-common_21.1.16-1.3+deb13u4_all.deb",
+      "SHA256": "94bc0dcceeefabd4f706af19b3424de7f827758d0ebad5c18c52e73365d7f3ab",
+      "Size": "2410256",
+      "Depends": "x11-common, xkb-data, x11-xkb-utils"
+    },
+    {
+      "Package": "xvfb",
+      "Version": "2:21.1.16-1.3+deb13u4",
+      "Filename": "pool/main/x/xorg-server/xvfb_21.1.16-1.3+deb13u4_amd64.deb",
+      "SHA256": "893d87bf159b6de077a929fc796a73c39f837d45310b2076e3eeebebb80552b6",
+      "Size": "3198660",
+      "Depends": "xserver-common (>= 2:21.1.16-1.3+deb13u4), libaudit1 (>= 1:2.2.1), libc6 (>= 2.38), libgl1, libnettle8t64, libpixman-1-0 (>= 0.30.0), libselinux1 (>= 3.1~), libsystemd0, libunwind8, libxau6 (>= 1:1.0.11), libxdmcp6, libxfont2 (>= 1:2.0.1)"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+[
+  {
+    "case": "before",
+    "argv": [
+      "env",
+      "inspect",
+      "native"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "memory",
+    "argv": [
+      "-e",
+      "native",
+      "config",
+      "set",
+      "resources.memory",
+      "512MiB"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "start",
+    "argv": [
+      "env",
+      "start",
+      "native"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "apt-update",
+    "argv": [
+      "-e",
+      "native",
+      "exec",
+      "--setenv",
+      "DEBIAN_FRONTEND=noninteractive",
+      "--setenv",
+      "LC_ALL=C",
+      "--",
+      "/usr/bin/apt-get",
+      "--error-on=any",
+      "-o",
+      "Acquire::Retries=0",
+      "-o",
+      "Acquire::http::Timeout=15",
+      "update"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "stop",
+    "argv": [
+      "env",
+      "stop",
+      "native"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "stopped",
+    "argv": [
+      "env",
+      "inspect",
+      "native"
+    ],
+    "exit": 0
+  }
+]

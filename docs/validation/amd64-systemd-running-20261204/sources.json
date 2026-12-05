@@ -1,0 +1,11 @@
+{
+  "runtime_commit": "2817fb83a298511061a61e0f3e0f394ae2218621",
+  "sha256": {
+    "crates/trames-kvm/tests/amd64-session-nodes.c": "d5a3bbbdd1e0d41f6e4d54bae928a09d420574d32fb89083781c7f44fece86f4",
+    "crates/trames-kvm/examples/amd64-session.rs": "c4d804779977de63b2cef43dc47b5e639161555b88c997cb888db5a7d8a40b5f",
+    "scripts/build-amd64-session-tests.py": "f85177324d73083d99842eef3cf7b639507ee2390b0318f3be8e85f0d5b74ea4",
+    "scripts/validate-amd64-apps.py": "b07a41c8b626b9a94697f4923e1afdaf53edb55f43083fbf3f42ec61dd55c591",
+    "scripts/amd64-systemd-service.sh": "3a038bc48eee0c7909273ad67c30eefe765c65e756e8909f14346eced7c57dda"
+  },
+  "cli_sha256": "ebaa3f8f7690856547eaa5d617972aac50ffb68fc59859384da1250c0143104d"
+}

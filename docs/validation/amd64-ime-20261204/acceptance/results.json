@@ -1,0 +1,43 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "case": "kvm-1-ime-wayland",
+      "passed": true,
+      "utf8_commit": true,
+      "preedit_observed": true,
+      "original_xlib": false
+    },
+    {
+      "case": "kvm-1-ime-x11",
+      "passed": true,
+      "utf8_commit": true,
+      "preedit_observed": false,
+      "original_xlib": true
+    },
+    {
+      "case": "kvm-4-ime-wayland",
+      "passed": true,
+      "utf8_commit": true,
+      "preedit_observed": true,
+      "original_xlib": false
+    },
+    {
+      "case": "kvm-4-ime-x11",
+      "passed": true,
+      "utf8_commit": true,
+      "preedit_observed": false,
+      "original_xlib": true
+    }
+  ],
+  "passed": true,
+  "physical_gpu_qualified": false,
+  "runner_sha256": "8e350ae02e850ee6a411981e0a3f41a0b2bd7ff1c8ac12c1b09746ce7c65ae59",
+  "guest_libc": "glibc",
+  "selected_cases": [
+    "kvm-1-ime-wayland",
+    "kvm-1-ime-x11",
+    "kvm-4-ime-wayland",
+    "kvm-4-ime-x11"
+  ]
+}

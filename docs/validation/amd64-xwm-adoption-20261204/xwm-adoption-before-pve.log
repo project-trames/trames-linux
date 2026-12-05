@@ -1,0 +1,14 @@
+Running as unit: trames-amd64-adoption-before-20261204.service; invocation ID: 2898b6a6da364583af7804dd62e0397a
+Traceback (most recent call last):
+  File "/var/tmp/trames-amd64-xwayland-alarm-20261204/xwayland-adoption-test.py", line 173, in <module>
+    child.expect(b'adopted-repaint-pixel',seconds=15)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trames-amd64-xwayland-alarm-20261204/validate-desktop.py", line 57, in expect
+    self.drain();raise RuntimeError('missing '+repr(marker)+'; '+repr(self.data[-300:]))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: missing b'adopted-repaint-pixel'; b''
+Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+Service runtime: 16.841s
+CPU time consumed: 2.092s
+Memory peak: 122M (swap: 0B)

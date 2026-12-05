@@ -1,0 +1,12 @@
+Running as unit: trames-amd64-weston-strace-20261204.service
+{"case": "intel-compositor-started", "passed": true, "guest_libc": "glibc", "driver": "intel", "display": "weston-gl-xwayland"}
+{"case": "native", "passed": true, "guest_libc": "glibc", "driver": "intel", "display": "weston-gl-xwayland", "frames": 16, "physical_gpu_qualified": true, "pixels_sha256": "e8f77b57402e001c6229330e4e52adb48b0661081838ee00ad5d13b1522c0662", "host_close": false}
+{"case": "kvm-1", "passed": true, "guest_libc": "glibc", "driver": "intel", "display": "weston-gl-xwayland", "frames": 16, "physical_gpu_qualified": true, "pixels_sha256": "e8f77b57402e001c6229330e4e52adb48b0661081838ee00ad5d13b1522c0662", "host_close": false}
+{"case": "kvm-4", "passed": true, "guest_libc": "glibc", "driver": "intel", "display": "weston-gl-xwayland", "frames": 16, "physical_gpu_qualified": true, "pixels_sha256": "e8f77b57402e001c6229330e4e52adb48b0661081838ee00ad5d13b1522c0662", "host_close": false}
+{"case": "kvm-4-close", "passed": true, "guest_libc": "glibc", "driver": "intel", "display": "weston-gl-xwayland", "frames": 16, "physical_gpu_qualified": true, "pixels_sha256": "e8f77b57402e001c6229330e4e52adb48b0661081838ee00ad5d13b1522c0662", "host_close": true}
+amd64 Intel GPU Xwayland pixel acceptance passed
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 7.499s
+CPU time consumed: 6.899s
+Memory peak: 138.1M (swap: 0B)

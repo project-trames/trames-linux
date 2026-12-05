@@ -1,0 +1,19 @@
+{
+  "built_on": "aarch64-apple-darwin",
+  "target": "x86_64-unknown-linux-gnu",
+  "runtime_commit": "3a6e145770e3c472459ffe2fd3a9b10aeed4cb8e",
+  "sha256": {
+    "audio": "60f6e41ed9bcd9959620ce36ba6ac29db7d9a51048d9f82dc41e659c78b8e7c7",
+    "libasound_module_pcm_trames_clock.so": "5dc2a66cd9f5d41304d2b9b3f233c225e8c7b7a1e46f98381e0c5c4e3e3b5919",
+    "rootfs/lib64/ld-linux-x86-64.so.2": "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21",
+    "rootfs/test/asound.conf": "192cce6c5c96f1c03060ac50c96a03fd957e629884e08fbefa9604c5e68a9e55",
+    "rootfs/test/audio": "60f6e41ed9bcd9959620ce36ba6ac29db7d9a51048d9f82dc41e659c78b8e7c7",
+    "rootfs/usr/lib/x86_64-linux-gnu/alsa-lib/libasound_module_pcm_trames.so": "052f6d2dfab3c0b5609357421854034a3dffa16171c20873a719092082c77661",
+    "rootfs/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21",
+    "rootfs/usr/lib/x86_64-linux-gnu/libasound.so.2": "0faa79c7a37189b9efcd9bff5874cd1af1c05b0cc66831733087d84cbe87e811",
+    "rootfs/usr/lib/x86_64-linux-gnu/libc.so.6": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662",
+    "rootfs/usr/lib/x86_64-linux-gnu/libm.so.6": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3",
+    "trames": "fd5ddeeb3562b95202f20d59f1c03602a4313782d9e4d1d866762ef2f7f4f3bd",
+    "validate-amd64-audio.py": "e3265679361d97ad29f6867161706012a25f480796b05b0e9939886c6be6246a"
+  }
+}

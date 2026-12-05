@@ -1,0 +1,8 @@
+Failed to read credential journal.forward_to_socket, ignoring: No such device or address
+Failed to read credential journal.storage, ignoring: No such device or address
+Failed to open /dev/kmsg for wo access, ignoring: No such file or directory
+Collecting audit messages is enabled.
+Audit not supported in the kernel.
+Failed to map main seqnum file: Function not implemented
+Notify message sent to '/run/host/notify': "ERRNO=38"
+Notify message sent to '/run/host/notify': "EXIT_STATUS=1"

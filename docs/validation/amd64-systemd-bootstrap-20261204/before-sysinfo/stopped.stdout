@@ -1,0 +1,102 @@
+{
+  "config": {
+    "boot": {
+      "mode": "systemd"
+    },
+    "components": {
+      "audio": false,
+      "audio_input": false,
+      "thunking": "auto",
+      "vaapi": "auto",
+      "vulkan": "auto"
+    },
+    "display": {
+      "windows": true
+    },
+    "environment": {
+      "name": "native",
+      "type": "linux",
+      "uuid": "f8452685-7298-49da-9f2a-3ed45dbd3111"
+    },
+    "flags": {
+      "interpreter_cached_extensions": true,
+      "interpreter_cooperative": true,
+      "interpreter_data_tlb": true,
+      "interpreter_fusion": true,
+      "jit_cooperative": true,
+      "jit_index_spans": true,
+      "jit_loop_alignment": true,
+      "jit_memory_groups": true,
+      "jit_regions": true,
+      "jit_shared_batches": true,
+      "jit_shared_memory": true,
+      "jit_stats": false,
+      "native_stub_fusion": true
+    },
+    "image": {
+      "distribution": "debian",
+      "sha256": "40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+      "source": null
+    },
+    "interop": {
+      "clipboard": {
+        "enabled": true
+      },
+      "files": {
+        "enabled": true
+      },
+      "host_cli": {
+        "enabled": true
+      },
+      "host_exec": {
+        "enabled": true
+      },
+      "host_ui": {
+        "enabled": true
+      },
+      "mounts": {
+        "enabled": true
+      },
+      "ports": {
+        "enabled": true
+      }
+    },
+    "kernel": {
+      "sysctl": {}
+    },
+    "mounts": [],
+    "network": {
+      "bridge": null,
+      "mode": "host",
+      "publish": []
+    },
+    "resources": {
+      "cpus": 1,
+      "memory": "512MiB",
+      "memory_limit": null
+    },
+    "session": {
+      "cwd": "",
+      "shell": [],
+      "user": "root"
+    },
+    "version": 1
+  },
+  "directory": "/var/tmp/trames-amd64-debian-cli-20261204-001/bundle/cli-work-btbn02j5/registry/environments/f8452685-7298-49da-9f2a-3ed45dbd3111",
+  "distribution": "debian",
+  "error": null,
+  "last_exit": {
+    "code": 255,
+    "error": null
+  },
+  "name": "native",
+  "running": false,
+  "service": {
+    "enabled": false,
+    "installed": false,
+    "path": "/root/.config/systemd/user/trames-f8452685-7298-49da-9f2a-3ed45dbd3111-4f0e86c00ef3.service",
+    "unit": "trames-f8452685-7298-49da-9f2a-3ed45dbd3111-4f0e86c00ef3.service"
+  },
+  "state": "stopped",
+  "uuid": "f8452685-7298-49da-9f2a-3ed45dbd3111"
+}

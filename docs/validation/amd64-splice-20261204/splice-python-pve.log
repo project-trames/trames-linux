@@ -1,0 +1,16 @@
+01873c8745a720d3bdb658f47b7849d1788cd90a8aff5638a4c3684a58bd8246  /var/tmp/trames-amd64-apps-20261204/trames-splice
+b07a41c8b626b9a94697f4923e1afdaf53edb55f43083fbf3f42ec61dd55c591  /var/tmp/trames-amd64-apps-20261204/validate-amd64-apps.py
+c4bed836f151f9cd68c0bfc9192c0ce9e511dcd948e49f4c2658954b513364e9  /var/tmp/trames-amd64-apps-20261204/amd64-python.py
+Running as unit: trames-amd64-splice-python-20261204.service
+Application records: /var/tmp/trames-amd64-apps-20261204/splice-python/python-n_21kaqq
+before exit= 0
+memory exit= 0
+start exit= 0
+python-workload exit= 0
+stop exit= 0
+stopped exit= 0
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 13.021s
+CPU time consumed: 12.415s
+Memory peak: 132.7M (swap: 0B)

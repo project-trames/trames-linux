@@ -1,0 +1,20 @@
+selection 0
+size 240 160
+frame 1
+size 240 160
+focus-in keys=0
+modifiers 0 0
+text-enter
+selection 1
+size 240 160
+modifiers 0 0
+frame 2
+copy-ready
+selection 1
+clipboard-sent
+frame 3
+clipboard-cancelled
+selection 1
+modifiers 0 0
+paste host 剪贴板 🧪
+interop-done

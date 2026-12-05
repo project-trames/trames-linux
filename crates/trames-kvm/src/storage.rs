@@ -27,6 +27,7 @@ static CURRENT: Mutex<Weak<Vm>> = Mutex::new(Weak::new());
 pub(crate) struct Vm {
     pub fd: VmFd,
     pub kvm: Kvm,
+    #[cfg(target_arch = "aarch64")]
     pub smccc: bool,
     arenas: Mutex<Vec<Weak<Arena>>>,
     imports: Mutex<BTreeMap<(u64, u64, u64), Weak<ImportedChunk>>>,
@@ -46,7 +47,10 @@ impl Vm {
         if let Some(vm) = current.upgrade() {
             return Ok(vm);
         }
+        #[cfg(target_arch = "aarch64")]
         crate::Doctor::inspect().require_probe()?;
+        #[cfg(target_arch = "x86_64")]
+        crate::x86_64::machine::require_host()?;
         let kvm = Kvm::new().map_err(|e| Error::context("open shared KVM", e))?;
         let fd = kvm
             .create_vm()
@@ -54,13 +58,17 @@ impl Vm {
         let requested: crate::Transport = std::env::var("TRAMES_KVM_TRANSPORT")
             .unwrap_or_else(|_| "auto".into())
             .parse()?;
+        #[cfg(target_arch = "aarch64")]
         let (smccc, ipa_limit) = crate::aarch64::engine::configure_vm(&fd, requested)?;
+        #[cfg(target_arch = "x86_64")]
+        let (_, ipa_limit) = crate::x86_64::machine::configure_vm(&fd, requested)?;
         let maximum = kvm
             .get_nr_memslots()
             .min((ipa_limit - GPA_BASE) as usize / ARENA);
         let vm = Arc::new(Self {
             fd,
             kvm,
+            #[cfg(target_arch = "aarch64")]
             smccc,
             arenas: Mutex::new(Vec::new()),
             imports: Mutex::new(BTreeMap::new()),
@@ -124,6 +132,7 @@ impl Vm {
         }
         Ok(allocation)
     }
+    #[cfg(target_arch = "aarch64")]
     pub fn range(self: &Arc<Self>) -> std::result::Result<Arc<dyn HardwareRange>, MemoryError> {
         self.allocate(trames_memory::HARDWARE_MAPPING_CHUNK_SIZE as usize)
             .map(|a| a as Arc<dyn HardwareRange>)
@@ -156,6 +165,31 @@ impl Vm {
                 .values()
                 .filter(|chunk| chunk.strong_count() != 0)
                 .count()
+    }
+    #[cfg(all(target_arch = "x86_64", feature = "guest-amd64"))]
+    pub fn registered_memory(&self) -> (usize, usize) {
+        let arenas: Vec<_> = self
+            .arenas
+            .lock()
+            .unwrap()
+            .iter()
+            .filter_map(Weak::upgrade)
+            .collect();
+        let imports: Vec<_> = self
+            .imports
+            .lock()
+            .unwrap()
+            .values()
+            .filter_map(Weak::upgrade)
+            .collect();
+        (
+            arenas.len() + imports.len(),
+            arenas.len() * ARENA
+                + imports
+                    .iter()
+                    .map(|chunk| chunk.registered_bytes())
+                    .sum::<usize>(),
+        )
     }
     pub fn publish_code(&self, gpa: u64, pointer: *mut u8) -> Result<()> {
         let arenas = self.arenas.lock().unwrap();
@@ -575,6 +609,7 @@ impl Drop for Allocation {
         }
     }
 }
+#[cfg(target_arch = "aarch64")]
 pub(crate) fn publish(pointer: *mut u8, length: usize) {
     if length == 0 {
         return;
@@ -596,6 +631,11 @@ pub(crate) fn publish(pointer: *mut u8, length: usize) {
         core::arch::asm!("dsb ish", "isb", options(nostack));
     }
 }
+
+// x86 has coherent instruction/data caches. Entry/guest ordering remains the
+// transport and original algorithm's responsibility, without ARM maintenance.
+#[cfg(target_arch = "x86_64")]
+pub(crate) fn publish(_: *mut u8, _: usize) {}
 
 fn begin_alias(weak: &Weak<Vm>, hosts: &Mutex<usize>, pointer: *mut u8, length: usize) {
     let mut hosts = hosts.lock().unwrap();
@@ -660,7 +700,7 @@ mod retirement_tests {
         panic!("missing hardware alias");
     }
     #[test]
-    #[ignore = "requires real ARM64 Linux KVM and 4KiB host pages"]
+    #[ignore = "requires real same-ISA Linux KVM and 4KiB host pages"]
     fn page_leases_exclude_only_the_borrowed_page_and_preserve_overlapping_whole_leases() {
         let vm = Vm::shared().unwrap();
         let allocation = vm.allocate(4 * PAGE).unwrap();
@@ -693,7 +733,7 @@ mod retirement_tests {
     }
 
     #[test]
-    #[ignore = "requires real ARM64 Linux KVM and 4KiB host pages"]
+    #[ignore = "requires real same-ISA Linux KVM and 4KiB host pages"]
     fn retired_pages_coalesce_and_pressure_reuse_is_zero_in_both_aliases() {
         let vm = Vm::shared().unwrap();
         let slot = vm.slots.lock().unwrap().pop_first().unwrap();

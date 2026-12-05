@@ -1,0 +1,12 @@
+{
+  "target": "x86_64-unknown-linux-musl",
+  "built_on": "aarch64-apple-darwin",
+  "runtime_commit": "d7681be7c743d0c896d880e73f000dafe17571e1",
+  "rootfs_sha256": "40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+  "debian": true,
+  "sha256": {
+    "amd64-rootfs": "c39a4691ccc592ed54d93da4c1f009e37c42debf4e36e1679cffb60fafd225eb",
+    "rootfs.tar.gz": "40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+    "run-tests.sh": "79d7af275d9a9e1cfdf117b011b98f81775dddb99537155073d04cac4f89ec5f"
+  }
+}

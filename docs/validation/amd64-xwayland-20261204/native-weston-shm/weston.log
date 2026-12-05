@@ -1,0 +1,215 @@
+Date: 2026-12-04 UTC
+[11:59:23.117] weston 14.0.2
+               https://wayland.freedesktop.org
+               Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+               Build: 14.0.2
+[11:59:23.117] Command line: /usr/bin/weston --backend=headless --renderer=gl --width=640 --height=480 --shell=desktop-shell.so --xwayland --no-config --idle-time=0 --socket=trames-weston
+[11:59:23.117] OS: Linux, 6.14.8-2-pve, #1 SMP PREEMPT_DYNAMIC PMX 6.14.8-2 (2025-07-22T10:04Z), x86_64
+[11:59:23.117] Flight recorder: enabled
+[11:59:23.117] Starting with no config file.
+[11:59:23.117] Output repaint window is 7 ms maximum.
+[11:59:23.117] Loading module '/opt/sdk/usr/lib/x86_64-linux-gnu/libweston-14/headless-backend.so'
+[11:59:23.128] Loading module '/opt/sdk/usr/lib/x86_64-linux-gnu/libweston-14/gl-renderer.so'
+[11:59:23.184] Using rendering device: /dev/dri/renderD128
+[11:59:23.187] EGL version: 1.5
+[11:59:23.187] EGL vendor: Mesa Project
+[11:59:23.188] EGL client APIs: OpenGL OpenGL_ES 
+[11:59:23.188] EGL features:
+               EGL Wayland extension: yes
+               context priority: yes
+               buffer age: no
+               partial update: yes
+               swap buffers with damage: no
+               configless context: yes
+               surfaceless context: yes
+               dmabuf support: modifiers
+[11:59:23.194] GL version: OpenGL ES 3.2 Mesa 25.0.7-2
+[11:59:23.194] GLSL version: OpenGL ES GLSL ES 3.20
+[11:59:23.194] GL vendor: Intel
+[11:59:23.194] GL renderer: Mesa Intel(R) UHD Graphics 600 (GLK 2)
+[11:59:23.228] GL ES 3.2 - renderer features:
+               read-back format: ARGB8888
+               glReadPixels supports y-flip: yes
+               glReadPixels supports PBO: yes
+               wl_shm 10 bpc formats: yes
+               wl_shm 16 bpc formats: yes
+               wl_shm half-float formats: yes
+               internal R and RG formats: yes
+               OES_EGL_image_external: yes
+[11:59:23.228] Using GL renderer
+[11:59:23.228] Registered plugin API 'weston_windowed_output_api_headless_v2' of size 16
+[11:59:23.228] Color manager: no-op
+                 protocol support: no
+[11:59:23.228] Output 'headless' attempts EOTF mode SDR and colorimetry mode default.
+[11:59:23.228] Output 'headless' using color profile: stock sRGB color profile
+[11:59:23.230] Output 'headless' enabled with head(s) headless
+[11:59:23.230] Compositor capabilities:
+               arbitrary surface rotation: yes
+               screen capture uses y-flip: yes
+               cursor planes: no
+               arbitrary resolutions: no
+               view mask clipping: yes
+               explicit sync: yes
+               color operations: yes
+               presentation clock: CLOCK_MONOTONIC_RAW, id 4
+               presentation clock resolution: 0.000000001 s
+[11:59:23.230] Loading module '/opt/sdk/usr/lib/x86_64-linux-gnu/weston/desktop-shell.so'
+[11:59:23.230] Loading module '/opt/sdk/usr/lib/x86_64-linux-gnu/libweston-14/xwayland.so'
+[11:59:23.232] Registered plugin API 'weston_xwayland_v3' of size 32
+[11:59:23.232] Registered plugin API 'weston_xwayland_surface_v2' of size 24
+[11:59:23.232] xserver listening on display :0
+[11:59:23.232] launching '/usr/libexec/weston-keyboard'
+[11:59:23.235] launching '/usr/libexec/weston-desktop-shell'
+[11:59:23.273] launching '/usr/bin/Xwayland'
+could not load cursor 'dnd-move'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+could not load cursor 'dnd-move'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+[2606859.293] {Default Queue}  -> wl_display#1.get_registry(new id wl_registry#2)
+[2606859.339] {Default Queue}  -> wl_display#1.sync(new id wl_callback#3)
+[2606859.551] {Display Queue} wl_display#1.delete_id(3)
+[2606859.572] {Default Queue} wl_registry#2.global(1, "wl_compositor", 5)
+[2606859.585] {Default Queue}  -> wl_registry#2.bind(1, "wl_compositor", 4, new id [unknown]#4)
+[2606859.597] {Default Queue} wl_registry#2.global(2, "wl_subcompositor", 1)
+[2606859.608] {Default Queue} wl_registry#2.global(3, "wp_viewporter", 1)
+[2606859.619] {Default Queue}  -> wl_registry#2.bind(3, "wp_viewporter", 1, new id [unknown]#5)
+[2606859.646] {Default Queue} wl_registry#2.global(4, "zxdg_output_manager_v1", 2)
+[2606859.657] {Default Queue}  -> wl_registry#2.bind(4, "zxdg_output_manager_v1", 2, new id [unknown]#6)
+[2606859.668] {Default Queue} wl_registry#2.global(5, "wp_presentation", 1)
+[2606859.678] {Default Queue} wl_registry#2.global(6, "wp_single_pixel_buffer_manager_v1", 1)
+[2606859.698] {Default Queue} wl_registry#2.global(7, "wp_tearing_control_manager_v1", 1)
+[2606859.713] {Default Queue}  -> wl_registry#2.bind(7, "wp_tearing_control_manager_v1", 1, new id [unknown]#7)
+[2606859.724] {Default Queue} wl_registry#2.global(8, "zwp_relative_pointer_manager_v1", 1)
+[2606859.735] {Default Queue} wl_registry#2.global(9, "zwp_pointer_constraints_v1", 1)
+[2606859.745] {Default Queue} wl_registry#2.global(10, "zwp_input_timestamps_manager_v1", 1)
+[2606859.755] {Default Queue} wl_registry#2.global(11, "weston_capture_v1", 1)
+[2606859.766] {Default Queue} wl_registry#2.global(12, "wl_data_device_manager", 3)
+[2606859.776] {Default Queue} wl_registry#2.global(13, "wl_shm", 2)
+[2606859.787] {Default Queue}  -> wl_registry#2.bind(13, "wl_shm", 1, new id [unknown]#8)
+[2606859.803] {Default Queue} wl_registry#2.global(14, "wl_drm", 2)
+[2606859.814] {Default Queue} wl_registry#2.global(15, "zwp_linux_dmabuf_v1", 5)
+[2606859.825] {Default Queue} wl_registry#2.global(16, "zwp_linux_explicit_synchronization_v1", 2)
+[2606859.835] {Default Queue} wl_registry#2.global(17, "wl_output", 4)
+[2606859.847] {Default Queue}  -> wl_registry#2.bind(17, "wl_output", 4, new id [unknown]#9)
+[2606859.889] {Default Queue}  -> zxdg_output_manager_v1#6.get_xdg_output(new id zxdg_output_v1#10, wl_output#9)
+[2606859.900] {Default Queue} wl_registry#2.global(18, "zwp_input_panel_v1", 1)
+[2606859.910] {Default Queue} wl_registry#2.global(19, "zwp_text_input_manager_v1", 1)
+[2606859.921] {Default Queue} wl_registry#2.global(20, "xdg_wm_base", 5)
+[2606859.931] {Default Queue}  -> wl_registry#2.bind(20, "xdg_wm_base", 1, new id [unknown]#11)
+[2606859.942] {Default Queue} wl_registry#2.global(21, "weston_desktop_shell", 1)
+[2606859.953] {Default Queue} wl_callback#3.done(0)
+[2606860.185] {Default Queue}  -> wl_display#1.sync(new id wl_callback#3)
+[2606860.355] {Display Queue} wl_display#1.delete_id(3)
+[2606860.366] {Default Queue} discarded wl_shm#8.format(0)
+[2606860.375] {Default Queue} discarded wl_shm#8.format(1)
+[2606860.384] {Default Queue} discarded wl_shm#8.format(875709016)
+[2606860.392] {Default Queue} discarded wl_shm#8.format(875708993)
+[2606860.401] {Default Queue} discarded wl_shm#8.format(875714642)
+[2606860.410] {Default Queue} discarded wl_shm#8.format(875708754)
+[2606860.418] {Default Queue} discarded wl_shm#8.format(875714626)
+[2606860.427] {Default Queue} discarded wl_shm#8.format(875708738)
+[2606860.436] {Default Queue} discarded wl_shm#8.format(875710290)
+[2606860.444] {Default Queue} discarded wl_shm#8.format(875710274)
+[2606860.453] {Default Queue} discarded wl_shm#8.format(909199186)
+[2606860.461] {Default Queue} discarded wl_shm#8.format(842093913)
+[2606860.470] {Default Queue} discarded wl_shm#8.format(875713881)
+[2606860.479] {Default Queue} discarded wl_shm#8.format(842094158)
+[2606860.487] {Default Queue} discarded wl_shm#8.format(909203022)
+[2606860.496] {Default Queue} discarded wl_shm#8.format(875714126)
+[2606860.504] {Default Queue} discarded wl_shm#8.format(1448695129)
+[2606860.513] {Default Queue} discarded wl_shm#8.format(1448434008)
+[2606860.522] {Default Queue} discarded wl_shm#8.format(875708993)
+[2606860.530] {Default Queue} discarded wl_shm#8.format(808665665)
+[2606860.539] {Default Queue} discarded wl_shm#8.format(808665688)
+[2606860.548] {Default Queue} discarded wl_shm#8.format(1211384385)
+[2606860.556] {Default Queue} discarded wl_shm#8.format(1211384408)
+[2606860.565] {Default Queue} discarded wl_shm#8.format(942948929)
+[2606860.574] {Default Queue} discarded wl_shm#8.format(942948952)
+[2606860.582] {Default Queue} wl_output#9.geometry(0, 0, 640, 480, 0, "weston", "headless", 0)
+[2606860.607] {Default Queue} wl_output#9.scale(1)
+[2606860.618] {Default Queue} wl_output#9.mode(3, 640, 480, 60000)
+[2606860.628] {Default Queue} wl_output#9.name("headless")
+[2606860.639] {Default Queue} wl_output#9.description("headless")
+[2606860.648] {Default Queue} wl_output#9.done()
+[2606860.658] {Default Queue} zxdg_output_v1#10.logical_position(0, 0)
+[2606860.668] {Default Queue} zxdg_output_v1#10.logical_size(640, 480)
+[2606860.678] {Default Queue} zxdg_output_v1#10.name("headless")
+[2606860.709] {Default Queue} zxdg_output_v1#10.done()
+[2606860.741] {Default Queue} wl_callback#3.done(0)
+[2607019.625] {Default Queue}  -> wl_display#1.get_registry(new id wl_registry#3)
+[2607019.675] {Default Queue}  -> wl_display#1.sync(new id wl_callback#12)
+[2607019.874] {Display Queue} wl_display#1.delete_id(12)
+[2607019.890] {Default Queue} wl_registry#3.global(1, "wl_compositor", 5)
+[2607019.902] {Default Queue} wl_registry#3.global(2, "wl_subcompositor", 1)
+[2607019.912] {Default Queue} wl_registry#3.global(3, "wp_viewporter", 1)
+[2607019.922] {Default Queue} wl_registry#3.global(4, "zxdg_output_manager_v1", 2)
+[2607019.932] {Default Queue} wl_registry#3.global(5, "wp_presentation", 1)
+[2607019.942] {Default Queue} wl_registry#3.global(6, "wp_single_pixel_buffer_manager_v1", 1)
+[2607019.952] {Default Queue} wl_registry#3.global(7, "wp_tearing_control_manager_v1", 1)
+[2607019.962] {Default Queue} wl_registry#3.global(8, "zwp_relative_pointer_manager_v1", 1)
+[2607019.973] {Default Queue}  -> wl_registry#2.bind(8, "zwp_relative_pointer_manager_v1", 1, new id [unknown]#13)
+[2607019.984] {Default Queue} wl_registry#3.global(9, "zwp_pointer_constraints_v1", 1)
+[2607019.994] {Default Queue}  -> wl_registry#2.bind(9, "zwp_pointer_constraints_v1", 1, new id [unknown]#14)
+[2607020.005] {Default Queue} wl_registry#3.global(10, "zwp_input_timestamps_manager_v1", 1)
+[2607020.015] {Default Queue} wl_registry#3.global(11, "weston_capture_v1", 1)
+[2607020.026] {Default Queue} wl_registry#3.global(12, "wl_data_device_manager", 3)
+[2607020.036] {Default Queue} wl_registry#3.global(13, "wl_shm", 2)
+[2607020.046] {Default Queue} wl_registry#3.global(14, "wl_drm", 2)
+[2607020.055] {Default Queue} wl_registry#3.global(15, "zwp_linux_dmabuf_v1", 5)
+[2607020.065] {Default Queue} wl_registry#3.global(16, "zwp_linux_explicit_synchronization_v1", 2)
+[2607020.082] {Default Queue} wl_registry#3.global(17, "wl_output", 4)
+[2607020.092] {Default Queue} wl_registry#3.global(18, "zwp_input_panel_v1", 1)
+[2607020.102] {Default Queue} wl_registry#3.global(19, "zwp_text_input_manager_v1", 1)
+[2607020.115] {Default Queue} wl_registry#3.global(20, "xdg_wm_base", 5)
+[2607020.125] {Default Queue} wl_registry#3.global(21, "weston_desktop_shell", 1)
+[2607020.135] {Default Queue} wl_callback#12.done(0)
+[11:59:23.475] xfixes version: 6.0
+[11:59:23.512] created wm, root 552
+[2607059.245] {Default Queue} wl_registry#3.global(22, "xwayland_shell_v1", 1)
+[2607059.264] {Default Queue} wl_registry#2.global(22, "xwayland_shell_v1", 1)
+[2607059.278] {Default Queue}  -> wl_registry#2.bind(22, "xwayland_shell_v1", 1, new id [unknown]#12)
+[2607085.206] {Default Queue}  -> wl_shm#8.create_pool(new id wl_shm_pool#15, fd 5, 324848)
+[2607085.246] {Default Queue}  -> wl_shm_pool#15.create_buffer(new id wl_buffer#16, 0, 316, 257, 1264, 0)
+[2607085.258] {Default Queue}  -> wl_shm_pool#15.destroy()
+[2607085.681] {Default Queue}  -> wl_compositor#4.create_surface(new id wl_surface#17)
+[2607085.704] {Default Queue}  -> xwayland_shell_v1#12.get_xwayland_surface(new id xwayland_surface_v1#18, wl_surface#17)
+[2607085.753] {Default Queue}  -> xwayland_surface_v1#18.set_serial(1, 0)
+[2607085.764] {Default Queue}  -> wl_surface#17.commit()
+[2607085.784] {Default Queue}  -> wp_tearing_control_manager_v1#7.get_tearing_control(new id wp_tearing_control_v1#19, wl_surface#17)
+[2607085.799] {Default Queue}  -> wl_surface#17.set_input_region(nil)
+[2607085.901] {Default Queue}  -> wl_shm#8.create_pool(new id wl_shm_pool#20, fd 5, 153600)
+[2607085.912] {Default Queue}  -> wl_shm_pool#20.create_buffer(new id wl_buffer#21, 0, 240, 160, 960, 1)
+[2607085.938] {Default Queue}  -> wl_shm_pool#20.destroy()
+[2607094.119] {Default Queue}  -> wl_shm#8.create_pool(new id wl_shm_pool#22, fd 5, 324848)
+[2607094.152] {Default Queue}  -> wl_shm_pool#22.create_buffer(new id wl_buffer#23, 0, 316, 257, 1264, 0)
+[2607094.164] {Default Queue}  -> wl_shm_pool#22.destroy()
+[2607094.538] {Default Queue}  -> wl_surface#17.attach(wl_buffer#16, 0, 0)
+[2607094.549] {Default Queue}  -> wl_surface#17.damage_buffer(0, 0, 316, 257)
+[2607094.560] {Default Queue}  -> wl_surface#17.frame(new id wl_callback#24)
+[2607094.570] {Default Queue}  -> wl_surface#17.commit()
+[2607095.169] {Display Queue} wl_display#1.delete_id(15)
+[2607095.184] {Display Queue} wl_display#1.delete_id(20)
+[2607095.194] {Display Queue} wl_display#1.delete_id(22)
+[2607095.203] {Default Queue} discarded wl_surface#17.enter(wl_output#9)
+[2607111.919] {Display Queue} wl_display#1.delete_id(24)
+[2607111.965] {Default Queue} wl_buffer#16.release()
+[2607111.978] {Default Queue} wl_callback#24.done(4015311333)
+[2607112.073] {Default Queue}  -> wl_surface#17.attach(wl_buffer#23, 0, 0)
+[2607112.086] {Default Queue}  -> wl_surface#17.damage_buffer(0, 0, 316, 257)
+[2607112.097] {Default Queue}  -> wl_surface#17.frame(new id wl_callback#24)
+[2607112.107] {Default Queue}  -> wl_surface#17.commit()
+[2607137.913] {Display Queue} wl_display#1.delete_id(24)
+[2607137.963] {Default Queue} wl_buffer#23.release()
+[2607137.976] {Default Queue} wl_callback#24.done(4015311361)
+[2608142.921] {Default Queue}  -> wl_buffer#23.destroy()
+[2611808.012] {Default Queue}  -> wl_buffer#21.destroy()
+[2611808.400] {Default Queue}  -> wl_buffer#16.destroy()
+[2611808.439] {Default Queue}  -> wp_tearing_control_v1#19.destroy()
+[2611808.450] {Default Queue}  -> xwayland_surface_v1#18.destroy()
+[2611808.460] {Default Queue}  -> wl_surface#17.destroy()
+[11:59:28.263] caught signal 15
+[11:59:28.263] xserver exited, will restart on demand
+(EE) failed to read Wayland events: Broken pipe
+[11:59:28.264] BUG: finalizing a layer with views still on it.

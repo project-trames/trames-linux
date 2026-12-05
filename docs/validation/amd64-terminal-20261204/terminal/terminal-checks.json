@@ -1,0 +1,9 @@
+[
+  "initial-window-size",
+  "resize-and-guest-sigwinch",
+  "foreground-child-signal-dispositions",
+  "ctrl-c-foreground-child-reaped-shell-alive",
+  "detach-restores-host-terminal",
+  "reattach-preserves-shell",
+  "shell-exit-restores-host-terminal"
+]

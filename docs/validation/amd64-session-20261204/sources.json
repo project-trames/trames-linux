@@ -1,0 +1,11 @@
+{
+  "runtime_commit": "727b4f5d9f4a6e8e28830b8687d6ebd011eab14b",
+  "files": {
+    "Cargo.lock": "9e8972e86df448aa5727248794bec4d8caab0bb554f6f7e0eec74a9fb94bf65f",
+    "crates/trames-kvm/Cargo.toml": "25704cc0c21f62236c6097761a2e6d6e2bac4ad8f5e13a57319c3fd008a0e5c1",
+    "crates/trames-kvm/examples/amd64-session.rs": "68d310fc1ea06ed1bc37206b4f7f86a15b99a1d79f59dfb0278cfde8c9105d5e",
+    "crates/trames-kvm/tests/amd64-session.S": "214f77bca0e61462b7d15bd5d12b74706007947c6dfba8f52af5824afddf72fc",
+    "crates/trames-kvm/tests/amd64-session.ld": "3963a195655e8c18e824817302e017d5748e2abbd992544b41bc311392acf857",
+    "scripts/build-amd64-session-tests.py": "5dd886a4a2ec1f5c7bdad370cddb5322550e19c475e9febcbb7333147d527615"
+  }
+}

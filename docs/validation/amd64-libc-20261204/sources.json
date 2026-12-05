@@ -1,0 +1,8 @@
+{
+  "runtime_commit": "6c57296a7e991096a87e42b313d7607d3f6bb43c",
+  "files": {
+    "crates/trames-kvm/examples/amd64-session.rs": "6b32eb91b1c09fb321cfe6e781bd64ffd01cd75d521bd65a424724b48b0daa6c",
+    "crates/trames-kvm/tests/amd64-session-libc.c": "9f644505fb5d15445780cb38bcd40934e3aa3f5f6c7052061adbf852bb9f76c4",
+    "scripts/build-amd64-session-tests.py": "e5a0d446b768ff094ce1258fb554718dc5320b934470af31ebb6f003055d6e91"
+  }
+}

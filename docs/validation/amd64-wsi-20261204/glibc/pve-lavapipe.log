@@ -1,0 +1,12 @@
+Running as unit: trames-amd64-wsi-lavapipe-glibc-20261204.service
+{"case": "private-xvfb-started", "passed": true, "guest_libc": "glibc", "driver": "lavapipe", "physical_gpu_qualified": false}
+{"case": "native", "passed": true, "guest_libc": "glibc", "driver": "lavapipe", "physical_gpu_qualified": false, "frames": 16, "pixels": "pixels: 320x240 green", "host_close": false}
+{"case": "kvm-1", "passed": true, "guest_libc": "glibc", "driver": "lavapipe", "physical_gpu_qualified": false, "frames": 16, "pixels": "pixels: 320x240 green", "host_close": false}
+{"case": "kvm-4", "passed": true, "guest_libc": "glibc", "driver": "lavapipe", "physical_gpu_qualified": false, "frames": 16, "pixels": "pixels: 320x240 green", "host_close": false}
+{"case": "kvm-4-close", "passed": true, "guest_libc": "glibc", "driver": "lavapipe", "physical_gpu_qualified": false, "frames": 16, "pixels": "pixels: 320x240 green", "host_close": true}
+amd64 X11 Vulkan pixel acceptance passed
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 2.809s
+CPU time consumed: 2.469s
+Memory peak: 138.2M (swap: 0B)

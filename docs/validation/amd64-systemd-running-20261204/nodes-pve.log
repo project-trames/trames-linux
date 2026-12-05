@@ -1,0 +1,12 @@
+Running as unit: trames-amd64-nodes-20261204.service
+amd64-session: OK
+session-nodes.elf: OK
+run-tests.sh: OK
+nodes-amd64 ok
+nodes exit=Exit { code: 0, instructions: 0 }, stdout=[{"hardware_executed":true,"production_session":true,"mknod":true,"mknodat":true,"fifo_lifecycle":true}
+110, 111, 100, 101, 115, 45, 97, 109, 100, 54, 52, 32, 111, 107, 10], stderr=[], syscalls=44
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 302ms
+CPU time consumed: 281ms
+Memory peak: 5.4M (swap: 0B)

@@ -1,0 +1,5 @@
+{
+  "guest_libc": "musl",
+  "native_libc": "glibc",
+  "reference": "same original C source; native GNU driver, selected guest libc/loader/ICD"
+}

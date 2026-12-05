@@ -1,0 +1,4 @@
+{
+  "crates/trames-kvm/examples/amd64-store.rs": "d209d1728e4c0f4d4a42e9129d4689e9609e9d58deaace5ea3726277e26770da",
+  "scripts/validate-amd64-apps.py": "d2216a0ad9d1c8bdf0fd4d45ea9814b96189b8597b0946a3125abf600b717463"
+}

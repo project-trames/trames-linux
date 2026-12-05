@@ -1,0 +1,10 @@
+[
+  "/usr/bin/weston",
+  "--backend=x11",
+  "--renderer=pixman",
+  "--width=320",
+  "--height=240",
+  "--shell=kiosk-shell.so",
+  "--socket=interop",
+  "--config=/run/weston.ini"
+]

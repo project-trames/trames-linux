@@ -1,0 +1,85 @@
+{
+  "index_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+  "packages": [
+    {
+      "Package": "libice6",
+      "Version": "2:1.1.1-1",
+      "Filename": "pool/main/libi/libice/libice6_1.1.1-1_amd64.deb",
+      "SHA256": "38185997162793b5dfb768644badc57852879784a2f9d83c6c4e47efa5e36698",
+      "Size": "65376",
+      "Depends": "libc6 (>= 2.38), x11-common"
+    },
+    {
+      "Package": "libsm6",
+      "Version": "2:1.2.6-1",
+      "Filename": "pool/main/libs/libsm/libsm6_1.2.6-1_amd64.deb",
+      "SHA256": "03038b3002e6f44322554e335d60d8ff87acfcf2e21c904b6866610a9913ee00",
+      "Size": "37264",
+      "Depends": "libc6 (>= 2.14), libice6 (>= 1:1.0.0), libuuid1 (>= 2.16)"
+    },
+    {
+      "Package": "libutempter0",
+      "Version": "1.2.1-4",
+      "Filename": "pool/main/libu/libutempter/libutempter0_1.2.1-4_amd64.deb",
+      "SHA256": "e0b2cac30eca88d6297c8fae18dcc5890ab61bf6e9a6321a975da31daf48e79e",
+      "Size": "9112",
+      "Depends": "libc6 (>= 2.34)"
+    },
+    {
+      "Package": "libxaw7",
+      "Version": "2:1.0.16-1",
+      "Filename": "pool/main/libx/libxaw/libxaw7_1.0.16-1_amd64.deb",
+      "SHA256": "e79f3ab51ecbbfd3414a0568a8947ac59a29c30d631e6c7b6e07ea46e688c047",
+      "Size": "211848",
+      "Depends": "libc6 (>= 2.34), libx11-6, libxext6, libxmu6 (>= 2:1.1.3), libxpm4, libxt6t64"
+    },
+    {
+      "Package": "libxinerama1",
+      "Version": "2:1.1.4-3+b4",
+      "Filename": "pool/main/libx/libxinerama/libxinerama1_1.1.4-3+b4_amd64.deb",
+      "SHA256": "49d4e1628960407b8be2880a42428e7629801715a8a5697d42c0b0ca0a479911",
+      "Size": "15992",
+      "Depends": "libc6 (>= 2.4), libx11-6 (>= 2:1.6.0), libxext6"
+    },
+    {
+      "Package": "libxmu6",
+      "Version": "2:1.1.3-3+b4",
+      "Filename": "pool/main/libx/libxmu/libxmu6_1.1.3-3+b4_amd64.deb",
+      "SHA256": "cfdf1dee8f9abd87f503222fc8b04a30ce820fb1255247b7c3a28ff9c244431a",
+      "Size": "58972",
+      "Depends": "libc6 (>= 2.14), libx11-6, libxext6, libxt6t64"
+    },
+    {
+      "Package": "libxpm4",
+      "Version": "1:3.5.17-1+deb13u1",
+      "Filename": "pool/main/libx/libxpm/libxpm4_3.5.17-1+deb13u1_amd64.deb",
+      "SHA256": "d2f8933b552e7a282bbc32bc7545628195c4a3692a20ad0e232cc5fee9130790",
+      "Size": "55912",
+      "Depends": "libc6 (>= 2.38), libx11-6"
+    },
+    {
+      "Package": "libxt6t64",
+      "Version": "1:1.2.1-1.2+b2",
+      "Filename": "pool/main/libx/libxt/libxt6t64_1.2.1-1.2+b2_amd64.deb",
+      "SHA256": "a1f4557c03113681ee24863495adc244cecec95fe3ab7256ce76e87320157300",
+      "Size": "188232",
+      "Depends": "libc6 (>= 2.33), libice6 (>= 1:1.0.0), libsm6, libx11-6"
+    },
+    {
+      "Package": "libxft2",
+      "Version": "2.3.6-1+b4",
+      "Filename": "pool/main/x/xft/libxft2_2.3.6-1+b4_amd64.deb",
+      "SHA256": "0226da7b9186ab7a9f78efcbbefa7ce3b3b398745e1909e124a3d58471fa0edc",
+      "Size": "54516",
+      "Depends": "libc6 (>= 2.14), libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.3.5), libx11-6, libxrender1"
+    },
+    {
+      "Package": "xterm",
+      "Version": "398-1",
+      "Filename": "pool/main/x/xterm/xterm_398-1_amd64.deb",
+      "SHA256": "633a43579b5d5445472fb01f897c10b33976ea27f54384848415cb706e74d381",
+      "Size": "876256",
+      "Depends": "xbitmaps, libc6 (>= 2.34), libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.2.1), libice6 (>= 1:1.0.0), libtinfo6 (>= 6), libutempter0 (>= 1.1.5), libx11-6, libxaw7 (>= 2:1.0.16), libxext6, libxft2 (>> 2.1.1), libxinerama1 (>= 2:1.1.4), libxmu6 (>= 2:1.1.3), libxpm4, libxt6t64"
+    }
+  ]
+}

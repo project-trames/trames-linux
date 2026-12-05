@@ -1,0 +1,15 @@
+{
+  "target": "x86_64-unknown-linux-musl",
+  "built_on": "aarch64-apple-darwin",
+  "runtime_commit": "4acf27d660ffc2fc0d11abe569595a0633b9cd77",
+  "rootfs_sha256": "27694aaa55fd7a9e3ef596e0ad4eb66802308bb20172b17030cd5f4d8ae9bac2",
+  "sha256": {
+    "trames": "b58b358d2128e9bcae50aea20eb309f60a87a27ceb7a49f5c41cd6eac5b589c8",
+    "kvm-tests": "8236929ca2dc2cde27015d0e8245dc5f718620206c894217336e908792d73b00",
+    "app-tests": "d76c1b17e363dc0771547459ad1e55a9053de6d2ce92043d1463e632ca67e64e",
+    "guest-trames": "667938a079a05eb5aa9c7ad921e5df2480360b997241d76d59049c2faa24ccfb",
+    "guest-arm64": "a4b9b27406c93d524a3bbebfe3ec5c50caf5ef3f6dc2003979d3e915eba5da8e",
+    "rootfs.tar.gz": "27694aaa55fd7a9e3ef596e0ad4eb66802308bb20172b17030cd5f4d8ae9bac2",
+    "validate-amd64-cli.py": "098c91f0e29cea46cd2cd74ca3956cee5991e28fe827ff3fd6bc6eff244fb13c"
+  }
+}

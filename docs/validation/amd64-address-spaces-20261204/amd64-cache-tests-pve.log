@@ -1,0 +1,26 @@
+Running as unit: trames-amd64-cache-tests-20261204-001.service
+
+running 9 tests
+test x86_64::cpu::tests::cpu_trait_uses_canonical_memory_cow_and_permissions ... ok
+test x86_64::cpu::tests::public_cpu_interrupts_uncooperative_code_and_retires_handles ... ok
+test x86_64::engine::tests::assignment_keeps_short_syscall_budget_and_rearms_shorter_deadline ... ok
+test x86_64::engine::tests::cached_root_revalidates_inactive_protection_replacement_and_cow ... ok
+test x86_64::engine::tests::cached_roots_are_bounded_and_retire_only_after_observed_flush ... ok
+test x86_64::engine::tests::cached_roots_isolate_same_addresses_without_repeated_shadow_faults ... ok
+test x86_64::engine::tests::hidden_software_breakpoint_is_replayed_only_by_its_original_task ... ok
+test x86_64::engine::tests::host_byte_lease_returns_wait_and_recovers_after_original_wakeup ... ok
+test x86_64::engine::tests::pending_hard_exceptions_finish_before_task_transfer ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.34s
+
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 360ms
+CPU time consumed: 215ms
+Memory peak: 2.7M (swap: 0B)
+running
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6531         225          84        1381        1243
+Swap:           7771         716        7055
+some avg10=0.00 avg60=0.00 avg300=0.00 total=5179663
+full avg10=0.00 avg60=0.00 avg300=0.00 total=4600594

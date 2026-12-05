@@ -1,0 +1,17 @@
+{
+  "build_host": "macOS-27.0.1-arm64-arm-64bit",
+  "target": "x86_64-linux-gnu",
+  "runtime_commit": "05520a706fd13a3a8a043bdff3f104b85db7b5cf",
+  "runner_sha256": "106945eabc9f666e2d3d3e9e0b9cd8020764ca757406959a2ca25bca55005dbd",
+  "wsi_manifest_sha256": "86c3685c4a322943b58f0311c87dec2238164ec63639b7fdafcc9520e9e89793",
+  "sources": {
+    "tests/fixtures/desktop-client.c": "c346d428ccb9305aa609b0f05dfca5ce595afb4e6d71068cce8d580c8bfb1310",
+    "tests/fixtures/interop-client.c": "5bfda05ffdd1723ba43a128aa246a7fd2a0e5644b25037289643a604039de77e",
+    "tests/fixtures/desktop-probe.c": "bf5d9e486ec03de85bb52b8921b08335dc046668ad2231a134576f4dcc227c63",
+    "tests/fixtures/interop-xclip.c": "fe3ace26f8aeacee28b2857d50b9543da39e0ea51ce149fd73c2ecb7cd80d170",
+    "docs/validation/windows-20261127/interop-release/tools/xdg-shell-protocol.c": "ca9058caf606fcf97a04a8fcf9255cb7fd3146b6d3dbbff2b5ad36c4a7a2f7aa",
+    "docs/validation/windows-20261127/interop-release/tools/xdg-shell-client-protocol.h": "068108d7b2a0340585a4471b807e906a2e568f24e21681c733bba53759afce95",
+    "docs/validation/windows-20261127/interop-release/tools/text-input-v3-protocol.c": "011e67316fb3c9c7676141c8f6a5554cee29bb5018811e139b61ebf5f14ca91d",
+    "docs/validation/windows-20261127/interop-release/tools/text-input-v3-client-protocol.h": "54829f1dcb2002ea303baa3e14811c709e90de7b067513b5f7d942029d454ad8"
+  }
+}

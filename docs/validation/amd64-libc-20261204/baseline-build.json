@@ -1,0 +1,15 @@
+{
+  "target": "x86_64-unknown-linux-musl",
+  "built_on": "aarch64-apple-darwin",
+  "guest_task_profile": "amd64",
+  "production_session": true,
+  "musl_archive_sha256": "e699c64b0c6b427d89ad5bf767bf78beb30c19930c5dedff635951636e8f9f70",
+  "runtime_commit": "727b4f5d9f4a6e8e28830b8687d6ebd011eab14b",
+  "sha256": {
+    "amd64-session": "bf03629592141c53824aec7fae177d51c6922b7a7a5bdee03fbac09a91771e38",
+    "session-main.elf": "45a7f3089923285bc5527357831ffc7c8156c204bb8829e9ef96cea5de6d09e7",
+    "session-child.elf": "5a4995a028d8a63d996f8c255cd3cab51026ee370f2300f6d75edfdf8ebc2ee8",
+    "session-libc.elf": "1fba92618971f3f4ee7a8c1099ec1cd3c278bdfa7f4d50058f3dcf91200a6fbc",
+    "run-tests.sh": "c25f152d2374ba680784efd443f63908a219eb3b018864bb2fe532d39fba7600"
+  }
+}

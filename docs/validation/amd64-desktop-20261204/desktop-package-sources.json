@@ -1,0 +1,69 @@
+{
+  "index_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+  "packages": [
+    {
+      "Package": "libffi8",
+      "Version": "3.4.8-2",
+      "Filename": "pool/main/libf/libffi/libffi8_3.4.8-2_amd64.deb",
+      "SHA256": "0ebdc340de33333639c3c63874cd4b15ac2e83dfa1ef3053b7eefaf4919f4f68",
+      "Size": "24144",
+      "Depends": "libc6 (>= 2.34)"
+    },
+    {
+      "Package": "libxcb-xkb1",
+      "Version": "1.17.0-2+b1",
+      "Filename": "pool/main/libx/libxcb/libxcb-xkb1_1.17.0-2+b1_amd64.deb",
+      "SHA256": "a46b8d860fbff32c8021dac6036d83859c24ad8700cd1b977cda116d37a2dd35",
+      "Size": "129972",
+      "Depends": "libc6 (>= 2.14), libxcb1"
+    },
+    {
+      "Package": "libxcb-xtest0",
+      "Version": "1.17.0-2+b1",
+      "Filename": "pool/main/libx/libxcb/libxcb-xtest0_1.17.0-2+b1_amd64.deb",
+      "SHA256": "b8e5d12f3971b597baaea83332e231db7cf52ef0a18a3705925273c0f98492c4",
+      "Size": "104412",
+      "Depends": "libc6 (>= 2.4), libxcb1"
+    },
+    {
+      "Package": "libxcb-xtest0-dev",
+      "Version": "1.17.0-2+b1",
+      "Filename": "pool/main/libx/libxcb/libxcb-xtest0-dev_1.17.0-2+b1_amd64.deb",
+      "SHA256": "387d88409c85b125e04553500ff0a9d37d65bac3bf410f5d9931f3a6076379e4",
+      "Size": "104912",
+      "Depends": "libxcb-xtest0 (= 1.17.0-2+b1), libxcb1-dev"
+    },
+    {
+      "Package": "libxkbcommon-x11-0",
+      "Version": "1.7.0-2",
+      "Filename": "pool/main/libx/libxkbcommon/libxkbcommon-x11-0_1.7.0-2_amd64.deb",
+      "SHA256": "b5cff6287d0d90b66224edfb7208709c5d35511215d87d2836919e4f7d367653",
+      "Size": "16184",
+      "Depends": "libxkbcommon0 (= 1.7.0-2), libc6 (>= 2.17), libxcb-xkb1, libxcb1 (>= 1.6)"
+    },
+    {
+      "Package": "libxkbcommon0",
+      "Version": "1.7.0-2",
+      "Filename": "pool/main/libx/libxkbcommon/libxkbcommon0_1.7.0-2_amd64.deb",
+      "SHA256": "f75ee544f55acc6a271debfab3ea4ae0458afc89d81cfe1a71137e07d4895b86",
+      "Size": "112700",
+      "Depends": "xkb-data, libc6 (>= 2.38)"
+    },
+    {
+      "Package": "libwayland-client0",
+      "Version": "1.23.1-3",
+      "Filename": "pool/main/w/wayland/libwayland-client0_1.23.1-3_amd64.deb",
+      "SHA256": "d1607e1db1a7c5378a2e5c6ae7b20f64dc6acf134f953d84a7f5204b74339f33",
+      "Size": "26816",
+      "Depends": "libc6 (>= 2.38), libffi8 (>= 3.4)"
+    },
+    {
+      "Package": "libwayland-dev",
+      "Version": "1.23.1-3",
+      "Filename": "pool/main/w/wayland/libwayland-dev_1.23.1-3_amd64.deb",
+      "SHA256": "66055b7df9a6c4b15fe0b52a42a76680bb4d0f4d1083800e7cd7ba26e59e68ed",
+      "Size": "73892",
+      "Depends": "libwayland-client0 (= 1.23.1-3), libwayland-server0 (= 1.23.1-3), libwayland-cursor0 (= 1.23.1-3), libwayland-egl1 (= 1.23.1-3), libwayland-bin (= 1.23.1-3), libffi-dev"
+    }
+  ]
+}

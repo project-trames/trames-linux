@@ -1,0 +1,11 @@
+Running as unit: trames-amd64-cache-trace-20261204-001.service
+{"exit": -9, "timeout": true, "lines": 10003, "output": "apt-cache-trace-001"}
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 25.132s
+CPU time consumed: 24.996s
+Memory peak: 93.8M (swap: 0B)
+running
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6543         205          84        1389        1230
+Swap:           7771         716        7055

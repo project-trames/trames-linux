@@ -1,0 +1,36 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling cpufeatures v0.2.17
+   Compiling trames-shared v1.3.0 (/Users/main/dev/trames/target/amd64-research/runtime/crates/trames-shared)
+   Compiling libz-sys v1.1.33
+   Compiling liblzma-sys v0.4.9
+   Compiling openssl-sys v0.9.118
+   Compiling sha2 v0.10.9
+   Compiling trames-memory v1.3.0 (/Users/main/dev/trames/target/amd64-research/runtime/crates/trames-memory)
+   Compiling syn v3.0.7
+   Compiling serde_derive v1.0.229
+   Compiling serde v1.0.229
+   Compiling trames-bridge v1.3.0 (/Users/main/dev/trames/target/amd64-research/runtime/crates/trames-bridge)
+   Compiling trames-accel v1.3.0 (/Users/main/dev/trames/target/amd64-research/runtime/crates/trames-accel)
+    Finished `test` profile [unoptimized] target(s) in 2.79s
+     Running unittests src/lib.rs (../cli-distro-arm-check/debug/build/trames-accel/c9d7bcb0def34940/out/trames_accel-c9d7bcb0def34940)
+
+running 15 tests
+test native::tests::rejection_and_invalid_large_ranges_have_no_memory_effects ... ok
+test native::tests::cached_stub_tokens_follow_live_backing_aliases_and_eof_checks ... ok
+test native::tests::early_stops_and_precise_fault_leave_destination_untouched ... ok
+test native::raw_reads::tests::word_boundaries_and_early_nul_match_the_original_catalog_algorithms ... ok
+test native::tests::copy_overlap_cow_and_tagged_return_are_preserved ... ok
+test native::tests::folded_validation_keeps_former_page_and_256_byte_aliases ... ok
+test native::tests::device_transport_defers_without_effects_and_rechecks_code_before_authorization ... ok
+test native::tests::cached_stubs_recheck_pages_across_fork_remap_protection_and_cross_page_mutation ... ok
+test native::tests::timing_is_optional_without_changing_counts_or_memory ... ok
+test native::tests::zero_length_fill_does_not_access_an_unmapped_destination ... ok
+test native::tests::searches_stop_at_reached_pages_preserve_tags_and_fault_at_reached_unmapped_pages ... ok
+test native::tests::all_pure_entries_match_coordinator_on_parallel_views ... ok
+test native::tests::bulk_ceiling_copy_move_fill_search_and_first_invalid_page ... ok
+test native::tests::huge_compare_search_bounds_stop_early_and_complete_past_old_ceiling ... ok
+test native::tests::multi_megabyte_copy_retires_one_native_entry_and_reverse_overflow_is_a_fault ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 28 filtered out; finished in 0.05s
+

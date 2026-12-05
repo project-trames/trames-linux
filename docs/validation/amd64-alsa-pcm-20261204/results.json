@@ -1,0 +1,62 @@
+[
+  {
+    "case": "playback/native",
+    "passed": true,
+    "code": 0,
+    "stdout": "playback:960 frames\n",
+    "stderr": ""
+  },
+  {
+    "case": "playback/kvm/1-workers",
+    "passed": true,
+    "code": 0,
+    "stdout": "playback:960 frames\n",
+    "stderr": "",
+    "samples_sha256": "fbda3880735221a64bb3503bdfebb3bf8af25a37afb6214a76722ebf0360d1cc"
+  },
+  {
+    "case": "playback/kvm/4-workers",
+    "passed": true,
+    "code": 0,
+    "stdout": "playback:960 frames\n",
+    "stderr": "",
+    "samples_sha256": "fbda3880735221a64bb3503bdfebb3bf8af25a37afb6214a76722ebf0360d1cc"
+  },
+  {
+    "case": "capture/native",
+    "passed": true,
+    "code": 0,
+    "stdout": "capture:960 frames\n",
+    "stderr": ""
+  },
+  {
+    "case": "capture/kvm/1-workers",
+    "passed": true,
+    "code": 0,
+    "stdout": "capture:960 frames\n",
+    "stderr": "",
+    "samples_sha256": null
+  },
+  {
+    "case": "capture/kvm/4-workers",
+    "passed": true,
+    "code": 0,
+    "stdout": "capture:960 frames\n",
+    "stderr": "",
+    "samples_sha256": null
+  },
+  {
+    "case": "disabled-by-default",
+    "passed": true,
+    "code": 1,
+    "stdout": "",
+    "stderr": "snd_pcm_open(&pcm,argv[1],capture?SND_PCM_STREAM_CAPTURE:SND_PCM_STREAM_PLAYBACK,0): No such device\n"
+  },
+  {
+    "case": "capture-not-granted",
+    "passed": true,
+    "code": 1,
+    "stdout": "",
+    "stderr": "snd_pcm_hw_params(pcm,hw): Permission denied\n"
+  }
+]

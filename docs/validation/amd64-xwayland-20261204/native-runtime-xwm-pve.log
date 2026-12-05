@@ -1,0 +1,14 @@
+Running as unit: trames-amd64-native-runtime-xwm-20261204.service
+Traceback (most recent call last):
+  File "/var/tmp/trames-amd64-xwayland-alarm-20261204/xwayland-native-runtime.py", line 171, in <module>
+    child.expect(b'native-runtime-xwm: ',seconds=15)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trames-amd64-xwayland-alarm-20261204/validate-desktop.py", line 57, in expect
+    self.drain();raise RuntimeError('missing '+repr(marker)+'; '+repr(self.data[-300:]))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: missing b'native-runtime-xwm: '; b''
+Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+Service runtime: 1.929s
+CPU time consumed: 1.806s
+Memory peak: 142.9M (swap: 0B)

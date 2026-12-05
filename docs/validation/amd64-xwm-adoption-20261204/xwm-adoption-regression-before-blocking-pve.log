@@ -1,0 +1,14 @@
+Running as unit: trames-amd64-adoption-regression-before-20261204b.service
+Traceback (most recent call last):
+  File "/var/tmp/trames-amd64-xwm-adoption-20261204/xwayland-adoption-test.py", line 173, in <module>
+    child.expect(b'adopted-repaint-pixel',seconds=15)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trames-amd64-xwm-adoption-20261204/validate-desktop.py", line 57, in expect
+    self.drain();raise RuntimeError('missing '+repr(marker)+'; '+repr(self.data[-300:]))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: missing b'adopted-repaint-pixel'; b'mapped-before-xwm\n'
+Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+Service runtime: 6.910s
+CPU time consumed: 2.158s
+Memory peak: 122.1M (swap: 0B)

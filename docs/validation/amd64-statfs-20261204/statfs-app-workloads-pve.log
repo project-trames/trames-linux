@@ -1,0 +1,29 @@
+Running as unit: trames-amd64-app-workloads-20261204-001.service
+Application records: /var/tmp/trames-amd64-apps-20261204/statfs-apps/workloads-_cz0tfrt
+before exit= 0
+memory exit= 0
+start exit= 0
+python-workload exit= 1
+stop exit= 0
+stopped exit= 0
+Traceback (most recent call last):
+  File "/var/tmp/trames-amd64-apps-20261204/validate-amd64-apps.py", line 81, in <module>
+    assert run('python-workload', *prefix, '/usr/bin/python3', '-c',
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               (options.fixtures / 'amd64-python.py').read_text(), timeout=90) == b'python-amd64 ok\n'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trames-amd64-apps-20261204/validate-amd64-apps.py", line 48, in run
+    assert code == 0, (label, stdout[-4096:].decode(errors='replace'), stderr[-4096:].decode(errors='replace'))
+           ^^^^^^^^^
+AssertionError: ('python-workload', '', 'Traceback (most recent call last):\n  File "<string>", line 62, in <module>\n    region.flush()\n    ~~~~~~~~~~~~^^\nOSError: [Errno 38] Function not implemented\n')
+Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+Service runtime: 11.420s
+CPU time consumed: 11.182s
+Memory peak: 96.2M (swap: 0B)
+running
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6574         326          84        1237        1199
+Swap:           7771         722        7049
+some avg10=0.00 avg60=0.00 avg300=0.00 total=5281644
+full avg10=0.00 avg60=0.00 avg300=0.00 total=4697627

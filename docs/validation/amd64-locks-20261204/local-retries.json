@@ -1,0 +1,54 @@
+{
+  "amd": [
+    {
+      "test": "direct::ip_message::tests::raw_ip_nonblocking_timeout_and_netlink_exclusion_use_existing_semantics",
+      "exit": 0
+    },
+    {
+      "test": "direct::event_tests::stable_socket_data_and_would_block_do_not_self_wake_topology_waiters",
+      "exit": 0
+    },
+    {
+      "test": "direct::ip_message::tests::ip_admission_preserves_empty_batch_errors_nonblocking_timeout_and_netlink_boundary",
+      "exit": 0
+    },
+    {
+      "test": "direct::tests::native_tcp_vectors_faults_and_blocking_checkpoint_preserve_stream_bytes",
+      "exit": 0
+    },
+    {
+      "test": "direct::socket_control_tests::immediate_blocking_udp_and_netlink_connect_complete_but_tcp_waits_defer_before_effects",
+      "exit": 0
+    },
+    {
+      "test": "clippy",
+      "exit": 0
+    }
+  ],
+  "arm": [
+    {
+      "test": "direct::event_tests::stable_socket_data_and_would_block_do_not_self_wake_topology_waiters",
+      "exit": 0
+    },
+    {
+      "test": "direct::ip_message::tests::raw_ip_nonblocking_timeout_and_netlink_exclusion_use_existing_semantics",
+      "exit": 0
+    },
+    {
+      "test": "direct::ip_message::tests::ip_admission_preserves_empty_batch_errors_nonblocking_timeout_and_netlink_boundary",
+      "exit": 0
+    },
+    {
+      "test": "direct::tests::native_tcp_vectors_faults_and_blocking_checkpoint_preserve_stream_bytes",
+      "exit": 0
+    },
+    {
+      "test": "direct::socket_control_tests::immediate_blocking_udp_and_netlink_connect_complete_but_tcp_waits_defer_before_effects",
+      "exit": 0
+    },
+    {
+      "test": "clippy",
+      "exit": 0
+    }
+  ]
+}

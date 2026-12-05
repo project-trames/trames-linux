@@ -1,0 +1,100 @@
+[
+  {
+    "case": "before",
+    "argv": [
+      "env",
+      "inspect",
+      "native"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "memory",
+    "argv": [
+      "-e",
+      "native",
+      "config",
+      "set",
+      "resources.memory",
+      "512MiB"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "systemd-mode",
+    "argv": [
+      "-e",
+      "native",
+      "config",
+      "set",
+      "boot.mode",
+      "systemd"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "start",
+    "argv": [
+      "env",
+      "start",
+      "native"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "systemd-service",
+    "argv": [
+      "-e",
+      "native",
+      "exec",
+      "--setenv",
+      "DEBIAN_FRONTEND=noninteractive",
+      "--setenv",
+      "LC_ALL=C",
+      "--",
+      "/bin/sh",
+      "-ec",
+      "#!/bin/sh\n# SPDX-License-Identifier: GPL-3.0-or-later\nset -eu\nn=0\nwhile ! test -S /run/systemd/private; do\n    n=$((n + 1))\n    test \"$n\" -lt 120\n    sleep .5\ndone\ntest \"$(cat /proc/1/comm)\" = systemd\nstate=$(systemctl is-system-running --wait) || test \"$state\" = degraded\nprintf 'SYSTEM_STATE:%s\\n' \"$state\"\nsystemctl --failed --no-pager\nmkdir -p /root/trames-amd64-systemd-validation\nrm -f /root/trames-amd64-systemd-validation/started /root/trames-amd64-systemd-validation/stopped\ncat > /run/systemd/system/trames-amd64-validation.service <<'UNIT'\n[Unit]\nDescription=Trames amd64 service lifecycle validation\n[Service]\nType=oneshot\nRemainAfterExit=yes\nExecStart=/bin/sh -c 'echo started >> /root/trames-amd64-systemd-validation/started'\nExecStop=/bin/sh -c 'echo stopped >> /root/trames-amd64-systemd-validation/stopped'\nUNIT\nprintf 'SYSTEMD_STAGE:daemon-reload\\n'\nsystemctl daemon-reload\nprintf 'SYSTEMD_STAGE:start\\n'\nsystemctl start trames-amd64-validation.service\ntest \"$(systemctl is-active trames-amd64-validation.service)\" = active\ntest \"$(wc -l < /root/trames-amd64-systemd-validation/started)\" = 1\nprintf 'SYSTEMD_STAGE:restart\\n'\nsystemctl restart trames-amd64-validation.service\ntest \"$(systemctl is-active trames-amd64-validation.service)\" = active\ntest \"$(wc -l < /root/trames-amd64-systemd-validation/started)\" = 2\ntest \"$(wc -l < /root/trames-amd64-systemd-validation/stopped)\" = 1\nprintf 'SYSTEMD_STAGE:stop\\n'\nsystemctl stop trames-amd64-validation.service\nstate=$(systemctl is-active trames-amd64-validation.service) || test \"$state\" = inactive\ntest \"$state\" = inactive\ntest \"$(wc -l < /root/trames-amd64-systemd-validation/stopped)\" = 2\nprintf 'SYSTEMD_STAGE:start\\n'\nsystemctl start trames-amd64-validation.service\ntest \"$(systemctl is-active trames-amd64-validation.service)\" = active\ntest \"$(wc -l < /root/trames-amd64-systemd-validation/started)\" = 3\nprintf 'systemd-service-amd64 ok\\n'\n"
+    ],
+    "exit": 2
+  },
+  {
+    "case": "systemd-logs",
+    "argv": [
+      "env",
+      "logs",
+      "native"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "stop",
+    "argv": [
+      "env",
+      "stop",
+      "native"
+    ],
+    "exit": 2
+  },
+  {
+    "case": "stopped",
+    "argv": [
+      "env",
+      "inspect",
+      "native"
+    ],
+    "exit": 0
+  },
+  {
+    "case": "restore-shell-mode",
+    "argv": [
+      "-e",
+      "native",
+      "config",
+      "set",
+      "boot.mode",
+      "shell"
+    ],
+    "exit": 0
+  }
+]

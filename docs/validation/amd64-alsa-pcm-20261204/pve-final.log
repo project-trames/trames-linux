@@ -1,0 +1,33 @@
+Running as unit: trames-amd64-alsa-final-20261204.service
+audio: OK
+libasound_module_pcm_trames_clock.so: OK
+rootfs/lib64/ld-linux-x86-64.so.2: OK
+rootfs/test/asound.conf: OK
+rootfs/test/audio: OK
+rootfs/usr/lib/x86_64-linux-gnu/alsa-lib/libasound_module_pcm_trames.so: OK
+rootfs/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2: OK
+rootfs/usr/lib/x86_64-linux-gnu/libasound.so.2: OK
+rootfs/usr/lib/x86_64-linux-gnu/libc.so.6: OK
+rootfs/usr/lib/x86_64-linux-gnu/libm.so.6: OK
+trames: OK
+validate-amd64-audio.py: OK
+{"case": "playback/native", "passed": true, "code": 0, "stdout": "playback:960 frames\n", "stderr": ""}
+{"case": "playback/kvm/1-workers", "passed": true, "code": 0, "stdout": "playback:960 frames\n", "stderr": "", "samples_sha256": "fbda3880735221a64bb3503bdfebb3bf8af25a37afb6214a76722ebf0360d1cc"}
+{"case": "playback/kvm/4-workers", "passed": true, "code": 0, "stdout": "playback:960 frames\n", "stderr": "", "samples_sha256": "fbda3880735221a64bb3503bdfebb3bf8af25a37afb6214a76722ebf0360d1cc"}
+{"case": "capture/native", "passed": true, "code": 0, "stdout": "capture:960 frames\n", "stderr": ""}
+{"case": "capture/kvm/1-workers", "passed": true, "code": 0, "stdout": "capture:960 frames\n", "stderr": "", "samples_sha256": null}
+{"case": "capture/kvm/4-workers", "passed": true, "code": 0, "stdout": "capture:960 frames\n", "stderr": "", "samples_sha256": null}
+{"case": "disabled-by-default", "passed": true, "code": 1, "stdout": "", "stderr": "snd_pcm_open(&pcm,argv[1],capture?SND_PCM_STREAM_CAPTURE:SND_PCM_STREAM_PLAYBACK,0): No such device\n"}
+{"case": "capture-not-granted", "passed": true, "code": 1, "stdout": "", "stderr": "snd_pcm_hw_params(pcm,hw): Permission denied\n"}
+amd64 ALSA software PCM acceptance passed; physical sound hardware untested
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 2.434s
+CPU time consumed: 2.345s
+Memory peak: 14.3M (swap: 0B)
+running
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6548         198          84        1392        1225
+Swap:           7771         727        7044
+some avg10=0.00 avg60=0.00 avg300=0.00 total=5533632
+full avg10=0.00 avg60=0.00 avg300=0.00 total=4944386

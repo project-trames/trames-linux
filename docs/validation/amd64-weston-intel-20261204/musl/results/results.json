@@ -1,0 +1,58 @@
+[
+  {
+    "case": "intel-compositor-started",
+    "passed": true,
+    "guest_libc": "musl",
+    "driver": "intel",
+    "driver_sha256": "3eca43f4752e44addc2910fa8519e10bb1608332389b99c7d50a641a60c04c77",
+    "display": "weston-gl-xwayland"
+  },
+  {
+    "case": "native",
+    "passed": true,
+    "guest_libc": "musl",
+    "driver": "intel",
+    "driver_sha256": "3eca43f4752e44addc2910fa8519e10bb1608332389b99c7d50a641a60c04c77",
+    "display": "weston-gl-xwayland",
+    "frames": 16,
+    "physical_gpu_qualified": true,
+    "pixels_sha256": "e8f77b57402e001c6229330e4e52adb48b0661081838ee00ad5d13b1522c0662",
+    "host_close": false
+  },
+  {
+    "case": "kvm-1",
+    "passed": true,
+    "guest_libc": "musl",
+    "driver": "intel",
+    "driver_sha256": "3eca43f4752e44addc2910fa8519e10bb1608332389b99c7d50a641a60c04c77",
+    "display": "weston-gl-xwayland",
+    "frames": 16,
+    "physical_gpu_qualified": true,
+    "pixels_sha256": "e8f77b57402e001c6229330e4e52adb48b0661081838ee00ad5d13b1522c0662",
+    "host_close": false
+  },
+  {
+    "case": "kvm-4",
+    "passed": true,
+    "guest_libc": "musl",
+    "driver": "intel",
+    "driver_sha256": "3eca43f4752e44addc2910fa8519e10bb1608332389b99c7d50a641a60c04c77",
+    "display": "weston-gl-xwayland",
+    "frames": 16,
+    "physical_gpu_qualified": true,
+    "pixels_sha256": "e8f77b57402e001c6229330e4e52adb48b0661081838ee00ad5d13b1522c0662",
+    "host_close": false
+  },
+  {
+    "case": "kvm-4-close",
+    "passed": true,
+    "guest_libc": "musl",
+    "driver": "intel",
+    "driver_sha256": "3eca43f4752e44addc2910fa8519e10bb1608332389b99c7d50a641a60c04c77",
+    "display": "weston-gl-xwayland",
+    "frames": 16,
+    "physical_gpu_qualified": true,
+    "pixels_sha256": "e8f77b57402e001c6229330e4e52adb48b0661081838ee00ad5d13b1522c0662",
+    "host_close": true
+  }
+]

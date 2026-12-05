@@ -1,0 +1,5 @@
+
+running 1 test
+test host_xim_peer ... xim-ready
+xim-create
+xim-focus

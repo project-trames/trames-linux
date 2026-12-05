@@ -1,0 +1,19 @@
+Running as unit: trames-amd64-cache-apt-20261204-001.service
+Application records: /var/tmp/trames-amd64-apps-20261204/cache-apps/update-apm9h3ix
+before exit= 0
+memory exit= 0
+start exit= 0
+apt-update exit= 0
+stop exit= 0
+stopped exit= 0
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 1min 4.690s
+CPU time consumed: 1min 4.133s
+Memory peak: 232M (swap: 0B)
+running
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6548         345          85        1244        1225
+Swap:           7771         717        7054
+some avg10=0.00 avg60=0.01 avg300=0.00 total=5243874
+full avg10=0.00 avg60=0.01 avg300=0.00 total=4660664

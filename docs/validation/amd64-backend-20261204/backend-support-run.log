@@ -1,0 +1,35 @@
+Running as unit: trames-amd64-backend-20261204-003.service
+kvm-tests: OK
+run-tests.sh: OK
+
+running 2 tests
+test storage::retirement_tests::page_leases_exclude_only_the_borrowed_page_and_preserve_overlapping_whole_leases ... ok
+test storage::retirement_tests::retired_pages_coalesce_and_pressure_reuse_is_zero_in_both_aliases ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 20 filtered out; finished in 0.04s
+
+
+running 9 tests
+test deadline::tests::a_real_kick_interrupts_even_a_future_deadline ... ok
+test deadline::tests::a_retired_timer_notification_cannot_touch_a_different_vcpu ... ok
+test deadline::tests::assignment_restores_both_original_signal_masks ... ok
+test deadline::tests::disarming_a_guard_keeps_its_original_byte_untouched ... ok
+test deadline::tests::explicit_kick_interrupts_host_pipe_io ... ok
+test deadline::tests::kernel_timer_interrupts_a_blocking_thread_without_a_helper ... ok
+test deadline::tests::nested_arm_rejection_preserves_the_original_notification_target ... ok
+test deadline::tests::private_tick_restarts_host_pipe_io ... ok
+test deadline::tests::queued_expiry_cannot_cancel_a_fresh_arm_of_the_same_timer ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 1.10s
+
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 1.195s
+CPU time consumed: 67ms
+Memory peak: 1.7M (swap: 0B)
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6539         243          84        1344        1235
+Swap:           7771         694        7077
+some avg10=0.00 avg60=0.00 avg300=0.00 total=4654183
+full avg10=0.00 avg60=0.00 avg300=0.00 total=4086699
+running

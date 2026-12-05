@@ -1,0 +1,458 @@
+   Compiling libc v0.2.190
+   Compiling find-msvc-tools v0.1.14
+   Compiling shlex v2.0.1
+   Compiling cfg-if v1.0.5
+   Compiling bitflags v2.13.2
+   Compiling version_check v0.9.5
+   Compiling pkg-config v0.3.34
+   Compiling rustix v1.1.5
+   Compiling linux-raw-sys v0.12.1
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling smallvec v1.16.6
+   Compiling scopeguard v1.2.0
+   Compiling parking_lot_core v0.9.12
+   Compiling lock_api v0.4.14
+   Compiling generic-array v0.14.7
+   Compiling rustversion v1.0.23
+   Compiling libloading v0.8.9
+   Compiling trames-memory v1.3.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-memory)
+   Compiling trames-execution v1.3.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-execution)
+   Compiling zmij v1.0.23
+   Compiling once_cell v1.21.4
+   Compiling memchr v2.8.3
+   Compiling serde_core v1.0.229
+   Compiling serde_json v1.0.151
+   Compiling crunchy v0.2.4
+   Compiling wayland-sys v0.31.11
+   Compiling log v0.4.35
+   Compiling tiny-keccak v2.0.2
+   Compiling dlib v0.5.3
+   Compiling typenum v1.20.1
+   Compiling quick-xml v0.41.0
+   Compiling encoding_rs v0.8.42
+   Compiling jobserver v0.1.35
+   Compiling getrandom v0.2.17
+   Compiling scoped-tls v1.0.1
+   Compiling zerocopy v0.8.64
+   Compiling downcast-rs v1.2.1
+   Compiling cc v1.8.0
+   Compiling syn v3.0.10
+   Compiling const-random-macro v0.1.16
+   Compiling ahash v0.8.12
+   Compiling wayland-scanner v0.31.11
+   Compiling core_detect v1.0.0
+   Compiling serde v1.0.229
+   Compiling simdutf8 v0.1.5
+   Compiling parking_lot v0.12.5
+   Compiling wayland-client v0.31.14
+   Compiling bitflags v1.3.2
+   Compiling xim-parser v0.2.2
+   Compiling multiversion_no_op v1.0.0
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling const-random v0.1.18
+   Compiling x11rb-protocol v0.13.2
+   Compiling byteorder v1.5.0
+   Compiling itoa v1.0.19
+   Compiling cfg_aliases v0.2.2
+   Compiling as-raw-xcb-connection v1.0.1
+   Compiling heapless v0.8.0
+   Compiling nix v0.31.3
+   Compiling hash32 v0.3.1
+   Compiling digest v0.10.7
+   Compiling wayland-backend v0.3.17 (/Users/main/dev/trames/target/amd64-research/linux/runtime/vendor/wayland-backend)
+   Compiling trames-graphics v1.3.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-graphics)
+   Compiling trames-shared v1.3.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-shared)
+   Compiling gethostname v1.1.0
+   Compiling stable_deref_trait v1.2.1
+   Compiling serde_derive v1.0.229
+   Compiling getrandom v0.3.4
+   Compiling smoltcp v0.12.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/vendor/smoltcp)
+   Compiling hashbrown v0.16.1
+   Compiling cpufeatures v0.2.17
+   Compiling xim-ctext v0.4.1
+   Compiling sha2 v0.10.9
+   Compiling trames-net v1.3.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-net)
+   Compiling managed v0.8.0
+   Compiling socket2 v0.6.1
+   Compiling vcpkg v0.2.15
+   Compiling wayland-server v0.31.14
+   Compiling crc32fast v1.5.2
+   Compiling openssl-src v300.6.1+3.6.3
+   Compiling syn v2.0.119
+   Compiling constant_time_eq v0.6.1
+   Compiling simd-adler32 v0.3.10
+warning: unused variable: `source_hardware_addr`
+  --> runtime/vendor/smoltcp/src/iface/interface/ipv4.rs:89:9
+   |
+89 |         source_hardware_addr: HardwareAddress,
+   |         ^^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_source_hardware_addr`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling getrandom v0.4.3
+warning: variable does not need to be mutable
+   --> runtime/vendor/smoltcp/src/iface/interface/ipv4.rs:480:35
+    |
+480 |         tx_token.consume(tx_len, |mut tx_buffer| {
+    |                                   ----^^^^^^^^^
+    |                                   |
+    |                                   help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> runtime/vendor/smoltcp/src/iface/interface/ipv4.rs:457:13
+    |
+457 |         let mut tx_len = ip_len;
+    |             ----^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: unused variable: `source_hardware_addr`
+   --> runtime/vendor/smoltcp/src/iface/interface/ipv6.rs:191:9
+    |
+191 |         source_hardware_addr: HardwareAddress,
+    |         ^^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_source_hardware_addr`
+
+warning: variable does not need to be mutable
+    --> runtime/vendor/smoltcp/src/iface/interface/mod.rs:1459:51
+     |
+1459 |                         tx_token.consume(tx_len, |mut tx_buffer| {
+     |                                                   ----^^^^^^^^^
+     |                                                   |
+     |                                                   help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> runtime/vendor/smoltcp/src/iface/interface/mod.rs:1484:50
+     |
+1484 |                     tx_token.consume(total_len, |mut tx_buffer| {
+     |                                                  ----^^^^^^^^^
+     |                                                  |
+     |                                                  help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> runtime/vendor/smoltcp/src/iface/interface/mod.rs:1498:61
+     |
+1498 |             IpRepr::Ipv6(_) => tx_token.consume(total_len, |mut tx_buffer| {
+     |                                                             ----^^^^^^^^^
+     |                                                             |
+     |                                                             help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> runtime/vendor/smoltcp/src/iface/interface/mod.rs:1331:13
+     |
+1331 |         let mut total_len = ip_repr.buffer_len();
+     |             ----^^^^^^^^^
+     |             |
+     |             help: remove this `mut`
+
+   Compiling adler2 v2.0.1
+   Compiling trames-x86_64 v1.3.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-x86_64)
+   Compiling miniz_oxide v0.9.1
+   Compiling wayland-protocols v0.32.13
+warning: field `hardware_addr` is never read
+   --> runtime/vendor/smoltcp/src/iface/interface/mod.rs:224:5
+    |
+210 | pub struct InterfaceInner {
+    |            -------------- field in this struct
+...
+224 |     hardware_addr: HardwareAddress,
+    |     ^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: variants `NoRoute` and `NeighborPending` are never constructed
+    --> runtime/vendor/smoltcp/src/iface/interface/mod.rs:1530:5
+     |
+1525 | enum DispatchError {
+     |      ------------- variants in this enum
+...
+1530 |     NoRoute,
+     |     ^^^^^^^
+...
+1534 |     NeighborPending,
+     |     ^^^^^^^^^^^^^^^
+     |
+     = note: `DispatchError` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: methods `link_local_ipv6_address` and `mldv2_report_packet` are never used
+   --> runtime/vendor/smoltcp/src/iface/interface/ipv6.rs:171:8
+    |
+ 21 | impl InterfaceInner {
+    | ------------------- methods in this implementation
+...
+171 |     fn link_local_ipv6_address(&self) -> Option<Ipv6Address> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^
+...
+563 |     pub(super) fn mldv2_report_packet<'any>(
+    |                   ^^^^^^^^^^^^^^^^^^^
+
+warning: variant `HopByHopIcmpv6` is never constructed
+   --> runtime/vendor/smoltcp/src/iface/packet.rs:263:5
+    |
+255 | pub(crate) enum IpPayload<'p> {
+    |                 --------- variant in this enum
+...
+263 |     HopByHopIcmpv6(Ipv6HopByHopRepr<'p>, Icmpv6Repr<'p>),
+    |     ^^^^^^^^^^^^^^
+    |
+    = note: `IpPayload` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: type alias `Rest` is never used
+  --> runtime/vendor/smoltcp/src/wire/mod.rs:75:14
+   |
+75 |     pub type Rest = ::core::ops::RangeFrom<usize>;
+   |              ^^^^
+
+warning: constant `CUR_HOP_LIMIT` is never used
+   --> runtime/vendor/smoltcp/src/wire/icmpv6.rs:220:15
+    |
+220 |     pub const CUR_HOP_LIMIT: usize = 4;
+    |               ^^^^^^^^^^^^^
+
+warning: constant `ROUTER_FLAGS` is never used
+   --> runtime/vendor/smoltcp/src/wire/icmpv6.rs:221:15
+    |
+221 |     pub const ROUTER_FLAGS: usize = 5;
+    |               ^^^^^^^^^^^^
+
+warning: constant `ROUTER_LT` is never used
+   --> runtime/vendor/smoltcp/src/wire/icmpv6.rs:222:15
+    |
+222 |     pub const ROUTER_LT: Field = 6..8;
+    |               ^^^^^^^^^
+
+warning: constant `REACHABLE_TM` is never used
+   --> runtime/vendor/smoltcp/src/wire/icmpv6.rs:223:15
+    |
+223 |     pub const REACHABLE_TM: Field = 8..12;
+    |               ^^^^^^^^^^^^
+
+warning: constant `NEIGH_FLAGS` is never used
+   --> runtime/vendor/smoltcp/src/wire/icmpv6.rs:230:15
+    |
+230 |     pub const NEIGH_FLAGS: usize = 4;
+    |               ^^^^^^^^^^^
+
+warning: methods `solicited_node` and `is_solicited_node_multicast` are never used
+   --> runtime/vendor/smoltcp/src/wire/ipv6.rs:121:8
+    |
+ 79 | pub(crate) trait AddressExt {
+    |                  ---------- methods in this trait
+...
+121 |     fn solicited_node(&self) -> Address;
+    |        ^^^^^^^^^^^^^^
+...
+131 |     fn is_solicited_node_multicast(&self) -> bool;
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `emit_header` is never used
+   --> runtime/vendor/smoltcp/src/wire/udp.rs:264:19
+    |
+221 | impl Repr {
+    | --------- method in this implementation
+...
+264 |     pub(crate) fn emit_header<T>(&self, packet: &mut Packet<&mut T>, payload_len: usize)
+    |                   ^^^^^^^^^^^
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> runtime/vendor/smoltcp/src/storage/assembler.rs:330:22
+    |
+330 |     pub fn iter_data(&self, first_offset: usize) -> AssemblerIter {
+    |                      ^^^^^                          ^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                      |
+    |                      the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+330 |     pub fn iter_data(&self, first_offset: usize) -> AssemblerIter<'_> {
+    |                                                                  ++++
+
+   Compiling openssl-sys v0.9.118
+   Compiling libz-sys v1.1.33
+   Compiling zstd-sys v2.2.0+zstd.1.6.0
+   Compiling liblzma-sys v0.4.9
+   Compiling trames-bridge v1.3.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-bridge)
+   Compiling trames-native v1.3.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-native)
+   Compiling crc-catalog v2.5.0
+warning: `smoltcp` (lib) generated 21 warnings (run `cargo fix --lib -p smoltcp` to apply 9 suggestions)
+   Compiling hashbrown v0.17.1
+   Compiling ash v0.38.0+1.3.281
+   Compiling winnow v1.0.5
+   Compiling equivalent v1.0.3
+   Compiling trames-elf v1.3.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-elf)
+   Compiling indexmap v2.14.2
+   Compiling toml_parser v1.1.5+spec-1.1.0
+   Compiling crc v3.4.0
+   Compiling flate2 v1.1.10
+   Compiling trames-distro v1.3.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-distro)
+   Compiling trames-audio v1.3.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-audio)
+   Compiling trames-video v1.3.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-video)
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling serde_spanned v1.1.3
+   Compiling vmm-sys-util v0.15.0
+   Compiling filetime v0.2.29
+   Compiling zeroize_derive v1.5.0
+   Compiling kvm-ioctls v0.25.1
+   Compiling trames-vulkan v1.3.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-vulkan)
+   Compiling typed-path v0.13.0
+   Compiling toml_writer v1.2.0+spec-1.1.0
+   Compiling zeroize v1.9.1
+   Compiling toml v1.2.1+spec-1.1.0
+   Compiling kvm-bindings v0.14.2
+   Compiling zip v9.5.1
+   Compiling tar v0.4.46
+   Compiling ext4-view v1.0.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/vendor/ext4-view)
+   Compiling trames-engine v1.3.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-engine)
+   Compiling trames-session v1.3.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-session)
+   Compiling x11rb v0.13.2
+   Compiling trames-cli-common v0.1.0 (/Users/main/dev/trames/target/amd64-research/linux/cli/crates/trames-cli-common)
+   Compiling xim v0.5.0
+   Compiling trames-wayland v1.3.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-wayland)
+   Compiling trames-vfs v1.3.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-vfs)
+   Compiling trames-accel v1.3.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-accel)
+   Compiling trames-kernel v1.3.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-kernel)
+   Compiling trames-linux v1.3.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-linux)
+   Compiling trames-kvm v0.1.0 (/Users/main/dev/trames/target/amd64-research/linux/crates/trames-kvm)
+   Compiling trames-host v1.3.0 (/Users/main/dev/trames/target/amd64-research/linux/runtime/crates/trames-host)
+   Compiling trames-linux-app v0.1.0 (/Users/main/dev/trames/target/amd64-research/linux/crates/trames-linux-app)
+error: linking with `/Users/main/.rustup/toolchains/nightly-2026-10-16-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/rust-lld` failed: exit status: 1
+  |
+  = note:  "/Users/main/.rustup/toolchains/nightly-2026-10-16-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/rust-lld" "-flavor" "gnu" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/rustcbSSDO6/symbols.o" "<17 object files omitted>" "--as-needed" "-Bstatic" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-host/18c2e1a4ec321f62/out/libtrames_host-18c2e1a4ec321f62.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-session/a534d665061bf427/out/libtrames_session-a534d665061bf427.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-video/6b9c757ff0693a8e/out/libtrames_video-6b9c757ff0693a8e.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-audio/bfb440962e61084f/out/libtrames_audio-bfb440962e61084f.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-vulkan/af8bab39fcc7038a/out/libtrames_vulkan-af8bab39fcc7038a.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-accel/a07c2c2526652e4a/out/libtrames_accel-a07c2c2526652e4a.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/openssl-sys/d9de0ad1879b34a8/out/libopenssl_sys-d9de0ad1879b34a8.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/zstd-sys/4e9b597189cc0036/out/libzstd_sys-4e9b597189cc0036.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/liblzma-sys/8970983b6712de74/out/libliblzma_sys-8970983b6712de74.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/libz-sys/d45c018782bdaf8b/out/liblibz_sys-d45c018782bdaf8b.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-native/0a56aa4a98397971/out/libtrames_native-0a56aa4a98397971.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/ash/b4f5df47d3c6b023/out/libash-b4f5df47d3c6b023.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux/8448d11063e801ce/out/libtrames_linux-8448d11063e801ce.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-cli-common/3702310a6839867b/out/libtrames_cli_common-3702310a6839867b.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-distro/73fb489b91928c4c/out/libtrames_distro-73fb489b91928c4c.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/toml/0723e407ac04c685/out/libtoml-0723e407ac04c685.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/toml_writer/49c1dc287ac8e2de/out/libtoml_writer-49c1dc287ac8e2de.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/toml_parser/a2da0eaf586b6098/out/libtoml_parser-a2da0eaf586b6098.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/winnow/4f920e40a471b37e/out/libwinnow-4f920e40a471b37e.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/serde_spanned/8abdba00b0f456b0/out/libserde_spanned-8abdba00b0f456b0.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/toml_datetime/49427d5442a40f06/out/libtoml_datetime-49427d5442a40f06.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/ext4-view/abc0cdbc42a0d395/out/libext4_view-abc0cdbc42a0d395.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/crc/7fb5f2ff41bae8bf/out/libcrc-7fb5f2ff41bae8bf.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/crc-catalog/731754b22002c23d/out/libcrc_catalog-731754b22002c23d.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/zip/b0d0d9f424c89566/out/libzip-b0d0d9f424c89566.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/constant_time_eq/d9b1761ac99c15ec/out/libconstant_time_eq-d9b1761ac99c15ec.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/getrandom/f6ec7f03c3c48cd7/out/libgetrandom-f6ec7f03c3c48cd7.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/zeroize/0e4fa69a8aa8b771/out/libzeroize-0e4fa69a8aa8b771.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/indexmap/0e18a282ef72caf3/out/libindexmap-0e18a282ef72caf3.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/equivalent/3f45790b14eb6bb2/out/libequivalent-3f45790b14eb6bb2.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/hashbrown/8ea9a858fee024c5/out/libhashbrown-8ea9a858fee024c5.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/typed-path/968b12a7831dfb8d/out/libtyped_path-968b12a7831dfb8d.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/flate2/e1ab7b5fc8d20c2d/out/libflate2-e1ab7b5fc8d20c2d.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/miniz_oxide/9c5361af73674c71/out/libminiz_oxide-9c5361af73674c71.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/simd-adler32/ba68e277358c695f/out/libsimd_adler32-ba68e277358c695f.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/crc32fast/d9576015350d0f1a/out/libcrc32fast-d9576015350d0f1a.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/tar/09d08bd82d0bf20a/out/libtar-09d08bd82d0bf20a.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/filetime/755cb372bc88b5be/out/libfiletime-755cb372bc88b5be.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-elf/5f9d99d1df2238a0/out/libtrames_elf-5f9d99d1df2238a0.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-kvm/b895b94b130f96fd/out/libtrames_kvm-b895b94b130f96fd.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/kvm-ioctls/6abea63949889837/out/libkvm_ioctls-6abea63949889837.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/kvm-bindings/d9213410cd4f1048/out/libkvm_bindings-d9213410cd4f1048.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/vmm-sys-util/cbde6555255537d6/out/libvmm_sys_util-cbde6555255537d6.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/bitflags/2a87ebd80ac63a2a/out/libbitflags-2a87ebd80ac63a2a.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-x86_64/aad44704938a854f/out/libtrames_x86_64-aad44704938a854f.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-kernel/b0d13bfce40adcb9/out/libtrames_kernel-b0d13bfce40adcb9.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-vfs/66da95544144c2a5/out/libtrames_vfs-66da95544144c2a5.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-bridge/b068043fa5e7a34b/out/libtrames_bridge-b068043fa5e7a34b.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/serde_json/e5011f5a95450b6c/out/libserde_json-e5011f5a95450b6c.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/memchr/14e43740e8d41afe/out/libmemchr-14e43740e8d41afe.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/itoa/3d07908f6240a63a/out/libitoa-3d07908f6240a63a.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/zmij/82fea64e3eac40ad/out/libzmij-82fea64e3eac40ad.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-net/9a5882c0a151d30b/out/libtrames_net-9a5882c0a151d30b.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/getrandom/4dcbfdb4f8bfd9fb/out/libgetrandom-4dcbfdb4f8bfd9fb.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/smoltcp/9fb7a1cf6a1f80de/out/libsmoltcp-9fb7a1cf6a1f80de.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/heapless/8ffa468c8cdb4da6/out/libheapless-8ffa468c8cdb4da6.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/hash32/0ddf1bf4e50b81a0/out/libhash32-0ddf1bf4e50b81a0.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/byteorder/5ea2dc5562337d4f/out/libbyteorder-5ea2dc5562337d4f.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/managed/313f1f1fc1d7d4ec/out/libmanaged-313f1f1fc1d7d4ec.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/socket2/c3aadc6020ef106c/out/libsocket2-c3aadc6020ef106c.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/nix/a6a80b0e31b8faa8/out/libnix-a6a80b0e31b8faa8.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/sha2/0ec18db4cfc3dd4e/out/libsha2-0ec18db4cfc3dd4e.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/cpufeatures/d5ee2e52d5c3ce37/out/libcpufeatures-d5ee2e52d5c3ce37.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/digest/a1c044bcc99388e2/out/libdigest-a1c044bcc99388e2.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/block-buffer/e16f3551c541edd6/out/libblock_buffer-e16f3551c541edd6.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/crypto-common/76a5683ebe04f111/out/libcrypto_common-76a5683ebe04f111.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/generic-array/ae5e0cc4c5db898f/out/libgeneric_array-ae5e0cc4c5db898f.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/typenum/a04ae9ca10b65f9b/out/libtypenum-a04ae9ca10b65f9b.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-wayland/d7c85cd15474270b/out/libtrames_wayland-d7c85cd15474270b.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/xim/1030fe7bf088359a/out/libxim-1030fe7bf088359a.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/ahash/97d51f1456b917c5/out/libahash-97d51f1456b917c5.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/const-random/b06c713081983fd5/out/libconst_random-b06c713081983fd5.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/zerocopy/384d2afce4c60597/out/libzerocopy-384d2afce4c60597.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/xim-ctext/81f5052d839239b5/out/libxim_ctext-81f5052d839239b5.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/encoding_rs/9db7283dbee61f5c/out/libencoding_rs-9db7283dbee61f5c.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/simdutf8/f0a09ce2751ab637/out/libsimdutf8-f0a09ce2751ab637.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/core_detect/d04116a26bc81c2f/out/libcore_detect-d04116a26bc81c2f.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/hashbrown/e10bd5c4dfc60819/out/libhashbrown-e10bd5c4dfc60819.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/xim-parser/7b413264082c8728/out/libxim_parser-7b413264082c8728.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/x11rb/f06b37d9a7d5a4d9/out/libx11rb-f06b37d9a7d5a4d9.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/gethostname/57865ce328121f33/out/libgethostname-57865ce328121f33.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/as-raw-xcb-connection/0193a94d93eb8009/out/libas_raw_xcb_connection-0193a94d93eb8009.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/x11rb-protocol/6f1adcc678f19d98/out/libx11rb_protocol-6f1adcc678f19d98.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/wayland-protocols/2030536d07adc6e8/out/libwayland_protocols-2030536d07adc6e8.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/wayland-client/fa351bd002310361/out/libwayland_client-fa351bd002310361.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/wayland-server/99ee8950980059bb/out/libwayland_server-99ee8950980059bb.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/wayland-backend/1de8c479c0f66aa1/out/libwayland_backend-1de8c479c0f66aa1.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/downcast-rs/adcdb098bb363700/out/libdowncast_rs-adcdb098bb363700.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/scoped-tls/9dffd455028dba34/out/libscoped_tls-9dffd455028dba34.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/wayland-sys/e5e255cd18365d8b/out/libwayland_sys-e5e255cd18365d8b.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/log/d4f02e0d382c7adc/out/liblog-d4f02e0d382c7adc.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/once_cell/801a92eb9fb08101/out/libonce_cell-801a92eb9fb08101.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/dlib/2e31124567e0934c/out/libdlib-2e31124567e0934c.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/libloading/db347fe7def90aff/out/liblibloading-db347fe7def90aff.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-graphics/c7484adb768295fb/out/libtrames_graphics-c7484adb768295fb.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-engine/8ee035b7d2bb386d/out/libtrames_engine-8ee035b7d2bb386d.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-memory/e725cb6f8630cbfe/out/libtrames_memory-e725cb6f8630cbfe.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-shared/92e0f8066019aae7/out/libtrames_shared-92e0f8066019aae7.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/rustix/b49302e208861eac/out/librustix-b49302e208861eac.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/bitflags/1714edc0164960e4/out/libbitflags-1714edc0164960e4.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/linux-raw-sys/3894f4708bc8c63f/out/liblinux_raw_sys-3894f4708bc8c63f.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/parking_lot/b30a347f1572c139/out/libparking_lot-b30a347f1572c139.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/parking_lot_core/d18a594e7ac0b925/out/libparking_lot_core-d18a594e7ac0b925.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/libc/e2165e9a67f47ae6/out/liblibc-e2165e9a67f47ae6.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/cfg-if/5180bac349009b6d/out/libcfg_if-5180bac349009b6d.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/smallvec/e5c49709250482e6/out/libsmallvec-e5c49709250482e6.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/lock_api/d27fc45e76495f41/out/liblock_api-d27fc45e76495f41.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/scopeguard/2eee487180752203/out/libscopeguard-2eee487180752203.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-execution/ceafd5d095c46748/out/libtrames_execution-ceafd5d095c46748.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/serde/b91d256a9a16e084/out/libserde-b91d256a9a16e084.rlib" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/serde_core/ee0db8483808a81f/out/libserde_core-ee0db8483808a81f.rlib" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Bdynamic" "-ldl" "-lm" "-lresolv" "-ldl" "-lgcc_s" "-lutil" "-lrt" "-lpthread" "-lm" "-ldl" "-lc" "-L" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/rustcbSSDO6/raw-dylibs" "--eh-frame-hdr" "-z" "noexecstack" "-L" "/Users/main/dev/trames/target/amd64-research/alsa-sysroot/usr/lib/x86_64-linux-gnu" "-L" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-net/3bcf57a395739d66/out" "-L" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/liblzma-sys/5c63a129fa88416f/out" "-L" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/libz-sys/7cd2638aa5615009/out/lib" "-L" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/openssl-sys/a56fdfc60dac870e/out/openssl-build/install/lib" "-L" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-native/a1ed5d3286fa14d0/out" "-L" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-native/a1ed5d3286fa14d0/out/bionic" "-L" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/zstd-sys/a75c938a070243a3/out" "-L" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib" "-o" "/Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames" "--gc-sections" "-pie" "-z" "relro" "-z" "now" "--strip-debug" "--sysroot=/Users/main/dev/trames/target/amd64-research/alsa-sysroot" "/Users/main/dev/trames/target/amd64-research/alsa-sysroot/usr/lib/x86_64-linux-gnu/Scrt1.o" "/Users/main/dev/trames/target/amd64-research/alsa-sysroot/usr/lib/x86_64-linux-gnu/crti.o" "/Users/main/dev/trames/target/amd64-research/alsa-sysroot/usr/lib/x86_64-linux-gnu/crtn.o" "--dynamic-linker=/lib64/ld-linux-x86-64.so.2"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: rust-lld: error: undefined symbol: SHA1_Init
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::Memory>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::parallel::View>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::execute::<trames_memory::Memory>)
+          >>> referenced 1 more times
+          
+          rust-lld: error: undefined symbol: SHA1_Update
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::Memory>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::parallel::View>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::execute::<trames_memory::Memory>)
+          >>> referenced 1 more times
+          
+          rust-lld: error: undefined symbol: SHA1_Final
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::Memory>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::parallel::View>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::execute::<trames_memory::Memory>)
+          >>> referenced 1 more times
+          
+          rust-lld: error: undefined symbol: SHA1_Transform
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::Memory>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::parallel::View>)
+          
+          rust-lld: error: undefined symbol: SHA256_Init
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::Memory>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::parallel::View>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::execute::<trames_memory::Memory>)
+          >>> referenced 1 more times
+          
+          rust-lld: error: undefined symbol: SHA256_Update
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::Memory>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::parallel::View>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::execute::<trames_memory::Memory>)
+          >>> referenced 1 more times
+          
+          rust-lld: error: undefined symbol: SHA256_Final
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::Memory>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::parallel::View>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::execute::<trames_memory::Memory>)
+          >>> referenced 1 more times
+          
+          rust-lld: error: undefined symbol: SHA256_Transform
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::Memory>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::parallel::View>)
+          
+          rust-lld: error: undefined symbol: SHA512_Init
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::Memory>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::parallel::View>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::execute::<trames_memory::Memory>)
+          >>> referenced 1 more times
+          
+          rust-lld: error: undefined symbol: SHA512_Update
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::Memory>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::parallel::View>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::execute::<trames_memory::Memory>)
+          >>> referenced 1 more times
+          
+          rust-lld: error: undefined symbol: SHA512_Final
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::Memory>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::parallel::View>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::execute::<trames_memory::Memory>)
+          >>> referenced 1 more times
+          
+          rust-lld: error: undefined symbol: SHA512_Transform
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::Memory>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::hash_context::<trames_memory::parallel::View>)
+          
+          rust-lld: error: undefined symbol: AES_set_decrypt_key
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::execute::<trames_memory::Memory>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::execute::<trames_memory::parallel::View>)
+          
+          rust-lld: error: undefined symbol: AES_set_encrypt_key
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::execute::<trames_memory::Memory>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::execute::<trames_memory::parallel::View>)
+          
+          rust-lld: error: undefined symbol: AES_encrypt
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::execute::<trames_memory::Memory>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::execute::<trames_memory::parallel::View>)
+          
+          rust-lld: error: undefined symbol: AES_decrypt
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::execute::<trames_memory::Memory>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::execute::<trames_memory::parallel::View>)
+          
+          rust-lld: error: undefined symbol: AES_cbc_encrypt
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::execute::<trames_memory::Memory>)
+          >>> referenced by trames.a668cea4488adeb3-cgu.03
+          >>>               /Users/main/dev/trames/target/amd64-research/alsa-gnu-build/x86_64-unknown-linux-gnu/debug/build/trames-linux-app/7dd99ab8ac593515/out/trames.trames.a668cea4488adeb3-cgu.03.rcgu.o:(trames_accel::compute::execute::<trames_memory::parallel::View>)
+          
+
+error: could not compile `trames-linux-app` (bin "trames") due to 1 previous error

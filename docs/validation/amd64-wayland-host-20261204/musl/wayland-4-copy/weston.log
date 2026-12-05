@@ -1,0 +1,35 @@
+Date: 2026-12-04 UTC
+[13:08:24.616] weston 14.0.2
+               https://wayland.freedesktop.org
+               Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+               Build: 14.0.2
+[13:08:24.616] Command line: /usr/bin/weston --backend=x11 --renderer=pixman --width=320 --height=240 --shell=kiosk-shell.so --socket=interop --config=/run/weston.ini
+[13:08:24.616] OS: Linux, 6.14.8-2-pve, #1 SMP PREEMPT_DYNAMIC PMX 6.14.8-2 (2025-07-22T10:04Z), x86_64
+[13:08:24.616] Flight recorder: enabled
+[13:08:24.617] Using config file '/run/weston.ini'
+[13:08:24.617] Output repaint window is 7 ms maximum.
+[13:08:24.617] Loading module '/usr/lib/x86_64-linux-gnu/libweston-14/x11-backend.so'
+[13:08:24.621] Using Pixman renderer
+[13:08:24.629] Registered plugin API 'weston_windowed_output_api_x11_v2' of size 16
+[13:08:24.629] Color manager: no-op
+                 protocol support: no
+[13:08:24.629] Output 'screen0' attempts EOTF mode SDR and colorimetry mode default.
+[13:08:24.629] Output 'screen0' using color profile: stock sRGB color profile
+[13:08:24.630] Found visual, bits per value: 8, red_mask: 00ff0000, green_mask: 0000ff00, blue_mask: 000000ff
+[13:08:24.630] Visual depth is 24
+[13:08:24.630] Found format for depth 24, bpp: 32
+[13:08:24.630] Will use x8r8g8b8 format for SHM surfaces
+[13:08:24.630] x11 output 320x240, window id 2097157
+[13:08:24.630] Output 'screen0' enabled with head(s) screen0
+[13:08:24.630] Compositor capabilities:
+               arbitrary surface rotation: yes
+               screen capture uses y-flip: no
+               cursor planes: no
+               arbitrary resolutions: no
+               view mask clipping: yes
+               explicit sync: no
+               color operations: no
+               presentation clock: CLOCK_MONOTONIC_RAW, id 4
+               presentation clock resolution: 0.000000001 s
+[13:08:24.631] Loading module '/usr/lib/x86_64-linux-gnu/weston/kiosk-shell.so'
+[13:08:25.266] caught signal 15

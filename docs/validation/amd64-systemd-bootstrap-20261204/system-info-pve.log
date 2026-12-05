@@ -1,0 +1,13 @@
+Running as unit: trames-amd64-system-info-20261204-01.service
+amd64-session: OK
+session-system-info.elf: OK
+run-tests.sh: OK
+system-info-amd64 ok
+{"hardware_executed":true,"production_session":true,"sysinfo":true,"uts_namespace":true}
+system-info exit=Exit { code: 0, instructions: 0 }, stdout=[115, 121, 115, 116, 101, 109, 45, 105, 110, 102, 111, 45, 97, 109, 100, 54, 52, 32, 111, 107, 10], stderr=[], syscalls=27
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 292ms
+CPU time consumed: 270ms
+Memory peak: 5.1M (swap: 0B)
+running

@@ -1,0 +1,18 @@
+Running as unit: trames-amd64-terminal-20261204-06.service
+Application records: /var/tmp/trames-amd64-apps-20261204/terminal-apps/terminal-iqcsmq5f
+before exit= 0
+memory exit= 0
+start exit= 0
+stop exit= 0
+stopped exit= 0
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 6.747s
+CPU time consumed: 6.387s
+Memory peak: 44.4M (swap: 0B)
+running
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6562         161          84        1416        1212
+Swap:           7771         722        7049
+some avg10=0.00 avg60=0.00 avg300=0.00 total=5301347
+full avg10=0.00 avg60=0.00 avg300=0.00 total=4716080

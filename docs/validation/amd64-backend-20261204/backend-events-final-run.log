@@ -1,0 +1,28 @@
+Running as unit: trames-amd64-backend-20261204-006.service
+kvm-tests: OK
+run-tests.sh: OK
+amd64-runtime: OK
+runtime-user.elf: OK
+
+running 6 tests
+test x86_64::cpu::tests::cpu_trait_uses_canonical_memory_cow_and_permissions ... ok
+test x86_64::cpu::tests::public_cpu_interrupts_uncooperative_code_and_retires_handles ... ok
+test x86_64::engine::tests::assignment_keeps_short_syscall_budget_and_rearms_shorter_deadline ... ok
+test x86_64::engine::tests::hidden_software_breakpoint_is_replayed_only_by_its_original_task ... ok
+test x86_64::engine::tests::host_byte_lease_returns_wait_and_recovers_after_original_wakeup ... ok
+test x86_64::engine::tests::pending_hard_exceptions_finish_before_task_transfer ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.19s
+
+{"hardware_executed":true,"cpu_trait_x86_64":true,"product_storage":true,"real_linux_syscalls":24,"rt_sigreturns":2,"signal_restored_gpr_fp":true,"sparse_mmap_remap_zeroed":true,"cow_isolated":true,"memory_survives_worker":true,"production_session":false}
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 405ms
+CPU time consumed: 293ms
+Memory peak: 3.1M (swap: 0B)
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6535         248          84        1343        1238
+Swap:           7771         695        7076
+some avg10=0.00 avg60=0.00 avg300=0.00 total=4670011
+full avg10=0.00 avg60=0.00 avg300=0.00 total=4102442
+running

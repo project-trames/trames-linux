@@ -1,0 +1,43 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "case": "kvm-1-clipboard",
+      "passed": true,
+      "clipboard_both_directions": true,
+      "utf8": true
+    },
+    {
+      "case": "kvm-4-desktop",
+      "passed": true,
+      "pixels": [
+        "pixels 240 160 20c040",
+        "pixels 240 160 c04020",
+        "pixels 240 160 2040c0",
+        "pixels 320 200 2040c0",
+        "pixels 320 200 2040c0"
+      ],
+      "idle_cpu_seconds": 0.01,
+      "input": true,
+      "focus_loss": true,
+      "resize": true,
+      "expose": true,
+      "close": true
+    },
+    {
+      "case": "kvm-4-clipboard",
+      "passed": true,
+      "clipboard_both_directions": true,
+      "utf8": true
+    }
+  ],
+  "passed": true,
+  "physical_gpu_qualified": false,
+  "runner_sha256": "106945eabc9f666e2d3d3e9e0b9cd8020764ca757406959a2ca25bca55005dbd",
+  "guest_libc": "glibc",
+  "selected_cases": [
+    "kvm-1-clipboard",
+    "kvm-4-desktop",
+    "kvm-4-clipboard"
+  ]
+}

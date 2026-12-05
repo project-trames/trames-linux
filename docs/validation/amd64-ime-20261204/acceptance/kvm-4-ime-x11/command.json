@@ -1,0 +1,22 @@
+[
+  "/var/tmp/trames-amd64-xwm-adoption-20261204/trames",
+  "run",
+  "--rootfs",
+  "/var/tmp/trames-amd64-ime-20261204/acceptance/amd64-desktop-nrfpkdk5/kvm-4-ime-x11",
+  "--desktop",
+  "x11",
+  "--desktop-renderer",
+  "software",
+  "--xwayland-launcher",
+  "/var/tmp/trames-amd64-ime-20261204/launcher",
+  "--setenv",
+  "LC_ALL=C.UTF-8",
+  "--cpus",
+  "4",
+  "--timeout-ms",
+  "60000",
+  "--",
+  "/bin/sh",
+  "-ec",
+  "trames-xwayland :0 -ac >&2 & xpid=$!; trap \"kill $xpid\" EXIT; while [ ! -S /tmp/.X11-unix/X0 ]; do sleep .05; done; DISPLAY=:0 /test/xim-client"
+]

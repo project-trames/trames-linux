@@ -1,0 +1,14 @@
+[
+  "initial-window-size",
+  "resize-and-guest-sigwinch",
+  "foreground-child-signal-dispositions",
+  "ctrl-c-foreground-child-reaped-shell-alive",
+  "ctrl-z-stops-foreground-and-returns-terminal",
+  "bg-resumes-with-shell-foreground",
+  "fg-restores-terminal-and-interrupt-reaps-job",
+  "background-terminal-read-stops-with-sigttin",
+  "fg-resumes-terminal-reader-and-eof-reaps-it",
+  "detach-restores-host-terminal",
+  "reattach-preserves-shell",
+  "shell-exit-restores-host-terminal"
+]

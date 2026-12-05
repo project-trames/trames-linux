@@ -1,0 +1,61 @@
+{
+  "passed": false,
+  "accepted_rows": [
+    {
+      "case": "native-alarm",
+      "passed": true,
+      "headless": true,
+      "evidence": "acceptance-alarm",
+      "runtime_commit": "539b7e6a70cb48182863c9e27d21640882465250"
+    },
+    {
+      "case": "kvm-1-alarm",
+      "passed": true,
+      "headless": true,
+      "evidence": "acceptance-alarm",
+      "runtime_commit": "539b7e6a70cb48182863c9e27d21640882465250"
+    },
+    {
+      "case": "kvm-4-alarm",
+      "passed": true,
+      "headless": true,
+      "evidence": "acceptance-alarm",
+      "runtime_commit": "539b7e6a70cb48182863c9e27d21640882465250"
+    },
+    {
+      "case": "terminal-xterm",
+      "passed": true,
+      "keyboard_shell_command": true,
+      "cli_survives": true,
+      "evidence": "acceptance-xterm",
+      "runtime_commit": "539b7e6a70cb48182863c9e27d21640882465250"
+    },
+    {
+      "case": "terminal-weston",
+      "passed": true,
+      "keyboard_shell_command": true,
+      "cli_survives": true,
+      "evidence": "acceptance-terminals",
+      "runtime_commit": "9a54e8f72ab6b01fc1b11940ca5274ef97e05bd8"
+    }
+  ],
+  "unresolved": [
+    "kvm-1-xwayland",
+    "kvm-4-xwayland"
+  ],
+  "physical_gpu_qualified": false,
+  "failing_rows": [
+    {
+      "case": "kvm-1-xwayland",
+      "passed": false,
+      "error": "pixel mismatch: None expected b'pixels 240 160 20c040\\n'",
+      "evidence": "acceptance-xwayland"
+    },
+    {
+      "case": "kvm-4-xwayland",
+      "passed": false,
+      "error": "pixel mismatch: None expected b'pixels 240 160 20c040\\n'",
+      "evidence": "acceptance-xwayland-four"
+    }
+  ]
+}

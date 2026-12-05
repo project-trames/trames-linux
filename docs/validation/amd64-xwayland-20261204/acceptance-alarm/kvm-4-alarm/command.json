@@ -1,0 +1,12 @@
+[
+  "/var/tmp/trames-amd64-xwayland-alarm-20261204/trames",
+  "run",
+  "--rootfs",
+  "/var/tmp/trames-amd64-xwayland-alarm-20261204/rootfs",
+  "--cpus",
+  "4",
+  "--timeout-ms",
+  "10000",
+  "--",
+  "/test/alarm-client"
+]

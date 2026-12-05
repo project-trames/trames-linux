@@ -1,0 +1,10 @@
+Running as unit: trames-amd64-desktop-musl-20261204a.service
+kvm-1-desktop: passed
+kvm-1-clipboard: passed
+kvm-4-desktop: passed
+kvm-4-clipboard: passed
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 5.872s
+CPU time consumed: 3.932s
+Memory peak: 150.4M (swap: 0B)

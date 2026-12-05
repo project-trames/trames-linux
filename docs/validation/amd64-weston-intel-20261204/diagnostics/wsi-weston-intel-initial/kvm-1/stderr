@@ -1,0 +1,1 @@
+vkAcquireNextImageKHR(device,chain,10000000000ULL,VK_NULL_HANDLE,acquire,&index): -2

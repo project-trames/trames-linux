@@ -1,0 +1,11 @@
+{
+  "linux_base": "2850dd6c198be94aa2f7b6428391b3e9b074527a",
+  "runtime": "38468f9360c4e6a2530624a98b45bd34a3a784ee",
+  "sha256": {
+    "crates/trames-kvm/examples/amd64-session.rs": "2c432f9c6f6df1a2b238b04e4bc2ecf6e604c84ac677869b4f2b7d835bb7ba09",
+    "crates/trames-kvm/tests/amd64-session-uring.c": "770eee8e39bc0b7182072f232af1e944ba229d7cdf7b2143e9ffe33e5fbcac2c",
+    "scripts/build-amd64-session-tests.py": "11cbf52e80ca7c9f553c4968e07fce97d9390a1cc1a7fa72c8ea80a0c48df061",
+    "runtime-version.json": "c1c7331f94d5b44baac3b88d9a8c04ee4e6d01eb68ff0b94d72652c48300b725"
+  },
+  "native_oracle_elf_sha256": "8409f5e19d4f7ac349db38ce022f98567c4d9b962111fb69909e58f0a15b94ed"
+}

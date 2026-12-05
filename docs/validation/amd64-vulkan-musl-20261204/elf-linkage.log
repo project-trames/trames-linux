@@ -1,0 +1,220 @@
+libtrames_vulkan_icd.so
+
+Elf file type is DYN (Shared object file)
+Entry point 0x0
+There are 9 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  PHDR           0x000040 0x0000000000000040 0x0000000000000040 0x0001f8 0x0001f8 R   0x8
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x00b7ec 0x00b7ec R   0x1000
+  LOAD           0x00b7f0 0x000000000000c7f0 0x000000000000c7f0 0x01f590 0x01f590 R E 0x1000
+  LOAD           0x02ad80 0x000000000002cd80 0x000000000002cd80 0x000430 0x001280 RW  0x1000
+  LOAD           0x02b1b0 0x000000000002e1b0 0x000000000002e1b0 0x000100 0x0029e0 RW  0x1000
+  DYNAMIC        0x02b0b8 0x000000000002d0b8 0x000000000002d0b8 0x0000f0 0x0000f0 RW  0x8
+  GNU_RELRO      0x02ad80 0x000000000002cd80 0x000000000002cd80 0x000430 0x001280 R   0x1
+  GNU_EH_FRAME   0x0050fc 0x00000000000050fc 0x00000000000050fc 0x00137c 0x00137c R   0x4
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x0
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .dynsym .gnu.hash .dynstr .rela.dyn .rela.plt .rodata .eh_frame_hdr .eh_frame 
+   02     .text .plt 
+   03     .data.rel.ro .dynamic .got .relro_padding 
+   04     .data .got.plt .bss 
+   05     .dynamic 
+   06     .data.rel.ro .dynamic .got .relro_padding 
+   07     .eh_frame_hdr 
+   08     
+   None   .comment .symtab .shstrtab .strtab 
+Dynamic section at offset 0x2b0b8 contains 15 entries:
+  Tag                Type        Name/Value
+  0x0000000000000001 (NEEDED)    Shared library: [libc.musl-x86_64.so.1]
+  0x0000000000000007 (RELA)      0x6d8
+  0x0000000000000008 (RELASZ)    1344 (bytes)
+  0x0000000000000009 (RELAENT)   24 (bytes)
+  0x000000006ffffff9 (RELACOUNT) 55
+  0x0000000000000017 (JMPREL)    0xc18
+  0x0000000000000002 (PLTRELSZ)  624 (bytes)
+  0x0000000000000003 (PLTGOT)    0x2e1c8
+  0x0000000000000014 (PLTREL)    RELA
+  0x0000000000000006 (SYMTAB)    0x238
+  0x000000000000000b (SYMENT)    24 (bytes)
+  0x0000000000000005 (STRTAB)    0x548
+  0x000000000000000a (STRSZ)     394 (bytes)
+  0x000000006ffffef5 (GNU_HASH)  0x520
+  0x0000000000000000 (NULL)      0x0
+vulkan-compute-guest
+
+Elf file type is DYN (Shared object file)
+Entry point 0x3ba0
+There are 10 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  PHDR           0x000040 0x0000000000000040 0x0000000000000040 0x000230 0x000230 R   0x8
+  INTERP         0x000270 0x0000000000000270 0x0000000000000270 0x000019 0x000019 R   0x1
+      [Requesting program interpreter: /lib/ld-musl-x86_64.so.1]
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x002b9c 0x002b9c R   0x1000
+  LOAD           0x002ba0 0x0000000000003ba0 0x0000000000003ba0 0x002ef0 0x002ef0 R E 0x1000
+  LOAD           0x005a90 0x0000000000007a90 0x0000000000007a90 0x000178 0x000570 RW  0x1000
+  LOAD           0x005c08 0x0000000000008c08 0x0000000000008c08 0x000280 0x00028c RW  0x1000
+  DYNAMIC        0x005ac0 0x0000000000007ac0 0x0000000000007ac0 0x000140 0x000140 RW  0x8
+  GNU_RELRO      0x005a90 0x0000000000007a90 0x0000000000007a90 0x000178 0x000570 R   0x1
+  GNU_EH_FRAME   0x002a20 0x0000000000002a20 0x0000000000002a20 0x000044 0x000044 R   0x4
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x0
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .interp 
+   02     .interp .dynsym .gnu.hash .dynstr .rela.dyn .rela.plt .rodata .eh_frame_hdr .eh_frame 
+   03     .text .init .fini .plt 
+   04     .data.rel.ro .dynamic .got .relro_padding 
+   05     .data .got.plt .bss 
+   06     .dynamic 
+   07     .data.rel.ro .dynamic .got .relro_padding 
+   08     .eh_frame_hdr 
+   09     
+   None   .debug_info .debug_abbrev .debug_loclists .debug_aranges .debug_rnglists .debug_line .debug_str .debug_line_str .comment .debug_frame .symtab .shstrtab .strtab 
+Dynamic section at offset 0x5ac0 contains 20 entries:
+  Tag                Type        Name/Value
+  0x0000000000000001 (NEEDED)    Shared library: [libvulkan.so.1]
+  0x0000000000000001 (NEEDED)    Shared library: [libc.musl-x86_64.so.1]
+  0x000000006ffffffb (FLAGS_1)   PIE 
+  0x0000000000000015 (DEBUG)     0x0
+  0x0000000000000007 (RELA)      0xfb0
+  0x0000000000000008 (RELASZ)    48 (bytes)
+  0x0000000000000009 (RELAENT)   24 (bytes)
+  0x000000006ffffff9 (RELACOUNT) 1
+  0x0000000000000017 (JMPREL)    0xfe0
+  0x0000000000000002 (PLTRELSZ)  1848 (bytes)
+  0x0000000000000003 (PLTGOT)    0x8c08
+  0x0000000000000014 (PLTREL)    RELA
+  0x0000000000000006 (SYMTAB)    0x290
+  0x000000000000000b (SYMENT)    24 (bytes)
+  0x0000000000000005 (STRTAB)    0xa4c
+  0x000000000000000a (STRSZ)     1378 (bytes)
+  0x000000006ffffef5 (GNU_HASH)  0xa28
+  0x000000000000000c (INIT)      0x65a7
+  0x000000000000000d (FINI)      0x65aa
+  0x0000000000000000 (NULL)      0x0
+vulkan-compute
+
+Elf file type is DYN (Shared object file)
+Entry point 0x46f0
+There are 11 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  PHDR           0x000040 0x0000000000000040 0x0000000000000040 0x000268 0x000268 R   0x8
+  INTERP         0x0002a8 0x00000000000002a8 0x00000000000002a8 0x00001c 0x00001c R   0x1
+      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x0036f0 0x0036f0 R   0x1000
+  LOAD           0x0036f0 0x00000000000046f0 0x00000000000046f0 0x003700 0x003700 R E 0x1000
+  LOAD           0x006df0 0x0000000000008df0 0x0000000000008df0 0x0001b8 0x000210 RW  0x1000
+  LOAD           0x006fa8 0x0000000000009fa8 0x0000000000009fa8 0x000280 0x00028c RW  0x1000
+  DYNAMIC        0x006e20 0x0000000000008e20 0x0000000000008e20 0x000170 0x000170 RW  0x8
+  GNU_RELRO      0x006df0 0x0000000000008df0 0x0000000000008df0 0x0001b8 0x000210 R   0x1
+  GNU_EH_FRAME   0x002b80 0x0000000000002b80 0x0000000000002b80 0x0002d4 0x0002d4 R   0x4
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x0
+  NOTE           0x0002c4 0x00000000000002c4 0x00000000000002c4 0x000020 0x000020 R   0x4
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .interp 
+   02     .interp .note.ABI-tag .dynsym .gnu.version .gnu.version_r .gnu.hash .dynstr .rela.dyn .rela.plt .rodata .eh_frame_hdr .eh_frame 
+   03     .text .init .fini .plt 
+   04     .data.rel.ro .dynamic .got .relro_padding 
+   05     .data .got.plt .bss 
+   06     .dynamic 
+   07     .data.rel.ro .dynamic .got .relro_padding 
+   08     .eh_frame_hdr 
+   09     
+   10     .note.ABI-tag 
+   None   .comment .symtab .shstrtab .strtab 
+Dynamic section at offset 0x6e20 contains 23 entries:
+  Tag                Type         Name/Value
+  0x0000000000000001 (NEEDED)     Shared library: [libvulkan.so.1]
+  0x0000000000000001 (NEEDED)     Shared library: [libc.so.6]
+  0x000000006ffffffb (FLAGS_1)    PIE 
+  0x0000000000000015 (DEBUG)      0x0
+  0x0000000000000007 (RELA)       0x10e0
+  0x0000000000000008 (RELASZ)     96 (bytes)
+  0x0000000000000009 (RELAENT)    24 (bytes)
+  0x000000006ffffff9 (RELACOUNT)  1
+  0x0000000000000017 (JMPREL)     0x1140
+  0x0000000000000002 (PLTRELSZ)   1824 (bytes)
+  0x0000000000000003 (PLTGOT)     0x9fb0
+  0x0000000000000014 (PLTREL)     RELA
+  0x0000000000000006 (SYMTAB)     0x2e8
+  0x000000000000000b (SYMENT)     24 (bytes)
+  0x0000000000000005 (STRTAB)     0xb64
+  0x000000000000000a (STRSZ)      1403 (bytes)
+  0x000000006ffffef5 (GNU_HASH)   0xb48
+  0x000000000000000c (INIT)       0x78f8
+  0x000000000000000d (FINI)       0x7910
+  0x000000006ffffff0 (VERSYM)     0xa68
+  0x000000006ffffffe (VERNEED)    0xb08
+  0x000000006fffffff (VERNEEDNUM) 1
+  0x0000000000000000 (NULL)       0x0
+rootfs/usr/lib/libvulkan.so.1
+
+Elf file type is DYN (Shared object file)
+Entry point 0x0
+There are 11 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x006ac8 0x006ac8 R   0x1000
+  LOAD           0x007000 0x0000000000007000 0x0000000000007000 0x04b18e 0x04b18e R E 0x1000
+  LOAD           0x053000 0x0000000000053000 0x0000000000053000 0x02fc44 0x02fc44 R   0x1000
+  LOAD           0x082fc0 0x0000000000083fc0 0x0000000000083fc0 0x00107b 0x001228 RW  0x1000
+  DYNAMIC        0x0833e0 0x00000000000843e0 0x00000000000843e0 0x0001b0 0x0001b0 RW  0x8
+  NOTE           0x0002a8 0x00000000000002a8 0x00000000000002a8 0x000030 0x000030 R   0x8
+  NOTE           0x0002d8 0x00000000000002d8 0x00000000000002d8 0x000024 0x000024 R   0x4
+  GNU_PROPERTY   0x0002a8 0x00000000000002a8 0x00000000000002a8 0x000030 0x000030 R   0x8
+  GNU_EH_FRAME   0x0778dc 0x00000000000778dc 0x00000000000778dc 0x00233c 0x00233c R   0x4
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x082fc0 0x0000000000083fc0 0x0000000000083fc0 0x001040 0x001040 R   0x1
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .note.gnu.property .note.gnu.build-id .gnu.hash .dynsym .dynstr .rela.dyn .relr.dyn 
+   01     .init .text .fini 
+   02     .rodata .eh_frame_hdr .eh_frame 
+   03     .init_array .fini_array .data.rel.ro .dynamic .got .data .bss 
+   04     .dynamic 
+   05     .note.gnu.property 
+   06     .note.gnu.build-id 
+   07     .note.gnu.property 
+   08     .eh_frame_hdr 
+   09     
+   10     .init_array .fini_array .data.rel.ro .dynamic .got 
+   None   .gnu_debuglink .shstrtab 
+Dynamic section at offset 0x833e0 contains 22 entries:
+  Tag                Type           Name/Value
+  0x0000000000000001 (NEEDED)       Shared library: [libc.musl-x86_64.so.1]
+  0x000000000000000e (SONAME)       Library soname: [libvulkan.so.1]
+  0x000000000000000c (INIT)         0x7000
+  0x000000000000000d (FINI)         0x5218b
+  0x0000000000000019 (INIT_ARRAY)   0x83fc0
+  0x000000000000001b (INIT_ARRAYSZ) 16 (bytes)
+  0x000000000000001a (FINI_ARRAY)   0x83fd0
+  0x000000000000001c (FINI_ARRAYSZ) 16 (bytes)
+  0x000000006ffffef5 (GNU_HASH)     0x300
+  0x0000000000000005 (STRTAB)       0x2f40
+  0x0000000000000006 (SYMTAB)       0x1008
+  0x000000000000000a (STRSZ)        7251 (bytes)
+  0x000000000000000b (SYMENT)       24 (bytes)
+  0x0000000000000007 (RELA)         0x4b98
+  0x0000000000000008 (RELASZ)       7944 (bytes)
+  0x0000000000000009 (RELAENT)      24 (bytes)
+  0x000000000000001e (FLAGS)        BIND_NOW 
+  0x000000006ffffffb (FLAGS_1)      NOW 
+  0x0000000000000024 (RELR)         0x6aa0
+  0x0000000000000023 (RELRSZ)       40 (bytes)
+  0x0000000000000025 (RELRENT)      8 (bytes)
+  0x0000000000000000 (NULL)         0x0

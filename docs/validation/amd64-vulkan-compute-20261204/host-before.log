@@ -1,0 +1,28 @@
+running
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6540         160          84        1440        1234
+Swap:           7771         731        7040
+	linux-vdso.so.1 (0x00007531b153d000)
+	libdrm.so.2 => /lib/x86_64-linux-gnu/libdrm.so.2 (0x00007531b1519000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007531b14f9000)
+	libzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x00007531b142f000)
+	libxcb.so.1 => /lib/x86_64-linux-gnu/libxcb.so.1 (0x00007531b1404000)
+	libX11-xcb.so.1 => /lib/x86_64-linux-gnu/libX11-xcb.so.1 (0x00007531b13fd000)
+	libxcb-dri3.so.0 => /lib/x86_64-linux-gnu/libxcb-dri3.so.0 (0x00007531afff9000)
+	libxcb-present.so.0 => /lib/x86_64-linux-gnu/libxcb-present.so.0 (0x00007531b13f8000)
+	libxcb-xfixes.so.0 => /lib/x86_64-linux-gnu/libxcb-xfixes.so.0 (0x00007531afff0000)
+	libxcb-sync.so.1 => /lib/x86_64-linux-gnu/libxcb-sync.so.1 (0x00007531affe7000)
+	libxcb-randr.so.0 => /lib/x86_64-linux-gnu/libxcb-randr.so.0 (0x00007531affd5000)
+	libxcb-shm.so.0 => /lib/x86_64-linux-gnu/libxcb-shm.so.0 (0x00007531affce000)
+	libxshmfence.so.1 => /lib/x86_64-linux-gnu/libxshmfence.so.1 (0x00007531affc9000)
+	libwayland-client.so.0 => /lib/x86_64-linux-gnu/libwayland-client.so.0 (0x00007531affb6000)
+	libexpat.so.1 => /lib/x86_64-linux-gnu/libexpat.so.1 (0x00007531aff8a000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007531afc00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007531afe9a000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007531afe6b000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007531afa0c000)
+	libXau.so.6 => /lib/x86_64-linux-gnu/libXau.so.6 (0x00007531afe66000)
+	libXdmcp.so.6 => /lib/x86_64-linux-gnu/libXdmcp.so.6 (0x00007531afa04000)
+	libffi.so.8 => /lib/x86_64-linux-gnu/libffi.so.8 (0x00007531af9f7000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007531b153f000)
+2026-12-04T10:03:27Z

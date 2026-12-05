@@ -1,0 +1,11 @@
+{
+  "guest_libc": "musl",
+  "plugin": "usr/lib/alsa-lib/libasound_module_pcm_trames.so",
+  "bundled_plugin": "guest/amd64/musl/libasound_module_pcm_trames.so",
+  "native_loader": "rootfs/lib/ld-musl-x86_64.so.1",
+  "native_library_path": [
+    "rootfs/lib",
+    "rootfs/usr/lib"
+  ],
+  "native_plugin_dir": "musl-native"
+}

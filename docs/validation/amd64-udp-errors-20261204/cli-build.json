@@ -1,0 +1,12 @@
+{
+  "target": "x86_64-unknown-linux-musl",
+  "built_on": "aarch64-apple-darwin",
+  "purpose": "normal CLI apt and application acceptance",
+  "runtime_commit": "6f0896ab57d0ac234ac97413220901cf0998887d",
+  "sha256": {
+    "trames": "c65f67a9fe2e38d08d807c85d0d6f5c31197f4a7894276fa9b275b66830930d4",
+    "validate-amd64-apps.py": "d2216a0ad9d1c8bdf0fd4d45ea9814b96189b8597b0946a3125abf600b717463",
+    "amd64-python.py": "33712f09ca5efea6a70106b7ab63043913dd7ba9720d2916e75e50878354160b",
+    "amd64-node.js": "d86a3270466ead8ac85e69a04aa9901b8464664dc87653dd3fcf9f9008f9b734"
+  }
+}

@@ -1,0 +1,12 @@
+Date: 2026-12-04 UTC
+[13:03:34.037] weston 14.0.2
+               https://wayland.freedesktop.org
+               Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+               Build: 14.0.2
+[13:03:34.037] Command line: /usr/bin/weston --backend=x11 --renderer=pixman --width=320 --height=240 --shell=kiosk-shell.so --socket=interop --config=/run/weston.ini
+[13:03:34.037] OS: Linux, 6.14.8-2-pve, #1 SMP PREEMPT_DYNAMIC PMX 6.14.8-2 (2025-07-22T10:04Z), x86_64
+[13:03:34.037] Flight recorder: enabled
+[13:03:34.037] Using config file '/run/weston.ini'
+[13:03:34.037] Output repaint window is 7 ms maximum.
+[13:03:34.037] Loading module '/usr/lib/x86_64-linux-gnu/libweston-14/x11-backend.so'
+[13:03:34.042] fatal: failed to create compositor backend

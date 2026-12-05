@@ -1,0 +1,17 @@
+{
+  "linux_base": "3b39bd4fcdde3f360ff8377f47d7b6eaf02c82b7",
+  "runtime": "6f0896ab57d0ac234ac97413220901cf0998887d",
+  "profile": "dev opt-level=0, debug=0, incremental=0",
+  "target": "x86_64-unknown-linux-musl",
+  "built_on": "aarch64-apple-darwin",
+  "sha256": {
+    "amd64-cache-kvm-tests": "feedad8d426a746012ab8cfccedd5fd2291188fdf927f979cf86472810edad3c",
+    "amd64-store": "044acf1c9acdabbd6ced7bbc76b68c9e63a412232187a748dfbb0d01be0c572c",
+    "trames": "c62e45007526e00a35eca7ec102baf007eccb5b9df0d1ad6595fdd744f247461"
+  },
+  "source_sha256": {
+    "crates/trames-kvm/src/x86_64/engine.rs": "9b6c671c2b57f0fe3ddef536d816dc75fcc168de637f9516b1301092fedfe0da",
+    "crates/trames-kvm/src/x86_64/engine/tests.rs": "c418b56c70ed1fed58ed7ceff65c786de63b79e6d078a0064b0b325f6b1f4c0f",
+    "crates/trames-kvm/src/x86_64/machine.rs": "894401ec90169fdcce159cec98c9ce80f9193c6c6f119e40bb319a75d01bf1ff"
+  }
+}

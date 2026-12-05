@@ -4,22 +4,51 @@ use serde::Serialize;
 use std::{fmt, time::Duration};
 pub use trames_execution::Aarch64State;
 pub mod kernel;
+pub mod x86_64;
+#[cfg(not(feature = "guest-amd64"))]
+pub use kernel::Cpu;
+#[cfg(feature = "guest-amd64")]
+pub use x86_64::Cpu;
+
+const NATIVE_BACKEND: bool = cfg!(all(
+    target_os = "linux",
+    target_arch = "aarch64",
+    not(feature = "guest-amd64")
+)) || cfg!(all(
+    target_os = "linux",
+    target_arch = "x86_64",
+    feature = "guest-amd64"
+));
 
 #[cfg(any(all(target_os = "linux", target_arch = "aarch64"), test))]
 mod aarch64;
-#[cfg(all(target_os = "linux", any(target_arch = "aarch64", test)))]
+#[cfg(all(
+    target_os = "linux",
+    any(target_arch = "aarch64", target_arch = "x86_64", test)
+))]
 mod deadline;
 #[cfg(target_os = "linux")]
 mod linux;
 #[cfg(any(all(target_os = "linux", target_arch = "aarch64"), test))]
 mod mailbox;
-#[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+#[cfg(all(
+    target_os = "linux",
+    any(target_arch = "aarch64", target_arch = "x86_64")
+))]
 mod storage;
+#[cfg(all(
+    target_os = "linux",
+    any(target_arch = "aarch64", target_arch = "x86_64")
+))]
+mod writes;
 
 #[derive(Debug)]
 pub struct Error(pub(crate) String);
 impl Error {
-    #[cfg(all(target_os = "linux", any(target_arch = "aarch64", test)))]
+    #[cfg(all(
+        target_os = "linux",
+        any(target_arch = "aarch64", target_arch = "x86_64", test)
+    ))]
     pub(crate) fn context(operation: &str, error: impl fmt::Display) -> Self {
         Self(format!("{operation}: {error}"))
     }
@@ -92,7 +121,7 @@ impl Doctor {
             max_vcpus: None,
             smccc_forwarding: false,
             arm_ipa_bits: None,
-            backend_implemented: cfg!(all(target_os = "linux", target_arch = "aarch64")),
+            backend_implemented: NATIVE_BACKEND,
             cpu: None,
             issues: Vec::new(),
         };
@@ -111,7 +140,7 @@ impl Doctor {
     }
     pub fn require_probe(&self) -> Result<()> {
         if !self.backend_implemented {
-            return Err(Error("this bring-up backend requires Linux/aarch64; other guest architectures are not implemented".into()));
+            return Err(Error("KVM requires a matching Linux/guest build: default for aarch64, guest-amd64 for x86_64".into()));
         }
         if self.kvm_api_version != Some(12) || !self.user_memory || !self.immediate_exit {
             return Err(Error(format!(
@@ -141,6 +170,7 @@ pub enum Transport {
     Auto,
     Smccc,
     Mmio,
+    Out,
 }
 impl std::str::FromStr for Transport {
     type Err = Error;
@@ -149,8 +179,9 @@ impl std::str::FromStr for Transport {
             "auto" => Ok(Self::Auto),
             "smccc" => Ok(Self::Smccc),
             "mmio" => Ok(Self::Mmio),
+            "out" => Ok(Self::Out),
             _ => Err(Error(format!(
-                "unknown transport {s:?}; use auto, smccc or mmio"
+                "unknown transport {s:?}; use auto, smccc, mmio or out"
             ))),
         }
     }
@@ -202,7 +233,12 @@ pub struct ProbeReport {
     pub permission_fault: bool,
     pub permission_resume: bool,
     pub unmapped_fault: bool,
-    pub el1_isolated: bool,
+    pub monitor_isolated: bool,
+    /// Retained ARM JSON key. amd64 validates ring 0 through monitor_isolated.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub el1_isolated: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub execute_fault: Option<bool>,
     pub deadline_interrupted: bool,
     pub deadline_elapsed_ns: u128,
 }
@@ -210,11 +246,26 @@ pub fn probe(options: &ProbeOptions) -> Result<ProbeReport> {
     options.validate()?;
     let host = Doctor::inspect();
     host.require_probe()?;
-    #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+    #[cfg(all(
+        target_os = "linux",
+        target_arch = "aarch64",
+        not(feature = "guest-amd64")
+    ))]
     {
         aarch64::probe(host, options)
     }
-    #[cfg(not(all(target_os = "linux", target_arch = "aarch64")))]
+    #[cfg(all(target_os = "linux", target_arch = "x86_64", feature = "guest-amd64"))]
+    {
+        x86_64::engine::probe::probe(host, options)
+    }
+    #[cfg(not(any(
+        all(
+            target_os = "linux",
+            target_arch = "aarch64",
+            not(feature = "guest-amd64")
+        ),
+        all(target_os = "linux", target_arch = "x86_64", feature = "guest-amd64")
+    )))]
     {
         Err(Error("unsupported execution host".into()))
     }
@@ -225,10 +276,18 @@ mod tests {
     use super::*;
     #[test]
     fn unsupported_hosts_cannot_report_a_hardware_pass() {
-        if !cfg!(all(target_os = "linux", target_arch = "aarch64")) {
+        if !NATIVE_BACKEND {
             assert!(Doctor::inspect().require_probe().is_err());
             assert!(probe(&ProbeOptions::default()).is_err());
         }
+    }
+    #[test]
+    fn selected_cpu_has_the_compiled_guest_abi() {
+        #[cfg(feature = "guest-amd64")]
+        fn check<C: trames_engine::Cpu<trames_execution::X86_64Abi>>() {}
+        #[cfg(not(feature = "guest-amd64"))]
+        fn check<C: trames_engine::Cpu<trames_execution::Aarch64Abi>>() {}
+        check::<Cpu>();
     }
     #[test]
     fn user_inputs_are_bounded_and_unknown_transports_fail() {

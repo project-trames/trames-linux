@@ -564,6 +564,10 @@ fn run_inner(
     if named.is_some() {
         trames_distro::boot::prepare_runtime_mounts(&mut vfs)?;
         trames_distro::systemd::ensure_machine_identity(&mut vfs)?;
+        trames_distro::environment::install_cli(&mut vfs)?;
+    }
+    if let Some(named) = &named {
+        crate::control::attach_status(&mut vfs, named.config)?;
     }
     for (guest, path, readonly) in &host.mounts {
         let mut part = String::new();
@@ -761,9 +765,34 @@ fn run_inner(
     if command.request.tty && !envp.iter().any(|s| s.starts_with("TERM=")) {
         envp.push("TERM=xterm-256color".into());
     }
+    let supplied_vulkan_icd = host.vulkan_icd.is_some();
     if let Some(path) = host.vulkan_icd {
         trames_distro::install_vulkan_icd(&mut std::fs::File::open(path)?, &mut vfs)
             .map_err(|error| format!("install guest Vulkan ICD: {error}"))?;
+    }
+    // The new amd64 opt-in path prepares assets before any guest task starts.
+    // ARM keeps its existing SDK setup and default component policy.
+    let prepare_vulkan = cfg!(feature = "guest-amd64")
+        && named.is_some()
+        && !supplied_vulkan_icd
+        && host.runtime.vulkan_accelerator;
+    if named.is_some() && (host.runtime.audio_output || host.runtime.audio_input || prepare_vulkan)
+    {
+        let bundle = match std::env::var_os("TRAMES_GUEST_ASSETS") {
+            Some(path) => std::path::PathBuf::from(path),
+            None => std::env::current_exe()?
+                .parent()
+                .ok_or("executable has no parent directory")?
+                .join("guest"),
+        };
+        if host.runtime.audio_output || host.runtime.audio_input {
+            trames_distro::audio::prepare(&bundle, &mut vfs)
+                .map_err(|error| format!("prepare guest audio: {error}"))?;
+        }
+        if prepare_vulkan {
+            trames_distro::prepare_vulkan_icd(&bundle, &mut vfs)
+                .map_err(|error| format!("prepare guest Vulkan: {error}"))?;
+        }
     }
     if init.is_some() && desktop_server.is_some() {
         trames_distro::systemd::file(&mut vfs,b"/run/systemd/system/console-getty.service.d/60-wayland.conf",b"[Service]\nEnvironment=XDG_RUNTIME_DIR=/run/user/0 WAYLAND_DISPLAY=wayland-0 GDK_BACKEND=wayland\n")?;
@@ -793,7 +822,7 @@ fn run_inner(
         .as_ref()
         .map(|p| trames_host::exec::Server::bind(p, envp.clone()))
         .transpose()?;
-    let mut runtime = trames_session::Runtime::<trames_kvm::kernel::Cpu>::load_with_options(
+    let mut runtime = trames_session::Runtime::<trames_kvm::Cpu>::load_with_options(
         &bytes,
         &argv,
         &envp,
@@ -812,7 +841,12 @@ fn run_inner(
     } else {
         None
     };
-    if command.request.tty {
+    // The persistent shell launcher needs its own controlling console even
+    // when the owner has no host TTY. Otherwise dash cannot enable monitor
+    // mode, and asynchronous login shells inherit ignored SIGINT/SIGQUIT.
+    // systemd provisioning creates the guest console, but its existing PTY
+    // still needs the Runtime adapter to drain output and deliver readiness.
+    if command.request.tty || terminals.is_some() || init.is_some() {
         let mut terminal = trames_session::Terminal::default();
         if let Some((rows, columns)) = window_size() {
             terminal.window[..2].copy_from_slice(&rows.to_le_bytes());

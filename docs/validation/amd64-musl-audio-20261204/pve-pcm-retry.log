@@ -1,0 +1,110 @@
+Running as unit: trames-amd64-musl-audio-retry-20261204.service
+audio: OK
+audio-profile.json: OK
+guest/amd64/musl/libasound_module_pcm_trames.so: OK
+libasound_module_pcm_trames_clock.so: OK
+musl-native/libasound_module_pcm_trames_clock.so: OK
+read-file: OK
+rootfs/bin/sh: OK
+rootfs/lib/ld-musl-x86_64.so.1: OK
+rootfs/lib/libc.musl-x86_64.so.1: OK
+rootfs/test/asound.conf: OK
+rootfs/test/audio: OK
+rootfs/test/read-file: OK
+rootfs/usr/lib/alsa-lib/libasound_module_pcm_trames.so: OK
+rootfs/usr/lib/libasound.so.2: OK
+rootfs/usr/share/alsa/alsa.conf: OK
+rootfs/usr/share/alsa/cards/AACI.conf: OK
+rootfs/usr/share/alsa/cards/ATIIXP-MODEM.conf: OK
+rootfs/usr/share/alsa/cards/ATIIXP-SPDMA.conf: OK
+rootfs/usr/share/alsa/cards/ATIIXP.conf: OK
+rootfs/usr/share/alsa/cards/AU8810.conf: OK
+rootfs/usr/share/alsa/cards/AU8820.conf: OK
+rootfs/usr/share/alsa/cards/AU8830.conf: OK
+rootfs/usr/share/alsa/cards/Audigy.conf: OK
+rootfs/usr/share/alsa/cards/Audigy2.conf: OK
+rootfs/usr/share/alsa/cards/Aureon51.conf: OK
+rootfs/usr/share/alsa/cards/Aureon71.conf: OK
+rootfs/usr/share/alsa/cards/CA0106.conf: OK
+rootfs/usr/share/alsa/cards/CMI8338-SWIEC.conf: OK
+rootfs/usr/share/alsa/cards/CMI8338.conf: OK
+rootfs/usr/share/alsa/cards/CMI8738-MC6.conf: OK
+rootfs/usr/share/alsa/cards/CMI8738-MC8.conf: OK
+rootfs/usr/share/alsa/cards/CMI8788.conf: OK
+rootfs/usr/share/alsa/cards/CS46xx.conf: OK
+rootfs/usr/share/alsa/cards/EMU10K1.conf: OK
+rootfs/usr/share/alsa/cards/EMU10K1X.conf: OK
+rootfs/usr/share/alsa/cards/ENS1370.conf: OK
+rootfs/usr/share/alsa/cards/ENS1371.conf: OK
+rootfs/usr/share/alsa/cards/ES1968.conf: OK
+rootfs/usr/share/alsa/cards/Echo_Echo3G.conf: OK
+rootfs/usr/share/alsa/cards/FM801.conf: OK
+rootfs/usr/share/alsa/cards/FWSpeakers.conf: OK
+rootfs/usr/share/alsa/cards/FireWave.conf: OK
+rootfs/usr/share/alsa/cards/GUS.conf: OK
+rootfs/usr/share/alsa/cards/HDA-Intel.conf: OK
+rootfs/usr/share/alsa/cards/HdmiLpeAudio.conf: OK
+rootfs/usr/share/alsa/cards/ICE1712.conf: OK
+rootfs/usr/share/alsa/cards/ICE1724.conf: OK
+rootfs/usr/share/alsa/cards/ICH-MODEM.conf: OK
+rootfs/usr/share/alsa/cards/ICH.conf: OK
+rootfs/usr/share/alsa/cards/ICH4.conf: OK
+rootfs/usr/share/alsa/cards/Loopback.conf: OK
+rootfs/usr/share/alsa/cards/Maestro3.conf: OK
+rootfs/usr/share/alsa/cards/NFORCE.conf: OK
+rootfs/usr/share/alsa/cards/PC-Speaker.conf: OK
+rootfs/usr/share/alsa/cards/PMac.conf: OK
+rootfs/usr/share/alsa/cards/PMacToonie.conf: OK
+rootfs/usr/share/alsa/cards/PS3.conf: OK
+rootfs/usr/share/alsa/cards/RME9636.conf: OK
+rootfs/usr/share/alsa/cards/RME9652.conf: OK
+rootfs/usr/share/alsa/cards/SB-XFi.conf: OK
+rootfs/usr/share/alsa/cards/SI7018.conf: OK
+rootfs/usr/share/alsa/cards/TRID4DWAVENX.conf: OK
+rootfs/usr/share/alsa/cards/USB-Audio.conf: OK
+rootfs/usr/share/alsa/cards/VIA686A.conf: OK
+rootfs/usr/share/alsa/cards/VIA8233.conf: OK
+rootfs/usr/share/alsa/cards/VIA8233A.conf: OK
+rootfs/usr/share/alsa/cards/VIA8237.conf: OK
+rootfs/usr/share/alsa/cards/VX222.conf: OK
+rootfs/usr/share/alsa/cards/VXPocket.conf: OK
+rootfs/usr/share/alsa/cards/VXPocket440.conf: OK
+rootfs/usr/share/alsa/cards/YMF744.conf: OK
+rootfs/usr/share/alsa/cards/aliases.conf: OK
+rootfs/usr/share/alsa/cards/pistachio-card.conf: OK
+rootfs/usr/share/alsa/cards/vc4-hdmi.conf: OK
+rootfs/usr/share/alsa/ctl/default.conf: OK
+rootfs/usr/share/alsa/pcm/center_lfe.conf: OK
+rootfs/usr/share/alsa/pcm/default.conf: OK
+rootfs/usr/share/alsa/pcm/dmix.conf: OK
+rootfs/usr/share/alsa/pcm/dpl.conf: OK
+rootfs/usr/share/alsa/pcm/dsnoop.conf: OK
+rootfs/usr/share/alsa/pcm/front.conf: OK
+rootfs/usr/share/alsa/pcm/hdmi.conf: OK
+rootfs/usr/share/alsa/pcm/iec958.conf: OK
+rootfs/usr/share/alsa/pcm/modem.conf: OK
+rootfs/usr/share/alsa/pcm/rear.conf: OK
+rootfs/usr/share/alsa/pcm/side.conf: OK
+rootfs/usr/share/alsa/pcm/surround21.conf: OK
+rootfs/usr/share/alsa/pcm/surround40.conf: OK
+rootfs/usr/share/alsa/pcm/surround41.conf: OK
+rootfs/usr/share/alsa/pcm/surround50.conf: OK
+rootfs/usr/share/alsa/pcm/surround51.conf: OK
+rootfs/usr/share/alsa/pcm/surround71.conf: OK
+trames: OK
+validate-amd64-audio-environment.py: OK
+validate-amd64-audio.py: OK
+{"case": "playback/native", "passed": true, "code": 0, "stdout": "playback:960 frames\n", "stderr": ""}
+{"case": "playback/kvm/1-workers", "passed": true, "code": 0, "stdout": "playback:960 frames\n", "stderr": "", "samples_sha256": "fbda3880735221a64bb3503bdfebb3bf8af25a37afb6214a76722ebf0360d1cc"}
+{"case": "playback/kvm/4-workers", "passed": true, "code": 0, "stdout": "playback:960 frames\n", "stderr": "", "samples_sha256": "fbda3880735221a64bb3503bdfebb3bf8af25a37afb6214a76722ebf0360d1cc"}
+{"case": "capture/native", "passed": true, "code": 0, "stdout": "capture:960 frames\n", "stderr": ""}
+{"case": "capture/kvm/1-workers", "passed": true, "code": 0, "stdout": "capture:960 frames\n", "stderr": "", "samples_sha256": null}
+{"case": "capture/kvm/4-workers", "passed": true, "code": 0, "stdout": "capture:960 frames\n", "stderr": "", "samples_sha256": null}
+{"case": "disabled-by-default", "passed": true, "code": 1, "stdout": "", "stderr": "snd_pcm_open(&pcm,argv[1],capture?SND_PCM_STREAM_CAPTURE:SND_PCM_STREAM_PLAYBACK,0): No such device\n"}
+{"case": "capture-not-granted", "passed": true, "code": 1, "stdout": "", "stderr": "snd_pcm_hw_params(pcm,hw): Permission denied\n"}
+amd64 ALSA software PCM acceptance passed; physical sound hardware untested
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 1.567s
+CPU time consumed: 1.478s
+Memory peak: 13.2M (swap: 0B)

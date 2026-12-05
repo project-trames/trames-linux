@@ -1,0 +1,14 @@
+Running as unit: trames-amd64-xwayland-20261204b.service
+Traceback (most recent call last):
+  File "/var/tmp/trames-amd64-xwayland-desktop-20261204/validate-amd64-desktop.py", line 150, in <module>
+    shutil.copytree(source,template/target,dirs_exist_ok=True)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/shutil.py", line 591, in copytree
+    with os.scandir(src) as itr:
+         ~~~~~~~~~~^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/trames-amd64-xterm-sysroot-20261204/usr/share/X11/app-defaults'
+Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+Service runtime: 1.809s
+CPU time consumed: 1.655s
+Memory peak: 157.8M (swap: 0B)

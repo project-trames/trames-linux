@@ -1,0 +1,18 @@
+Running as unit: trames-mapping-kvm-20261204-001.service
+amd64-session: OK
+session-memory-queries.elf: OK
+run-tests.sh: OK
+memory-queries-amd64 ok
+memory-queries exit=Exit { code: 0, instructions: 0 }, stdout=[109, 101, 109, 111, 114, 121, 45, 113, 117, 101, 114, 105, 101, 115, 45, 97, 109, 100, 54, 52, 32, 111, 107, 10], stderr=[], syscalls=50
+{"hardware_executed":true,"production_session":true,"msync":true,"mincore":true,"madvise":true,"cow_writeback":true}
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 320ms
+CPU time consumed: 300ms
+Memory peak: 5.9M (swap: 0B)
+running
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6554         248          85        1337        1220
+Swap:           7771         722        7049
+some avg10=0.00 avg60=0.00 avg300=0.00 total=5281655
+full avg10=0.00 avg60=0.00 avg300=0.00 total=4697638

@@ -1,0 +1,40 @@
+Running as unit: trames-amd64-systemd-boot-20261204-05.service; invocation ID: 36ef5c4be0a343a8822a14ce7887dfec
+Application records: /var/tmp/trames-amd64-apps-20261204/systemd-boot/systemd-1nhslz5e
+before exit= 0
+memory exit= 0
+systemd-mode exit= 0
+start exit= 0
+systemd-service exit= 2
+systemd-logs exit= 0
+stop exit= 2
+stopped exit= 0
+restore-shell-mode exit= 0
+Traceback (most recent call last):
+  File "/var/tmp/trames-amd64-apps-20261204/validate-amd64-apps.py", line 94, in <module>
+    output = run('systemd-service', *prefix, '/bin/sh', '-ec', script, timeout=240)
+  File "/var/tmp/trames-amd64-apps-20261204/validate-amd64-apps.py", line 49, in run
+    assert code == 0, (label, stdout[-4096:].decode(errors='replace'), stderr[-4096:].decode(errors='replace'))
+           ^^^^^^^^^
+AssertionError: ('systemd-service', '', 'trames: exec connection closed before exit status\n')
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/tmp/trames-amd64-apps-20261204/validate-amd64-apps.py", line 143, in <module>
+    run('stop', 'env', 'stop', 'native', timeout=65)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trames-amd64-apps-20261204/validate-amd64-apps.py", line 49, in run
+    assert code == 0, (label, stdout[-4096:].decode(errors='replace'), stderr[-4096:].decode(errors='replace'))
+           ^^^^^^^^^
+AssertionError: ('stop', '', 'trames: environment stop failed; inspect env logs\n')
+Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+Service runtime: 7.217s
+CPU time consumed: 6.876s
+Memory peak: 65.5M (swap: 0B)
+running
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6559         169          84        1413        1214
+Swap:           7771         722        7049
+some avg10=0.00 avg60=0.00 avg300=0.00 total=5354421
+full avg10=0.00 avg60=0.00 avg300=0.00 total=4768326

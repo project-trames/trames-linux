@@ -1,0 +1,270 @@
+{
+  "/usr/bin/weston": {
+    "source": "/var/tmp/trames-amd64-weston-sysroot-20261204/usr/bin/weston",
+    "sha256": "5e7b342da0d38508b3001c291f080fbe35c4101f32ade0babc8458915f87352a"
+  },
+  "/usr/libexec/weston-desktop-shell": {
+    "source": "/var/tmp/trames-amd64-weston-sysroot-20261204/usr/libexec/weston-desktop-shell",
+    "sha256": "b5e6deec505947e80ae4ec8c8c04093436d8cafe18f2b77b7b63e69c67e29056"
+  },
+  "/test/input-method": {
+    "source": "/var/tmp/trames-amd64-wayland-musl-20261204/input-method",
+    "sha256": "8544acacb25dd75b1ca05ff56f5d8528ef0bd00921503348dae7a0c5d560ccec"
+  },
+  "/usr/lib/x86_64-linux-gnu/libweston-14/x11-backend.so": {
+    "source": "/var/tmp/trames-amd64-weston-sysroot-20261204/usr/lib/x86_64-linux-gnu/libweston-14/x11-backend.so",
+    "sha256": "bb8a562dbf512ea5424f38f23b9c7dbf51b97ce2b34941bc12099f2fc4dc9bbf"
+  },
+  "/usr/lib/x86_64-linux-gnu/weston/kiosk-shell.so": {
+    "source": "/var/tmp/trames-amd64-weston-sysroot-20261204/usr/lib/x86_64-linux-gnu/weston/kiosk-shell.so",
+    "sha256": "a42215b1753bc4702555fe632effeafe3723250d513ffb39db4ef3bfc94ff563"
+  },
+  "/usr/lib/x86_64-linux-gnu/weston/desktop-shell.so": {
+    "source": "/var/tmp/trames-amd64-weston-sysroot-20261204/usr/lib/x86_64-linux-gnu/weston/desktop-shell.so",
+    "sha256": "d45b6ded74379a7926a660497ee5b4a893caae72cb73e6c0683b99234862c738"
+  },
+  "/usr/lib/x86_64-linux-gnu/libX11-xcb.so.1": {
+    "source": "/lib/x86_64-linux-gnu/libX11-xcb.so.1",
+    "sha256": "c73c2e98ad556a412dd6eef44b857dbd3cc02f191db8af30968084565f60f311"
+  },
+  "/usr/lib/x86_64-linux-gnu/libX11.so.6": {
+    "source": "/lib/x86_64-linux-gnu/libX11.so.6",
+    "sha256": "b03e563b316b8b53c7988f0ee91d6656cc425538e00947a8b14482d179e80099"
+  },
+  "/usr/lib/x86_64-linux-gnu/libXau.so.6": {
+    "source": "/lib/x86_64-linux-gnu/libXau.so.6",
+    "sha256": "4275ec5b14bec21770c44447b3a52977e211c7ba08745008f3a1783878e091bb"
+  },
+  "/usr/lib/x86_64-linux-gnu/libXdmcp.so.6": {
+    "source": "/lib/x86_64-linux-gnu/libXdmcp.so.6",
+    "sha256": "761409b24c818719f8c8a2a64a61c8ac6a3067f3d8882485dca64a98d7500040"
+  },
+  "/usr/lib/x86_64-linux-gnu/libXext.so.6": {
+    "source": "/lib/x86_64-linux-gnu/libXext.so.6",
+    "sha256": "74cef58f0855cbbe23fce87566249f717e5c8ebeceee09efee393616a9b17697"
+  },
+  "/usr/lib/x86_64-linux-gnu/libXrender.so.1": {
+    "source": "/lib/x86_64-linux-gnu/libXrender.so.1",
+    "sha256": "39fed75f787ac251cba86e30ccd979e3df1f84dd73c63a75eeb86a18fd413e64"
+  },
+  "/usr/lib/x86_64-linux-gnu/libatomic.so.1": {
+    "source": "/lib/x86_64-linux-gnu/libatomic.so.1",
+    "sha256": "9558489f171274c220104894258f483055853ed8a23d4ff754c850ce55765aa2"
+  },
+  "/usr/lib/x86_64-linux-gnu/libaudit.so.1": {
+    "source": "/lib/x86_64-linux-gnu/libaudit.so.1",
+    "sha256": "e0ed5f40854fcaf3feb9448dd032172908a0b1651330df9397abd5490ff85402"
+  },
+  "/usr/lib/x86_64-linux-gnu/libblkid.so.1": {
+    "source": "/lib/x86_64-linux-gnu/libblkid.so.1",
+    "sha256": "23247e0f669d5cfe0ad0deeeabfb90ee8163a6163508e88bf04715c9a41174c9"
+  },
+  "/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1": {
+    "source": "/lib/x86_64-linux-gnu/libbrotlicommon.so.1",
+    "sha256": "7b0b0de90d8d3d4f07b99738c0285c6a0dbb6611d774ca44e7ea53a19a01ea68"
+  },
+  "/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1": {
+    "source": "/lib/x86_64-linux-gnu/libbrotlidec.so.1",
+    "sha256": "06530583d5927000480f4214d80d0213fec3d34cc448527f932a6eceb50cefef"
+  },
+  "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": {
+    "source": "/lib/x86_64-linux-gnu/libbz2.so.1.0",
+    "sha256": "c630f057efedc12f848710d71f40283895591e5b4608539f387895c64e0553da"
+  },
+  "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+    "source": "/lib/x86_64-linux-gnu/libc.so.6",
+    "sha256": "adeedbc69ac402b762a3bd94759441e0546c33972cb2c0f5bc6869a2d32efed6"
+  },
+  "/usr/lib/x86_64-linux-gnu/libcairo.so.2": {
+    "source": "/lib/x86_64-linux-gnu/libcairo.so.2",
+    "sha256": "55e6961d9c35923426aca75b85e10d69977428ffb6569719be13a87eb4fcab66"
+  },
+  "/usr/lib/x86_64-linux-gnu/libcap-ng.so.0": {
+    "source": "/lib/x86_64-linux-gnu/libcap-ng.so.0",
+    "sha256": "6b5be42df1bed00b8ea1f52e9412dce5ed500c29a6dd22b31e72f5dab5a3a575"
+  },
+  "/usr/lib/x86_64-linux-gnu/libcap.so.2": {
+    "source": "/lib/x86_64-linux-gnu/libcap.so.2",
+    "sha256": "c3d3d82106c257d95ea4a4b097c6dcba9eff752eb6faf4c8223df0adc003563b"
+  },
+  "/usr/lib/x86_64-linux-gnu/libdatrie.so.1": {
+    "source": "/lib/x86_64-linux-gnu/libdatrie.so.1",
+    "sha256": "ce632159af92e1d1ceec68652920c412fb105ea579c97c26896a29d1b876abde"
+  },
+  "/usr/lib/x86_64-linux-gnu/libdrm.so.2": {
+    "source": "/lib/x86_64-linux-gnu/libdrm.so.2",
+    "sha256": "eb7a0ac1a08aa514ed9615c137d72b4b5b84dc252aa2da30b6ae712ec6378e00"
+  },
+  "/usr/lib/x86_64-linux-gnu/libexpat.so.1": {
+    "source": "/lib/x86_64-linux-gnu/libexpat.so.1",
+    "sha256": "513592239716cabe425eb39e62a6219195089467b808b42e68da66ecb817e75d"
+  },
+  "/usr/lib/x86_64-linux-gnu/libffi.so.8": {
+    "source": "/lib/x86_64-linux-gnu/libffi.so.8",
+    "sha256": "922024ec5a23f7de1095b1cff2f6cbfb377b5d58cd51fd0ec2e8fe35427653e2"
+  },
+  "/usr/lib/x86_64-linux-gnu/libfontconfig.so.1": {
+    "source": "/lib/x86_64-linux-gnu/libfontconfig.so.1",
+    "sha256": "d6344f71a0cfd5fcb154278f0be706021f75f79d1fcc973fc4ddb1dff40ab0ee"
+  },
+  "/usr/lib/x86_64-linux-gnu/libfreetype.so.6": {
+    "source": "/lib/x86_64-linux-gnu/libfreetype.so.6",
+    "sha256": "9e376992a91e92d86809893a3b9eea22a4e27849db1686f6ca58032f79cdafb5"
+  },
+  "/usr/lib/x86_64-linux-gnu/libfribidi.so.0": {
+    "source": "/lib/x86_64-linux-gnu/libfribidi.so.0",
+    "sha256": "bbd962bd1c3ac1c25dc983d2951962caf55acb46a80e33ef93e31392edd5a222"
+  },
+  "/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0": {
+    "source": "/lib/x86_64-linux-gnu/libgio-2.0.so.0",
+    "sha256": "4239a589ebe9a77436645b88adcba46e3515a68486f5831a964b485efe01c75e"
+  },
+  "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0": {
+    "source": "/lib/x86_64-linux-gnu/libglib-2.0.so.0",
+    "sha256": "37cb6e6d2679ac691f25d28b01da3354db9dc9306a1f0ea767f7839952a273d7"
+  },
+  "/usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0": {
+    "source": "/lib/x86_64-linux-gnu/libgmodule-2.0.so.0",
+    "sha256": "41c00be4b9f5440e3ec2882718e69659f4b933a6e0ebdb99be0c438c7bf941f2"
+  },
+  "/usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0": {
+    "source": "/lib/x86_64-linux-gnu/libgobject-2.0.so.0",
+    "sha256": "eed1829f203a9aaf4710774978f789709750a83c189332a69387103264f01c8e"
+  },
+  "/usr/lib/x86_64-linux-gnu/libgraphite2.so.3": {
+    "source": "/lib/x86_64-linux-gnu/libgraphite2.so.3",
+    "sha256": "3f8843c444c5ac96d8f5d411e5c051145a313fa19e0a1fe97ecea96c8a2a9d4d"
+  },
+  "/usr/lib/x86_64-linux-gnu/libharfbuzz.so.0": {
+    "source": "/lib/x86_64-linux-gnu/libharfbuzz.so.0",
+    "sha256": "e285bb9e34d19b8f7bee7c7ac9e905539d87745e80a07f47017184f24dfc677b"
+  },
+  "/usr/lib/x86_64-linux-gnu/libjpeg.so.62": {
+    "source": "/lib/x86_64-linux-gnu/libjpeg.so.62",
+    "sha256": "0928fd49fa79e10f72eb3276f1cf603d928201a628cd78e0118a2e9c01fd2dac"
+  },
+  "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+    "source": "/lib/x86_64-linux-gnu/libm.so.6",
+    "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+  },
+  "/usr/lib/x86_64-linux-gnu/libmount.so.1": {
+    "source": "/lib/x86_64-linux-gnu/libmount.so.1",
+    "sha256": "3657d314b5f4915f2bdd8086e71d31dc8267bca04df236c4755c8d3b7c5fa24f"
+  },
+  "/usr/lib/x86_64-linux-gnu/libpam.so.0": {
+    "source": "/lib/x86_64-linux-gnu/libpam.so.0",
+    "sha256": "7e61037c89b06382c9d22518174914fef77b9e473962f49ab1c90c55c9b5bca2"
+  },
+  "/usr/lib/x86_64-linux-gnu/libpango-1.0.so.0": {
+    "source": "/lib/x86_64-linux-gnu/libpango-1.0.so.0",
+    "sha256": "3aeb194a48f427b907d77986cc8b1d7a2f43f8dab6a91abb3fa0416d5b071132"
+  },
+  "/usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0": {
+    "source": "/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0",
+    "sha256": "cd9ea0195bea8dc358774b5c7d3b4ef345d0bfc34c69a76f4e9e6d6d17bc6a91"
+  },
+  "/usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0": {
+    "source": "/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0",
+    "sha256": "f0a0ac4128a21eaec63b8d9811ab670cdf1763abfcde5d2d6d4693ecc8c7af99"
+  },
+  "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": {
+    "source": "/lib/x86_64-linux-gnu/libpcre2-8.so.0",
+    "sha256": "8ee551e7f9645d6212c017df0938062ba046608a5378aab7d7c01c47b81a9f50"
+  },
+  "/usr/lib/x86_64-linux-gnu/libpixman-1.so.0": {
+    "source": "/lib/x86_64-linux-gnu/libpixman-1.so.0",
+    "sha256": "806ef6cd6ff8dace4332b8d611afe2f1c5ec0c1b743ea7ed0ebd48ed307618cd"
+  },
+  "/usr/lib/x86_64-linux-gnu/libpng16.so.16": {
+    "source": "/lib/x86_64-linux-gnu/libpng16.so.16",
+    "sha256": "f35a3c7abba84a47d65d781f1f35496ffbf5b23d865489fb1c39eacf287780f2"
+  },
+  "/usr/lib/x86_64-linux-gnu/libselinux.so.1": {
+    "source": "/lib/x86_64-linux-gnu/libselinux.so.1",
+    "sha256": "5cb5293b4e7590463b94f7b23152d54807a6a2ccaf8cac9e343908c6692c086c"
+  },
+  "/usr/lib/x86_64-linux-gnu/libthai.so.0": {
+    "source": "/lib/x86_64-linux-gnu/libthai.so.0",
+    "sha256": "68da865e0efbc99eedc429f5e0c93a788cff55e85c0ecd37abc0279044a0cc32"
+  },
+  "/usr/lib/x86_64-linux-gnu/libudev.so.1": {
+    "source": "/lib/x86_64-linux-gnu/libudev.so.1",
+    "sha256": "5a98f556c6d245d6de2160cfb1e8c5edb3c3d4b5ecd06b9404d8cbb88f88c810"
+  },
+  "/usr/lib/x86_64-linux-gnu/libwayland-client.so.0": {
+    "source": "/lib/x86_64-linux-gnu/libwayland-client.so.0",
+    "sha256": "6932364e0e0c77f55b889c344abaeec0c8e0330f8cb9a017e048380937f73e10"
+  },
+  "/usr/lib/x86_64-linux-gnu/libwayland-server.so.0": {
+    "source": "/lib/x86_64-linux-gnu/libwayland-server.so.0",
+    "sha256": "621758790dc004cdea3027400815c09a368c6133ddd6e73bdc17d598d08e57ba"
+  },
+  "/usr/lib/x86_64-linux-gnu/libxcb-render.so.0": {
+    "source": "/lib/x86_64-linux-gnu/libxcb-render.so.0",
+    "sha256": "6ceffcf824902eb4d9566e2c646511d6914073d355016134f1260d8891e563b5"
+  },
+  "/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0": {
+    "source": "/lib/x86_64-linux-gnu/libxcb-shm.so.0",
+    "sha256": "4a57cf736337398b8dda5fd842da9d8d040ff484ee7b418836f499f875623e9c"
+  },
+  "/usr/lib/x86_64-linux-gnu/libxcb.so.1": {
+    "source": "/lib/x86_64-linux-gnu/libxcb.so.1",
+    "sha256": "a1cde2cec9b7b8b38e4cca450c55c63651efb80a2458d76964b56b763043f533"
+  },
+  "/usr/lib/x86_64-linux-gnu/libz.so.1": {
+    "source": "/lib/x86_64-linux-gnu/libz.so.1",
+    "sha256": "85590dd58edf5445e18bc7193e5ebc01ac5841f1ae187e97705a662e90c6421e"
+  },
+  "/lib64/ld-linux-x86-64.so.2": {
+    "source": "/lib64/ld-linux-x86-64.so.2",
+    "sha256": "8c1cf687490f3f7858528ceb4e651b979f625e43396431bec65e5bb89cb63860"
+  },
+  "/usr/lib/x86_64-linux-gnu/libxcb-xkb.so.1": {
+    "source": "/var/tmp/trames-amd64-wayland-musl-20261204/host/lib/libxcb-xkb.so.1",
+    "sha256": "594cc3c2ea1d668f34d01d93c676ce0e42553110a4534eba877dd3eba27a7a0c"
+  },
+  "/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0": {
+    "source": "/var/tmp/trames-amd64-wayland-musl-20261204/host/lib/libxkbcommon.so.0",
+    "sha256": "9f26c41577e0e036cbf42352e85b13db6bce953fb730555b4fc7de5362dc93bb"
+  },
+  "/usr/lib/x86_64-linux-gnu/libevdev.so.2": {
+    "source": "/var/tmp/trames-amd64-weston-sysroot-20261204/usr/lib/x86_64-linux-gnu/libevdev.so.2",
+    "sha256": "966fdddc519c9a2ac316bc7566747ee2472d6fece0d3736a06572f2def5f7d39"
+  },
+  "/usr/lib/x86_64-linux-gnu/libgudev-1.0.so.0": {
+    "source": "/var/tmp/trames-amd64-weston-sysroot-20261204/usr/lib/x86_64-linux-gnu/libgudev-1.0.so.0",
+    "sha256": "0ad8e7b003317a424abf9d26ac457a24acf768b5baf973c9d847bf16bf1d2af7"
+  },
+  "/usr/lib/x86_64-linux-gnu/libinput.so.10": {
+    "source": "/var/tmp/trames-amd64-weston-sysroot-20261204/usr/lib/x86_64-linux-gnu/libinput.so.10",
+    "sha256": "c7341b6ffd3d797b210888db831b28c0a6d3798e27cef2f561d9c0885e18b192"
+  },
+  "/usr/lib/x86_64-linux-gnu/libmtdev.so.1": {
+    "source": "/var/tmp/trames-amd64-weston-sysroot-20261204/usr/lib/x86_64-linux-gnu/libmtdev.so.1",
+    "sha256": "44b693da689bda67ed09a7dd8bf2c95d51f7fd51846c9d7b635f8abf7faa63cb"
+  },
+  "/usr/lib/x86_64-linux-gnu/libsharpyuv.so.0": {
+    "source": "/var/tmp/trames-amd64-weston-sysroot-20261204/usr/lib/x86_64-linux-gnu/libsharpyuv.so.0",
+    "sha256": "36969fea33a1afb64c381f053a8870b486c41cba93e9cc4779a42687c1b391ca"
+  },
+  "/usr/lib/x86_64-linux-gnu/libwacom.so.9": {
+    "source": "/var/tmp/trames-amd64-weston-sysroot-20261204/usr/lib/x86_64-linux-gnu/libwacom.so.9",
+    "sha256": "729673a567dff394dd7307f0d492b8263fdd321f29d064c56ac3b058efa070de"
+  },
+  "/usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0": {
+    "source": "/var/tmp/trames-amd64-weston-sysroot-20261204/usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0",
+    "sha256": "b19fd9ab0cdb67f922261a92d3654892ed03a0ea23707889ba943ad6d4f20def"
+  },
+  "/usr/lib/x86_64-linux-gnu/libwebp.so.7": {
+    "source": "/var/tmp/trames-amd64-weston-sysroot-20261204/usr/lib/x86_64-linux-gnu/libwebp.so.7",
+    "sha256": "5f547b804f9c8f70aa2d64a70d49eb406ec4e295fa0772ebcadfba719f8c8668"
+  },
+  "/usr/lib/x86_64-linux-gnu/libweston-14.so.0": {
+    "source": "/var/tmp/trames-amd64-weston-sysroot-20261204/usr/lib/x86_64-linux-gnu/libweston-14.so.0",
+    "sha256": "43b9fa91a93abfa25bff56116c85d312c988cec019c9af56550c67eb9e3cdcf5"
+  },
+  "/usr/lib/x86_64-linux-gnu/libexec_weston.so.0": {
+    "source": "/var/tmp/trames-amd64-weston-sysroot-20261204/usr/lib/x86_64-linux-gnu/weston/libexec_weston.so.0",
+    "sha256": "79bd77910fa79857512e0c78f9ce53932d8da14fa20d04f020f91968f1dcb750"
+  }
+}

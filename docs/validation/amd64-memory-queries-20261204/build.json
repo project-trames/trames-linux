@@ -1,0 +1,25 @@
+{
+  "target": "x86_64-unknown-linux-musl",
+  "built_on": "aarch64-apple-darwin",
+  "guest_task_profile": "amd64",
+  "production_session": true,
+  "musl_archive_sha256": "e699c64b0c6b427d89ad5bf767bf78beb30c19930c5dedff635951636e8f9f70",
+  "uring_only": false,
+  "mmsg_only": false,
+  "locks_only": false,
+  "udp_errors_only": false,
+  "linux_io_uring_header_sha256": null,
+  "runtime_commit": "4c15efc3737591046d495eee033adbca670b0fd7",
+  "sha256": {
+    "amd64-session": "78854c2f9a359f99d5648b441489294fccf3e37dca6dcf2ea199892c751f3011",
+    "session-memory-queries.elf": "70b2b61173e463cc37d079d84a21a1aa42e29144e2e2dda6256ecafa3f94802e",
+    "run-tests.sh": "148403ca2cd81f421e5d7de78869ce1dfb6f4db7fb9801949a7637669e9ac7f8",
+    "trames": "61deb0c95d8c25db1fbf0589298dcd3b231250c6cd596edf041a0eeb520b5e94"
+  },
+  "fixture_sha256": {
+    "crates/trames-kvm/tests/amd64-session-memory-queries.c": "8545ee418e558fb70b1e53dcdcd43409ebbd7d813f22b7b4f768f62c069012a9",
+    "crates/trames-kvm/tests/amd64-python.py": "33712f09ca5efea6a70106b7ab63043913dd7ba9720d2916e75e50878354160b",
+    "crates/trames-kvm/tests/amd64-node.js": "d86a3270466ead8ac85e69a04aa9901b8464664dc87653dd3fcf9f9008f9b734",
+    "scripts/validate-amd64-apps.py": "ae06e5a243acd1ac6282fc905afe67087ec95609250735e2908e40b1cb6bd1da"
+  }
+}

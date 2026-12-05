@@ -1,0 +1,11 @@
+Fri Dec  4 13:09:17 UTC 2026
+running
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6485         444          84        1213        1288
+Swap:           7771         776        6995
+some avg10=0.00 avg60=0.00 avg300=0.00 total=5970193
+full avg10=0.00 avg60=0.00 avg300=0.00 total=5354819
+-- No entries --

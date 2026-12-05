@@ -26,6 +26,9 @@ jobs:
       matrix:
         os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.platform != 'all' && format('["{0}"]', inputs.platform) || '["ubuntu-24.04","ubuntu-24.04-arm","macos-15"]') }}
     runs-on: ${{ matrix.os }}
+    env:
+      TRAMES_GUEST_ARCH: ${{ matrix.os == 'ubuntu-24.04' && 'amd64' || 'aarch64' }}
+      TRAMES_GUEST_FEATURES: ${{ matrix.os == 'ubuntu-24.04' && '--features guest-amd64' || '' }}
     timeout-minutes: ${{ matrix.os == 'macos-15' && 30 || 15 }}
     steps:
       - uses: actions/checkout@v4
@@ -45,7 +48,7 @@ jobs:
         if: runner.os == 'Linux'
         run: cargo test --manifest-path runtime/Cargo.toml -p trames-audio --lib --locked
       - name: Build source-checked guest CLI
-        run: python3 runtime/scripts/build-guest-cli.py
+        run: python3 runtime/scripts/build-guest-cli.py --arch "$TRAMES_GUEST_ARCH"
       - run: python3 -m py_compile scripts/validate-applications.py scripts/validate-desktop-interop.py scripts/validate-xwayland-ime.py scripts/validate-keyboard.py scripts/validate-windows.py scripts/validate-window-parent.py scripts/validate-hidpi.py scripts/validate-environments.py scripts/validate-networks.py scripts/validate-network-services.py scripts/validate-memfd-exec.py scripts/validate-discovery-services.py
       - name: Native reference for sealed executable self-reexec
         if: runner.os == 'Linux'
@@ -56,10 +59,10 @@ jobs:
       - run: python3 scripts/check-boundaries.py
       - run: cargo fmt --all --check
       - if: ${{ inputs.scope != 'release' }}
-        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+        run: cargo clippy --workspace --all-targets $TRAMES_GUEST_FEATURES --locked -- -D warnings
       - if: ${{ inputs.scope != 'release' }}
-        run: cargo test --workspace --locked
-      - run: cargo build --workspace --release --locked
+        run: cargo test --workspace $TRAMES_GUEST_FEATURES --locked
+      - run: cargo build --workspace --release $TRAMES_GUEST_FEATURES --locked
       - name: Cold environment registry acceptance (no KVM claim)
         run: python3 scripts/validate-environments.py --native-only --runner target/release/trames --output target/validation/environments-cold
       - name: Cold named network and port configuration (no KVM claim)

@@ -1,0 +1,19 @@
+Running as unit: trames-amd64-services-20261204-01.service
+Application records: /var/tmp/trames-amd64-apps-20261204/services-apps/services-mn55xnse
+before exit= 0
+memory exit= 0
+start exit= 0
+service-workload exit= 0
+stop exit= 0
+stopped exit= 0
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 1min 40.616s
+CPU time consumed: 1min 39.720s
+Memory peak: 200.9M (swap: 0B)
+running
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6550         394          84        1195        1223
+Swap:           7771         722        7049
+some avg10=0.00 avg60=0.00 avg300=0.00 total=5301344
+full avg10=0.00 avg60=0.00 avg300=0.00 total=4716077

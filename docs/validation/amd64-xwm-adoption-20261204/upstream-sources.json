@@ -1,0 +1,18 @@
+{
+  "hw/xwayland/xwayland-window.c": {
+    "url": "https://sources.debian.org/data/main/x/xwayland/2%3A24.1.6-1/hw/xwayland/xwayland-window.c",
+    "sha256": "c28cc152a58968e7f1e04bc01cfae834f728f03e876b64d975783b28dc7d49c8"
+  },
+  "composite/compalloc.c": {
+    "url": "https://sources.debian.org/data/main/x/xwayland/2%3A24.1.6-1/composite/compalloc.c",
+    "sha256": "92e9a352c8725b5860cd40706bd1111c667af2e81e577741149567350343b106"
+  },
+  "composite/compwindow.c": {
+    "url": "https://sources.debian.org/data/main/x/xwayland/2%3A24.1.6-1/composite/compwindow.c",
+    "sha256": "4ce813a77b2692e33de512620c6d003f353ef5c6d80944e1045839b40e271d8e"
+  },
+  "dix/window.c": {
+    "url": "https://sources.debian.org/data/main/x/xwayland/2%3A24.1.6-1/dix/window.c",
+    "sha256": "2479cfa1b3fc09838b74a83a1a550468787b69cfc6a0ea8c34f61abb925b19ac"
+  }
+}

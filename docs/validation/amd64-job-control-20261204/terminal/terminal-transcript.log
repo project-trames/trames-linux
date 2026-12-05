@@ -1,0 +1,213 @@
+Attached terminal 1. Ctrl+] detaches; reconnect with session attach 1.
+printf '\nSHELL:%s\n' "$$"
+[?2004hroot@trames:~# printf '\nSHELL:%s\n' "$$"
+[?2004l
+SHELL:3
+printf '\nSIZE:'; stty size
+[?2004hroot@trames:~# printf '\nSIZE:'; stty size
+[?2004l
+SIZE:31 99
+trap 'printf "\nWINCH_RECEIVED\n"' WINCH; printf '\nTRAP_READY\n'
+[?2004hroot@trames:~# trap 'printf "\nWINCH_RECEIVED\n"' WINCH; printf '\nTRAP_READY\n'
+[?2004l
+TRAP_READY
+[?2004hroot@trames:~# [Kroot@trames:~# 
+WINCH_RECEIVED
+printf '\nSIZE:'; stty size
+[?2004l
+SIZE:43 117
+sh -c 'printf "\nCHILD:%s\n" "$$"; exec sleep 600'
+[?2004hroot@trames:~# sh -c 'printf "\nCHILD:%s\n" "$$"; exec sleep 600'
+[?2004l
+CHILD:8
+^C
+result=$?; printf '\nINTERRUPTED:%s\n' "$result"
+
+[?2004hroot@trames:~# result=$?; printf '\nINTERRUPTED:%s\n' "$result"
+[?2004l
+INTERRUPTED:130
+if kill -0 8 2>/dev/null; then printf '\nCHILD_ALIVE\n'; else printf '\nCHILD_REAPED\n'; fi
+[?2004hroot@trames:~# if kill -0 8 2>/dev/null; then printf '\nCHILD_ALIVE\n'; else printf '\nCHILD_REAPED\n'; fi
+[?2004l
+CHILD_REAPED
+sh -c 'printf "
+JOB:%s
+" "$$"; exec sleep 600'
+[?2004hroot@trames:~# sh -c 'printf "
+[?2004l[?2004h> JOB:%s
+[?2004l[?2004h> " "$$"; exec sleep 600'
+[?2004l
+JOB:11
+^Z
+result=$?; printf '\nSTOPPED:%s\n' "$result"
+
+[1]+  Stopped                 sh -c 'printf "
+JOB:%s
+" "$$"; exec sleep 600'
+[?2004hroot@trames:~# result=$?; printf '\nSTOPPED:%s\n' "$result"
+[?2004l
+STOPPED:148
+[?2004hroot@trames:~# printf '\nSTOP_JOB:'; jobs -sp
+[?2004l
+STOP_JOB:11
+bg %+; printf '\nBG:%s\n' "$?"
+[?2004hroot@trames:~# bg %+; printf '\nBG:%s\n' "$?"
+[?2004l[1]+ sh -c 'printf "
+JOB:%s
+" "$$"; exec sleep 600' &
+
+BG:0
+[?2004hroot@trames:~# fg %+
+[?2004lsh -c 'printf "
+JOB:%s
+" "$$"; exec sleep 600'
+^C
+result=$?; printf '\nFG_EXIT:%s\n' "$result"
+
+[?2004hroot@trames:~# result=$?; printf '\nFG_EXIT:%s\n' "$result"
+[?2004l
+FG_EXIT:130
+if kill -0 11 2>/dev/null; then printf '\nJOB_ALIVE\n'; else printf '\nJOB_REAPED\n'; fi
+[?2004hroot@trames:~# if kill -0 11 2>/dev/null; then printf '\nJOB_ALIVE\n'; else printf '\nJOB_REAPED\n'; fi
+[?2004l
+JOB_REAPED
+cat & reader=$!; printf '\nREADER:%s\n' "$reader"
+[?2004hroot@trames:~# cat & reader=$!; printf '\nREADER:%s\n' "$reader"
+[?2004l[1] 16
+
+READER:16
+[?2004hroot@trames:~# printf '\nREAD_STOP:'; jobs -sp
+[?2004l
+READ_STOP:16
+wait "$reader"; result=$?; printf '\nREAD_SIGNAL:%s\n' "$result"
+
+[1]+  Stopped                 cat
+[?2004hroot@trames:~# wait "$reader"; result=$?; printf '\nREAD_SIGNAL:%s\n' "$result"
+[?2004l
+READ_SIGNAL:149
+fg %+
+[?2004hroot@trames:~# fg %+
+[?2004lcat
+job-control-input
+job-control-input
+result=$?; printf '\nREADER_EXIT:%s\n' "$result"
+[?2004hroot@trames:~# result=$?; printf '\nREADER_EXIT:%s\n' "$result"
+[?2004l
+READER_EXIT:0
+if kill -0 16 2>/dev/null; then printf '\nREADER_ALIVE\n'; else printf '\nREADER_REAPED\n'; fi
+[?2004hroot@trames:~# if kill -0 16 2>/dev/null; then printf '\nREADER_ALIVE\n'; else printf '\nREADER_REAPED\n'; fi
+[?2004l
+READER_REAPED
+export TRAMES_PTY_MARK=retained; printf '\nBEFORE_DETACH\n'
+[?2004hroot@trames:~# export TRAMES_PTY_MARK=retained; printf '\nBEFORE_DETACH\n'
+[?2004l
+BEFORE_DETACH
+Attached terminal 1. Ctrl+] detaches; reconnect with session attach 1.
+printf '\nSHELL:%s\n' "$$"
+[?2004hroot@trames:~# printf '\nSHELL:%s\n' "$$"
+[?2004l
+SHELL:3
+printf '\nSIZE:'; stty size
+[?2004hroot@trames:~# printf '\nSIZE:'; stty size
+[?2004l
+SIZE:31 99
+trap 'printf "\nWINCH_RECEIVED\n"' WINCH; printf '\nTRAP_READY\n'
+[?2004hroot@trames:~# trap 'printf "\nWINCH_RECEIVED\n"' WINCH; printf '\nTRAP_READY\n'
+[?2004l
+TRAP_READY
+[?2004hroot@trames:~# [Kroot@trames:~# 
+WINCH_RECEIVED
+printf '\nSIZE:'; stty size
+[?2004l
+SIZE:43 117
+sh -c 'printf "\nCHILD:%s\n" "$$"; exec sleep 600'
+[?2004hroot@trames:~# sh -c 'printf "\nCHILD:%s\n" "$$"; exec sleep 600'
+[?2004l
+CHILD:8
+^C
+result=$?; printf '\nINTERRUPTED:%s\n' "$result"
+
+[?2004hroot@trames:~# result=$?; printf '\nINTERRUPTED:%s\n' "$result"
+[?2004l
+INTERRUPTED:130
+if kill -0 8 2>/dev/null; then printf '\nCHILD_ALIVE\n'; else printf '\nCHILD_REAPED\n'; fi
+[?2004hroot@trames:~# if kill -0 8 2>/dev/null; then printf '\nCHILD_ALIVE\n'; else printf '\nCHILD_REAPED\n'; fi
+[?2004l
+CHILD_REAPED
+sh -c 'printf "
+JOB:%s
+" "$$"; exec sleep 600'
+[?2004hroot@trames:~# sh -c 'printf "
+[?2004l[?2004h> JOB:%s
+[?2004l[?2004h> " "$$"; exec sleep 600'
+[?2004l
+JOB:11
+^Z
+result=$?; printf '\nSTOPPED:%s\n' "$result"
+
+[1]+  Stopped                 sh -c 'printf "
+JOB:%s
+" "$$"; exec sleep 600'
+[?2004hroot@trames:~# result=$?; printf '\nSTOPPED:%s\n' "$result"
+[?2004l
+STOPPED:148
+[?2004hroot@trames:~# printf '\nSTOP_JOB:'; jobs -sp
+[?2004l
+STOP_JOB:11
+bg %+; printf '\nBG:%s\n' "$?"
+[?2004hroot@trames:~# bg %+; printf '\nBG:%s\n' "$?"
+[?2004l[1]+ sh -c 'printf "
+JOB:%s
+" "$$"; exec sleep 600' &
+
+BG:0
+[?2004hroot@trames:~# fg %+
+[?2004lsh -c 'printf "
+JOB:%s
+" "$$"; exec sleep 600'
+^C
+result=$?; printf '\nFG_EXIT:%s\n' "$result"
+
+[?2004hroot@trames:~# result=$?; printf '\nFG_EXIT:%s\n' "$result"
+[?2004l
+FG_EXIT:130
+if kill -0 11 2>/dev/null; then printf '\nJOB_ALIVE\n'; else printf '\nJOB_REAPED\n'; fi
+[?2004hroot@trames:~# if kill -0 11 2>/dev/null; then printf '\nJOB_ALIVE\n'; else printf '\nJOB_REAPED\n'; fi
+[?2004l
+JOB_REAPED
+cat & reader=$!; printf '\nREADER:%s\n' "$reader"
+[?2004hroot@trames:~# cat & reader=$!; printf '\nREADER:%s\n' "$reader"
+[?2004l[1] 16
+
+READER:16
+[?2004hroot@trames:~# printf '\nREAD_STOP:'; jobs -sp
+[?2004l
+READ_STOP:16
+wait "$reader"; result=$?; printf '\nREAD_SIGNAL:%s\n' "$result"
+
+[1]+  Stopped                 cat
+[?2004hroot@trames:~# wait "$reader"; result=$?; printf '\nREAD_SIGNAL:%s\n' "$result"
+[?2004l
+READ_SIGNAL:149
+fg %+
+[?2004hroot@trames:~# fg %+
+[?2004lcat
+job-control-input
+job-control-input
+result=$?; printf '\nREADER_EXIT:%s\n' "$result"
+[?2004hroot@trames:~# result=$?; printf '\nREADER_EXIT:%s\n' "$result"
+[?2004l
+READER_EXIT:0
+if kill -0 16 2>/dev/null; then printf '\nREADER_ALIVE\n'; else printf '\nREADER_REAPED\n'; fi
+[?2004hroot@trames:~# if kill -0 16 2>/dev/null; then printf '\nREADER_ALIVE\n'; else printf '\nREADER_REAPED\n'; fi
+[?2004l
+READER_REAPED
+export TRAMES_PTY_MARK=retained; printf '\nBEFORE_DETACH\n'
+[?2004hroot@trames:~# export TRAMES_PTY_MARK=retained; printf '\nBEFORE_DETACH\n'
+[?2004l
+BEFORE_DETACH
+[?2004hroot@trames:~# [Kroot@trames:~# 
+WINCH_RECEIVED
+printf '\nREATTACHED:%s\n' "$TRAMES_PTY_MARK"
+[?2004l
+REATTACHED:retained

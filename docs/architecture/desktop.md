@@ -13,7 +13,9 @@ values take precedence. This path does not require Vulkan or initialize a GPU.
 trames run --rootfs /path/to/rootfs --desktop x11 --cpus 4 -- /usr/bin/weston-terminal
 ```
 
-The rootfs needs its original ARM64 applications and libraries. The foreground
+The rootfs needs its original applications and libraries matching the selected
+guest ISA (ARM64 by default, AMD64 with `guest-amd64`). Execution requires a
+matching host ISA. The foreground
 adapter mounts private tmpfs at `/run/user/0` and `/tmp` before enabling
 the compositor. Guest socket inodes stay in the shared VFS, including when the
 rootfs is a writable host directory. The desktop session has a fresh temporary directory, including X11 lock
@@ -162,6 +164,17 @@ Independent X11 probes read actual pixels and inject host keyboard/pointer
 input. Logs record focus loss, wheel, resize/expose, close, CLI continuation and
 idle CPU. All scratch files live under the explicit output directory; no new VM
 or disk image is required. These gates qualify the software desktop only.
+
+For AMD64, `scripts/build-amd64-desktop-tests.py` cross-builds those same original
+Wayland/input/clipboard fixtures on the development machine. Supply an existing
+GNU AMD64 WSI bundle for the unchanged CLI and private Xvfb; no target compilation
+or package installation is required. `--musl-sysroot` together with
+`--musl-wayland-sysroot` selects original Alpine guest libraries at build time.
+Run its `validate-amd64-desktop.py` in a bounded cgroup on Linux/AMD64 with KVM.
+The [AMD64 desktop record](../validation/amd64-desktop-20261204.md) covers one/four
+workers, glibc/musl, actual X11 window samples, keyboard/pointer/focus/resize/close
+and bidirectional UTF-8 clipboard. It does not yet qualify guest Xwayland,
+native Wayland host presentation, input methods or a complete desktop session.
 
 ## Host clipboard and input methods
 

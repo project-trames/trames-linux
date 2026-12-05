@@ -1,0 +1,32 @@
+   Compiling trames-memory v1.3.0 (/Users/main/dev/trames/target/amd64-research/runtime/crates/trames-memory)
+    Finished `test` profile [unoptimized] target(s) in 2.59s
+     Running unittests src/lib.rs (../cli-distro-check/debug/build/trames-memory/09e03119971579ac/out/trames_memory-09e03119971579ac)
+
+running 6 tests
+test user_abi::tests::bounds_checks_do_not_reinterpret_permissions_or_modify_storage_on_failure ... ok
+test user_abi::tests::arm_factory_is_the_original_type_and_amd64_cannot_alias_tagged_or_high_mappings ... ok
+test user_abi::tests::valid_cross_page_c_string_and_copy_use_the_same_backing_and_permissions ... ok
+test user_abi::tests::amd64_mapping_capabilities_preserve_provider_custody_and_residency ... ok
+test user_abi::tests::amd64_pin_keeps_original_pages_and_rejects_tagged_or_high_ranges ... ok
+test user_abi::tests::amd64_gpu_import_preserves_checkpoint_custody_and_shared_bytes ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 341 filtered out; finished in 0.01s
+
+     Running tests/instruction_fetch.rs (../cli-distro-check/debug/build/trames-memory/e610180d077e457a/out/instruction_fetch-e610180d077e457a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/metadata_allocations.rs (../cli-distro-check/debug/build/trames-memory/1e1a10549469ecae/out/metadata_allocations-1e1a10549469ecae)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/translation.rs (../cli-distro-check/debug/build/trames-memory/591bc40407bdc7cf/out/translation-591bc40407bdc7cf)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+

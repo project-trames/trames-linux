@@ -1,0 +1,20 @@
+{
+  "runtime_commit": "c04fbd4818ac0992f8fe0d8bc92e7d92c4d9ce25",
+  "files": {
+    "Cargo.toml": "d62ee67261998971654c5792828e60c090fc238c124a33e9376414799a03d6ec",
+    "Cargo.lock": "e904520c924a9e8d71660b70a07bf04058a5664b9d8076d5de0120882e395ca3",
+    "runtime-version.json": "9f22d8b7f208f33de1e6d0e32ea8df8cfd22acf8a0a4c3c527e1f781b464db75",
+    "crates/trames-kvm/src/lib.rs": "97f01a2de7796c85fff37af9da83c97294156545d5bfd39813d725e6cde37a7a",
+    "crates/trames-kvm/src/linux.rs": "e52a6ac2b290a38e2241c07a3a6f8ab128ad1938cd9b372c409783bcc9017350",
+    "crates/trames-kvm/src/x86_64/mod.rs": "c2a0cbb9b322fa092e8e382a40c23003b665be2bb945583a183973b023dbf6f9",
+    "crates/trames-kvm/src/x86_64/features.rs": "8d88c0821124a9d19c8239f6d6a35df4d65e154c20a3ddee06c0dddca6a98f0c",
+    "crates/trames-kvm/src/x86_64/machine.rs": "63d7110c40a1e07ab4f5e9eec13a8811a3b8159519524b6bcdcc1df0f8fcf671",
+    "crates/trames-linux-app/Cargo.toml": "476136de339c556775178629cb7e6c5008fa841d57f2f5f69ffc59d7370b871e",
+    "crates/trames-linux-app/src/main.rs": "28ad78bb3d03c3038a56bbab69eca7b2867733406338e07e11b6cbc541c25308",
+    "crates/trames-linux-app/src/foreground.rs": "fe1117097c15db87e2483527391b9956c96e73d5a8f1add2e5add8649da42d86",
+    "crates/trames-linux-app/src/environments.rs": "a8f5782a9314695e10097ce541c7e8bd759a03c9a1c90a6786a6d381f9de1c41",
+    "crates/trames-linux-app/src/control.rs": "236390189bee995ed0002b0c72b8bbcfd656d2cd8064d3857ef95b8c3d7a83c3",
+    "scripts/build-amd64-cli-tests.py": "8938c6c95569a55e532f10b8a4fcb8aca4ede78859eaa448015593d4ad8d6aae",
+    "scripts/validate-amd64-cli.py": "fad5e1bfcbe482918b3bcacfe10a7335b1c5856f69c94c6aae03397e4b5762f8"
+  }
+}

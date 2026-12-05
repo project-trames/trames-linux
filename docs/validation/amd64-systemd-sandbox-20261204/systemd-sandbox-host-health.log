@@ -1,0 +1,6 @@
+running
+               total        used        free      shared  buff/cache   available
+Mem:            7774        6529         267          84        1345        1245
+Swap:           7771         722        7049
+some avg10=0.00 avg60=0.00 avg300=0.00 total=5385817
+full avg10=0.00 avg60=0.00 avg300=0.00 total=4799067

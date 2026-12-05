@@ -1,0 +1,18 @@
+{
+  "runtime_commit": "c04fbd4818ac0992f8fe0d8bc92e7d92c4d9ce25",
+  "files": {
+    "crates/trames-kvm/src/lib.rs": "7889fc61042fc46c564149c769557f6aaeea1154b54ad0d042d933d8842ac5ce",
+    "crates/trames-kvm/src/aarch64/engine.rs": "923faaa23c6e45ee57c32a81151dd8d1bc2208f0228ea3012bdeeb9e7164ea2b",
+    "crates/trames-kvm/src/aarch64/machine.rs": "49485fd3e19754c8075c765512dbd0f62b0f27a8dc3184e424062583853fbcb6",
+    "crates/trames-kvm/src/storage.rs": "edc3a6694b76df42d878b0e5e5323e00e7290b9311fb35bf0ad47b6ffb60e22d",
+    "crates/trames-kvm/src/storage/imports.rs": "a8d40460f1425687608b63c5ca5a1a7c773c667d497a24ea7a4cac75234fa8b4",
+    "crates/trames-kvm/src/x86_64/mod.rs": "e67b4afc4a9d4b91a3b3f9fc910cdbbf00662e25f8e097e510d908ca2d880778",
+    "crates/trames-kvm/src/x86_64/engine.rs": "50de421b54958741ef324908f8f43f6912153d29c32cce60148c9b3158e0470e",
+    "crates/trames-kvm/src/x86_64/machine.rs": "b343afa63e340ea316d0ddd06f8fb0b5c5000a9f1ff6e8e99bcc0b78be152a6b",
+    "crates/trames-kvm/src/x86_64/engine/probe.rs": "0f0a0f4a7e2c32b72c399976032a0deba51ef01ecfa303197a58666f9c18658c",
+    "crates/trames-kvm/src/x86_64/engine/probe.S": "ef1ced522317bc18544b48dbd15bffe41ab26c35f8cd735b9450368750465b83",
+    "crates/trames-linux-app/src/main.rs": "0bf0077593d6954ff77b89c828f7f6a95c8678c1d0849780eedcad59628f6e9d",
+    "scripts/build-amd64-cli-tests.py": "d4e679e6871e625b892dbcb84a4c9c8dab7b030191ca2cb3e4cb39e0cf82f3af",
+    "scripts/validate-amd64-probe.py": "e7da2695f8e630d52764097966a5682a78435c0e011285e249086b8752542fbe"
+  }
+}

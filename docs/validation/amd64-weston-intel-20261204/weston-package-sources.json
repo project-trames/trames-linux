@@ -1,0 +1,173 @@
+{
+  "index_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+  "packages": [
+    {
+      "Package": "libdecor-0-0",
+      "Version": "0.2.2-2",
+      "Filename": "pool/main/libd/libdecor-0/libdecor-0-0_0.2.2-2_amd64.deb",
+      "SHA256": "e4f228a9d4a38af23fab00f8e20219790b567e2e1f7804b3a215a26294350f82",
+      "Size": "15540",
+      "Depends": "libc6 (>= 2.38), libwayland-client0 (>= 1.20.0)"
+    },
+    {
+      "Package": "libdisplay-info2",
+      "Version": "0.2.0-2",
+      "Filename": "pool/main/libd/libdisplay-info/libdisplay-info2_0.2.0-2_amd64.deb",
+      "SHA256": "961924d484d4c14b6decb76cf0e860a1e7b6c89bfc85e527d873a89faf24b846",
+      "Size": "73868",
+      "Depends": "libc6 (>= 2.27)"
+    },
+    {
+      "Package": "libevdev2",
+      "Version": "1.13.4+dfsg-1",
+      "Filename": "pool/main/libe/libevdev/libevdev2_1.13.4+dfsg-1_amd64.deb",
+      "SHA256": "02e85fb9461b85b23f775d5fcf5a31c55d37bec40b63fd98ca5d3a2763714ae7",
+      "Size": "32372",
+      "Depends": "libc6 (>= 2.33)"
+    },
+    {
+      "Package": "libgles2",
+      "Version": "1.7.0-1+b2",
+      "Filename": "pool/main/libg/libglvnd/libgles2_1.7.0-1+b2_amd64.deb",
+      "SHA256": "e12c18aa77939d122ee1dea520ba0440b97dc19200b7396e03dff03a3ece74c1",
+      "Size": "17256",
+      "Depends": "libc6 (>= 2.34), libglvnd0 (= 1.7.0-1+b2)"
+    },
+    {
+      "Package": "libgudev-1.0-0",
+      "Version": "238-6",
+      "Filename": "pool/main/libg/libgudev/libgudev-1.0-0_238-6_amd64.deb",
+      "SHA256": "890a55ea26f52062f377389e6326abeadb72a14741c95ab6a1c5a19c77c3c3d0",
+      "Size": "14504",
+      "Depends": "libc6 (>= 2.33), libglib2.0-0t64 (>= 2.80.0), libudev1 (>= 251)"
+    },
+    {
+      "Package": "libinput-bin",
+      "Version": "1.28.1-1+deb13u1",
+      "Filename": "pool/main/libi/libinput/libinput-bin_1.28.1-1+deb13u1_amd64.deb",
+      "SHA256": "0ef9fc75d9fb4d8aa478baa3e2165c8f3b5e7310c13d9dddbb18029e6cad9143",
+      "Size": "26764",
+      "Depends": "libc6 (>= 2.38), libevdev2 (>= 1.10.0), libudev1 (>= 183), libwacom9 (>= 2.0.0)"
+    },
+    {
+      "Package": "libinput10",
+      "Version": "1.28.1-1+deb13u1",
+      "Filename": "pool/main/libi/libinput/libinput10_1.28.1-1+deb13u1_amd64.deb",
+      "SHA256": "fa967b1a25d8e5c0314459f6abd9e0e7518de7d8e02a8d4e69f51642a88569d4",
+      "Size": "143596",
+      "Depends": "libc6 (>= 2.38), libevdev2 (>= 1.10.0), libmtdev1t64 (>= 1.1.0), libudev1 (>= 183), libwacom9 (>= 2.13.0), libinput-bin (>= 1.28.1-1+deb13u1)"
+    },
+    {
+      "Package": "libwacom9",
+      "Version": "2.14.0-1",
+      "Filename": "pool/main/libw/libwacom/libwacom9_2.14.0-1_amd64.deb",
+      "SHA256": "884cb03fe12ffb871f9a199c13d1a455c5abb30b4619c58babb3940755b7b3c8",
+      "Size": "25324",
+      "Depends": "libc6 (>= 2.38), libevdev2 (>= 1.6.901), libglib2.0-0t64 (>= 2.68.0), libgudev-1.0-0 (>= 146), libwacom-common"
+    },
+    {
+      "Package": "libsharpyuv0",
+      "Version": "1.5.0-0.1",
+      "Filename": "pool/main/libw/libwebp/libsharpyuv0_1.5.0-0.1_amd64.deb",
+      "SHA256": "51934833d909588f7761fd84362114e90d8d2d38af57edf5df5c4a705e037547",
+      "Size": "115612",
+      "Depends": "libc6 (>= 2.29)"
+    },
+    {
+      "Package": "libwebp7",
+      "Version": "1.5.0-0.1",
+      "Filename": "pool/main/libw/libwebp/libwebp7_1.5.0-0.1_amd64.deb",
+      "SHA256": "c749744b04abdd1426b0c7718e516362c03a557c5151662092d6d4f2cef6e7c1",
+      "Size": "317856",
+      "Depends": "libc6 (>= 2.34), libsharpyuv0 (>= 1.5.0)"
+    },
+    {
+      "Package": "libxcb-composite0",
+      "Version": "1.17.0-2+b1",
+      "Filename": "pool/main/libx/libxcb/libxcb-composite0_1.17.0-2+b1_amd64.deb",
+      "SHA256": "5e9eb63ce6ae1fb282059510078f2df88c3780bfea37ac2dac5c374250cb4789",
+      "Size": "104820",
+      "Depends": "libc6 (>= 2.4), libxcb1"
+    },
+    {
+      "Package": "libxcursor1",
+      "Version": "1:1.2.3-1",
+      "Filename": "pool/main/libx/libxcursor/libxcursor1_1.2.3-1_amd64.deb",
+      "SHA256": "bb0dbf58b804faaa74ed9efdae61c4b14bb0b4855680798f63e5ca6a4954976b",
+      "Size": "39732",
+      "Depends": "libc6 (>= 2.38), libx11-6 (>= 2:1.4.99.1), libxfixes3, libxrender1"
+    },
+    {
+      "Package": "libxcvt0",
+      "Version": "0.1.3-1",
+      "Filename": "pool/main/libx/libxcvt/libxcvt0_0.1.3-1_amd64.deb",
+      "SHA256": "0faccb95f5d306fc30c8b128572b92ff97bf59c547f1f8a46b57e0b4c6dd045b",
+      "Size": "5432",
+      "Depends": "libc6 (>= 2.2.5)"
+    },
+    {
+      "Package": "libxfixes3",
+      "Version": "1:6.0.0-2+b4",
+      "Filename": "pool/main/libx/libxfixes/libxfixes3_6.0.0-2+b4_amd64.deb",
+      "SHA256": "3fdd95d86d8e9d63e11f52070935c8f9f912c36aa3b17338d969f7685f3ed4fb",
+      "Size": "20228",
+      "Depends": "libc6 (>= 2.14), libx11-6 (>= 2:1.6.0)"
+    },
+    {
+      "Package": "libmtdev1t64",
+      "Version": "1.1.7-1",
+      "Filename": "pool/main/m/mtdev/libmtdev1t64_1.1.7-1_amd64.deb",
+      "SHA256": "736089af4684b6fe2fc824cb118c82a9722d6a31ad45f845998debe37714cbe5",
+      "Size": "22556",
+      "Depends": "libc6 (>= 2.4)"
+    },
+    {
+      "Package": "libseat1",
+      "Version": "0.9.1-1",
+      "Filename": "pool/main/s/seatd/libseat1_0.9.1-1_amd64.deb",
+      "SHA256": "20c08d9460b87f98f36ffe200ef9ac074c3ca23961cb5fd47399f20946f5b185",
+      "Size": "28036",
+      "Depends": "seatd | logind, libc6 (>= 2.33), libsystemd0 (>= 238)"
+    },
+    {
+      "Package": "libwayland-cursor0",
+      "Version": "1.23.1-3",
+      "Filename": "pool/main/w/wayland/libwayland-cursor0_1.23.1-3_amd64.deb",
+      "SHA256": "26fccae2b1228744de0cad6c688550b8d13cd4e8d4ccf0cfdae015634ece673f",
+      "Size": "11880",
+      "Depends": "libc6 (>= 2.28), libwayland-client0 (>= 1.20.0)"
+    },
+    {
+      "Package": "libwayland-egl1",
+      "Version": "1.23.1-3",
+      "Filename": "pool/main/w/wayland/libwayland-egl1_1.23.1-3_amd64.deb",
+      "SHA256": "7c5c3429028b39b9432792db08cb218c43891df439ebc648b83ebee676a80ec5",
+      "Size": "5860",
+      "Depends": "libc6 (>= 2.2.5)"
+    },
+    {
+      "Package": "libweston-14-0",
+      "Version": "14.0.2-1",
+      "Filename": "pool/main/w/weston/libweston-14-0_14.0.2-1_amd64.deb",
+      "SHA256": "882469912622c4ef2b0cf85d9cba56906250a6da7e935580feca868bb7dfe942",
+      "Size": "416384",
+      "Depends": "libaml0t64 (>= 0.3.0), libc6 (>= 2.38), libcairo2 (>= 1.10.0), libdisplay-info2 (>= 0.2.0), libdrm2 (>= 2.4.108), libegl1, libfontconfig1 (>= 2.12.6), libfreerdp-server3-3 (>= 3.0.0), libfreerdp3-3 (>= 3.0.0), libgbm1 (>= 21.3.0~rc1), libgles2, libglib2.0-0t64 (>= 2.12.0), libgstreamer-plugins-base1.0-0 (>= 1.2.0), libgstreamer1.0-0 (>= 1.4.0), libinput10 (>= 1.2.0), libjpeg62-turbo (>= 1:2.0.2), liblcms2-2 (>= 2.16), libneatvnc0 (>= 0.9.1+dfsg), libpam0g (>= 0.99.7.1), libpango-1.0-0 (>= 1.22.0), libpangocairo-1.0-0 (>= 1.22.0), libpipewire-0.3-0t64 (>= 0.3.1), libpixman-1-0 (>= 0.30.0), libpng16-16t64 (>= 1.6.46), libseat1 (>= 0.5.0), libudev1 (>= 183), libva-drm2 (>= 1.1.0), libva2 (>= 1.7.3), libwayland-client0 (>= 1.22.0), libwayland-cursor0 (>= 1.22.0), libwayland-egl1 (>= 1.22.0), libwayland-server0 (>= 1.22.0), libwebp7 (>= 1.5.0), libwinpr3-3 (>= 3.0.0), libx11-6, libx11-xcb1, libxcb-composite0, libxcb-render0, libxcb-shm0, libxcb-xfixes0, libxcb-xkb1, libxcb1 (>= 1.8), libxcursor1 (>> 1.1.2), libxkbcommon0 (>= 0.5.0)"
+    },
+    {
+      "Package": "weston",
+      "Version": "14.0.2-1",
+      "Filename": "pool/main/w/weston/weston_14.0.2-1_amd64.deb",
+      "SHA256": "cb2cddfc082a6f14d15e4682cdbb9778439f9b89123ed41356f108ccb3ebb48e",
+      "Size": "934724",
+      "Depends": "libc6 (>= 2.38), libcairo2 (>= 1.10.0), libdrm2 (>= 2.4.108), libegl1, libevdev2 (>= 0.9.1), libfontconfig1 (>= 2.12.6), libgbm1 (>= 21.3.0~rc1), libgles2, libglib2.0-0t64 (>= 2.12.0), libinput10 (>= 1.4.0), libjpeg62-turbo (>= 1:2.0.2), libpango-1.0-0 (>= 1.22.0), libpangocairo-1.0-0 (>= 1.22.0), libpixman-1-0 (>= 0.30.0), libpng16-16t64 (>= 1.6.46), libsystemd0, libudev1 (>= 183), libwayland-client0 (>= 1.22.0), libwayland-cursor0 (>= 1.22.0), libwayland-egl1 (>= 1.22.0), libwayland-server0 (>= 1.22.0), libwebp7 (>= 1.5.0), libweston-14-0 (>= 14.0.0), libxkbcommon0 (>= 0.5.0)"
+    },
+    {
+      "Package": "xwayland",
+      "Version": "2:24.1.6-1",
+      "Filename": "pool/main/x/xwayland/xwayland_24.1.6-1_amd64.deb",
+      "SHA256": "7e51a144e858d5be7e91d6644c2758a618e425c7222234d2e8f059e5aba6c1f5",
+      "Size": "904212",
+      "Depends": "xserver-common, libc6 (>= 2.38), libdecor-0-0 (>= 0.1.0), libdrm2 (>= 2.4.116), libepoxy0 (>= 1.5.2), libgbm1 (>= 21.3.0~rc1), libgcrypt20 (>= 1.11.0), libgl1, libpixman-1-0 (>= 0.30.0), libtirpc3t64 (>= 1.0.2), libwayland-client0 (>= 1.20.0), libxau6 (>= 1:1.0.11), libxcvt0 (>= 0.1.0), libxdmcp6, libxfont2 (>= 1:2.0.1), libxshmfence1"
+    }
+  ]
+}

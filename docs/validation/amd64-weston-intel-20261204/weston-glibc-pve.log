@@ -1,0 +1,23 @@
+Running as unit: trames-amd64-weston-glibc-20261204.service; invocation ID: 438b55331dee476b82450ad1b3e8dbbd
+{"case": "intel-compositor-started", "passed": true, "guest_libc": "glibc", "driver": "intel", "display": "weston-gl-xwayland"}
+{"case": "native", "passed": true, "guest_libc": "glibc", "driver": "intel", "display": "weston-gl-xwayland", "frames": 16, "physical_gpu_qualified": true, "pixels_sha256": "e8f77b57402e001c6229330e4e52adb48b0661081838ee00ad5d13b1522c0662", "host_close": false}
+Traceback (most recent call last):
+  File "/var/tmp/trames-amd64-wsi-glibc-20261204/validate-amd64-weston.py", line 168, in <module>
+    render(name, [base/'trames','run','--cpus',cpus,'--rootfs',scratch,
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        '--vulkan-icd',base/'libtrames_vulkan_icd.so','--display','x11','--display-size','320x240',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        '--timeout-ms','40000','--setenv','VK_DRIVER_FILES=/usr/share/vulkan/icd.d/trames.json',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        '--','/test/wsi'], 'Trames Linux', close)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trames-amd64-wsi-glibc-20261204/validate-amd64-weston.py", line 138, in render
+    data = ready(process)
+  File "/var/tmp/trames-amd64-wsi-glibc-20261204/validate-amd64-weston.py", line 68, in ready
+    raise RuntimeError(('renderer exited', process.poll(), data))
+RuntimeError: ('renderer exited', 1, b'')
+Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+Service runtime: 2.384s
+CPU time consumed: 2.074s
+Memory peak: 192.1M (swap: 0B)
