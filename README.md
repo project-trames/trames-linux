@@ -35,7 +35,7 @@
 
 ## Features
 
-Trames Linux pairs Linux's native Kernel-based Virtual Machine (KVM) with the userspace runtime engine shared across Mac and iPad:
+Trames Linux pairs Linux's native Kernel-based Virtual Machine (KVM) with the userspace runtime engine shared across Mac, Windows, iPad, Android, and `trames-run`:
 
 * **Near-Native KVM Acceleration**: ARM64 and AMD64 user instructions execute directly on matching hardware vCPUs. A lightweight trap handler routes syscalls and page faults to the userspace runtime with minimal overhead.
 * **Zero Guest Kernel Bloat**: Boots instantly without a guest vmlinux image. Syscalls, signal dispatches, futexes, and process lifecycles are serviced directly by `trames-runtime`.
@@ -306,7 +306,7 @@ in both directions. Guest Xwayland, native Wayland host presentation and input
 methods remain unqualified on AMD64. Native compute/allocator and video
 accelerators are still disabled. These results do not establish full desktop
 acceptance. Execution is same-ISA only, with KVM on Linux/amd64; there is no amd64
-interpreter. Windows/WHP is a future host port.
+interpreter. Windows/WHPX host execution lives in [trames-windows](https://github.com/project-trames/trames-windows), and OCI container execution is tracked in [trames-run](https://github.com/project-trames/trames-run).
 
 The native amd64 `probe` now accepts `auto` or `out`, validates canonical memory,
 single-page permission recovery, NX and monitor isolation, and interrupts an
