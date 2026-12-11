@@ -1071,6 +1071,7 @@ dependencies = [
  "kvm-bindings",
  "kvm-ioctls",
  "libc",
+ "parking_lot",
  "serde",
  "trames-accel",
  "trames-engine",
