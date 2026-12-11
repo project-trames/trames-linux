@@ -32,6 +32,7 @@ that every entry is linked into each product. Project-owned packages are exclude
 | cc | 1.8.0 | MIT OR Apache-2.0 | MIT | Main |
 | cfg-if | 1.0.5 | MIT OR Apache-2.0 | MIT | Main |
 | cfg_aliases | 0.2.2 | MIT | MIT | Main |
+| concurrent-queue | 2.5.0 | Apache-2.0 OR MIT | MIT | Main |
 | const-random | 0.1.18 | MIT OR Apache-2.0 | MIT | Main |
 | const-random-macro | 0.1.16 | MIT OR Apache-2.0 | MIT | Main |
 | constant_time_eq | 0.6.1 | CC0-1.0 OR MIT-0 OR Apache-2.0 | MIT | Main |
@@ -40,6 +41,7 @@ that every entry is linked into each product. Project-owned packages are exclude
 | crc | 3.4.0 | MIT OR Apache-2.0 | MIT | Main |
 | crc-catalog | 2.5.0 | MIT OR Apache-2.0 | MIT | Main |
 | crc32fast | 1.5.2 | MIT OR Apache-2.0 | MIT | Main |
+| crossbeam-utils | 0.8.23 | MIT OR Apache-2.0 | MIT | Main |
 | crunchy | 0.2.4 | MIT | MIT | Main |
 | crypto-common | 0.1.7 | MIT OR Apache-2.0 | MIT | Main |
 | defmt | 0.3.101 | MIT OR Apache-2.0 | MIT | Main |
@@ -65,6 +67,7 @@ that every entry is linked into each product. Project-owned packages are exclude
 | hashbrown | 0.16.1 | MIT OR Apache-2.0 | MIT | Main |
 | hashbrown | 0.17.1 | MIT OR Apache-2.0 | MIT | Main |
 | heapless | 0.8.0 | MIT OR Apache-2.0 | MIT | Main |
+| hermit-abi | 0.5.3 | MIT OR Apache-2.0 | MIT | Main |
 | indexmap | 2.14.2 | Apache-2.0 OR MIT | MIT | Main |
 | itoa | 1.0.19 | MIT OR Apache-2.0 | MIT | Main |
 | jobserver | 0.1.35 | MIT OR Apache-2.0 | MIT | Main |
@@ -88,7 +91,9 @@ that every entry is linked into each product. Project-owned packages are exclude
 | openssl-sys | 0.9.118 | MIT | MIT | Main |
 | parking_lot | 0.12.5 | MIT OR Apache-2.0 | MIT | Main |
 | parking_lot_core | 0.9.12 | MIT OR Apache-2.0 | MIT | Main |
+| pin-project-lite | 0.2.19 | Apache-2.0 OR MIT | MIT | Main |
 | pkg-config | 0.3.34 | MIT OR Apache-2.0 | MIT | Main |
+| polling | 3.11.0 | Apache-2.0 OR MIT | MIT | Main |
 | proc-macro2 | 1.0.107 | MIT OR Apache-2.0 | MIT | Main |
 | quick-xml | 0.41.0 | MIT | MIT | Main |
 | quote | 1.0.47 | MIT OR Apache-2.0 | MIT | Main |

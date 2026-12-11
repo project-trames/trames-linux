@@ -20,7 +20,7 @@ trames-host.workspace = true
 serde.workspace = true
 libc.workspace = true
 trames-cli-common.workspace = true
-trames-kvm = { path = "../trames-kvm" }
+trames-kvm.workspace = true
 serde_json.workspace = true
 trames-session.workspace = true
 trames-distro.workspace = true

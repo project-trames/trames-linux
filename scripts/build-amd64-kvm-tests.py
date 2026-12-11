@@ -35,8 +35,8 @@ if args.llvm_ar:
     env['AR_x86_64_unknown_linux_musl'] = str(args.llvm_ar.resolve())
 elif sys.platform == 'darwin' and 'AR_x86_64_unknown_linux_musl' not in env:
     parser.error('macOS cross builds require --llvm-ar (BSD ar cannot index ELF)')
-result = subprocess.run(['cargo', 'test', '-p', 'trames-kvm', '--lib', '--no-run', '--locked',
-                         '--features', 'guest-amd64',
+result = subprocess.run(['cargo', 'test', '--manifest-path', str(root / 'runtime/Cargo.toml'), '-p', 'trames-kvm', '--lib', '--no-run', '--locked',
+                         '--features', 'guest-amd64,trames-session/guest-amd64,trames-distro/guest-amd64',
                          '--offline', '--target', 'x86_64-unknown-linux-musl',
                          '--message-format=json-render-diagnostics'], cwd=root, env=env,
                         check=True, stdout=subprocess.PIPE, text=True)
@@ -64,8 +64,8 @@ sha256sum -c SHA256SUMS
             cwd=root, text=True).strip(), 'sha256': checksums}, indent=2) + '\n')
     print(f'Built {bundle}; media transport only, not audio/GPU acceptance.')
     sys.exit(0)
-result = subprocess.run(['cargo', 'build', '-p', 'trames-kvm', '--example', 'amd64-runtime',
-                         '--features', 'guest-amd64',
+result = subprocess.run(['cargo', 'build', '--manifest-path', str(root / 'runtime/Cargo.toml'), '-p', 'trames-kvm', '--example', 'amd64-runtime',
+                         '--features', 'guest-amd64,trames-session/guest-amd64,trames-distro/guest-amd64',
                          '--locked', '--offline', '--target', 'x86_64-unknown-linux-musl',
                          '--message-format=json-render-diagnostics'], cwd=root, env=env,
                         check=True, stdout=subprocess.PIPE, text=True)

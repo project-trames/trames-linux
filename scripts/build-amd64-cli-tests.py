@@ -68,12 +68,18 @@ if args.probe_only:
     shutil.copy2(bundle / 'build.json', out / 'build.json')
     print(f'Built {bundle}; validate inside a bounded Linux/amd64 KVM service.')
     sys.exit(0)
-tests = subprocess.run(['cargo', 'test', '-p', 'trames-kvm', '-p', 'trames-linux-app',
-    '--no-run', '--features', 'guest-amd64', '--locked', '--offline',
-    '--target', 'x86_64-unknown-linux-musl', '--message-format=json-render-diagnostics'],
-    cwd=root, env=env, check=True, stdout=subprocess.PIPE, text=True)
+test_output = []
+for manifest, package, features in [
+    (root / 'runtime/Cargo.toml', 'trames-kvm', 'guest-amd64,trames-session/guest-amd64,trames-distro/guest-amd64'),
+    (root / 'Cargo.toml', 'trames-linux-app', 'guest-amd64'),
+]:
+    tests = subprocess.run(['cargo', 'test', '--manifest-path', str(manifest), '-p', package,
+        '--no-run', '--features', features, '--locked', '--offline',
+        '--target', 'x86_64-unknown-linux-musl', '--message-format=json-render-diagnostics'],
+        cwd=root, env=env, check=True, stdout=subprocess.PIPE, text=True)
+    test_output.extend(tests.stdout.splitlines())
 for name, destination in [('trames_kvm', 'kvm-tests'), ('trames', 'app-tests')]:
-    artifacts = [Path(item['executable']) for line in tests.stdout.splitlines()
+    artifacts = [Path(item['executable']) for line in test_output
                  if (item := json.loads(line)).get('reason') == 'compiler-artifact'
                  and item.get('executable') and item['target']['name'] == name
                  and item['profile']['test']]

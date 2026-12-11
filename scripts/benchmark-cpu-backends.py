@@ -91,7 +91,7 @@ def main():
         summary.append(item)
     (args.output/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     inputs = {}
-    for directory in [args.source/'crates/trames-kvm', args.source/'tools/cpu-backends', args.source/'runtime/crates']:
+    for directory in [args.source/'tools/cpu-backends', args.source/'runtime/crates']:
         for p in directory.rglob('*'):
             if p.is_file() and p.suffix in ('.rs', '.S', '.c', '.h', '.toml', '.lock'):
                 inputs[str(p.relative_to(args.source))] = sha(p)

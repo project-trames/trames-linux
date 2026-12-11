@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/trames-kvm", "crates/trames-linux-app"]
+members = ["crates/trames-linux-app"]
 exclude = ["runtime", "cli"]
 
 [workspace.package]
@@ -11,6 +11,7 @@ license = "GPL-3.0-or-later"
 repository = "https://github.com/project-trames/trames-linux"
 
 [workspace.dependencies]
+trames-kvm = { path = "runtime/crates/trames-kvm" }
 trames-net = { path = "runtime/crates/trames-net" }
 trames-bridge = { path = "runtime/crates/trames-bridge" }
 trames-host = { path = "runtime/crates/trames-host" }
@@ -19,15 +20,9 @@ trames-shared = { path = "runtime/crates/trames-shared" }
 trames-wayland = { path = "runtime/crates/trames-wayland" }
 trames-graphics = { path = "runtime/crates/trames-graphics" }
 trames-vulkan = { path = "runtime/crates/trames-vulkan" }
-trames-execution = { path = "runtime/crates/trames-execution" }
-trames-x86_64 = { path = "runtime/crates/trames-x86_64" }
-trames-kernel = { path = "runtime/crates/trames-kernel" }
-trames-elf = { path = "runtime/crates/trames-elf" }
-trames-engine = { path = "runtime/crates/trames-engine" }
 trames-memory = { path = "runtime/crates/trames-memory" }
 trames-session = { path = "runtime/crates/trames-session" }
 trames-distro = { path = "runtime/crates/trames-distro" }
-trames-accel = { path = "runtime/crates/trames-accel" }
 trames-linux-abi = { package = "trames-linux", path = "runtime/crates/trames-linux" }
 trames-vfs = { path = "runtime/crates/trames-vfs", features = ["hostfs"] }
 serde = { version = "=1.0.229", features = ["derive"] }
