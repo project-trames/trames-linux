@@ -1069,6 +1069,7 @@ version = "1.3.0"
 dependencies = [
  "trames-execution",
  "trames-kernel-files",
+ "trames-kernel-net",
  "trames-memory",
  "trames-shared",
  "trames-vfs",
@@ -1076,6 +1077,10 @@ dependencies = [
 
 [[package]]
 name = "trames-kernel-files"
+version = "1.3.0"
+
+[[package]]
+name = "trames-kernel-net"
 version = "1.3.0"
 
 [[package]]
@@ -1168,6 +1173,7 @@ dependencies = [
  "parking_lot",
  "smoltcp",
  "socket2",
+ "trames-kernel-net",
  "trames-memory",
  "trames-platform",
  "trames-shared",
