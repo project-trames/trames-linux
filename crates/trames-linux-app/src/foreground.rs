@@ -592,7 +592,7 @@ fn run_inner(
     } else {
         None
     };
-    let (bytes, guest_name, resolved_login) =
+    let (executable, guest_name, resolved_login) =
         if store.is_some() || command.rootfs.is_some() || named.is_some() {
             if store.is_none() && named.is_none() {
                 // Retain the runtime pseudo mounts before entering the host grant.
@@ -665,12 +665,11 @@ fn run_inner(
                 }
             }
             let resolved_login = Some(info);
-            let file = vfs.executable_file_at(trames_vfs::AT_FDCWD, program.as_bytes(), 0)?;
-            (file.bytes()?, program, resolved_login)
+            let file = vfs.open_executable(program.as_bytes())?;
+            (file, program, resolved_login)
         } else {
-            let bytes = std::fs::read(&program)?;
-            vfs.import_executable(b"/program", bytes.clone())?;
-            (bytes, "/program".into(), None)
+            vfs.import_reader(b"/program", &mut std::fs::File::open(&program)?, true)?;
+            (vfs.open_executable(b"/program")?, "/program".into(), None)
         };
     if let Some(cwd) = command.request.cwd.as_deref().filter(|s| !s.is_empty()) {
         vfs.chdir(cwd.as_bytes())?;
@@ -822,8 +821,8 @@ fn run_inner(
         .as_ref()
         .map(|p| trames_host::exec::Server::bind(p, envp.clone()))
         .transpose()?;
-    let mut runtime = trames_session::Runtime::<trames_kvm::Cpu>::load_with_options(
-        &bytes,
+    let mut runtime = trames_session::Runtime::<trames_kvm::Cpu>::load_file_with_options(
+        executable,
         &argv,
         &envp,
         vfs,
