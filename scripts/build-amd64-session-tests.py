@@ -22,6 +22,7 @@ mode.add_argument('--mmsg-only', action='store_true', help='build only the nativ
 mode.add_argument('--udp-errors-only', action='store_true', help='build native/Session UDP error queue comparison')
 mode.add_argument('--memory-queries-only', action='store_true', help='build native/Session memory advice, residency and writeback comparison')
 mode.add_argument('--vulkan-only', action='store_true', help='build guest-only Vulkan bridge, memory and authority checks')
+mode.add_argument('--video-only', action='store_true', help='build guest-only video entry, resource lifetime and unavailable-backend checks')
 mode.add_argument('--audio-only', action='store_true', help='build guest-only audio bridge, authorization and capability checks')
 mode.add_argument('--splice-only', action='store_true', help='build native/Session pipe transfer, wakeup and signal comparison')
 mode.add_argument('--xattr-only', action='store_true', help='build native/Session extended attribute comparison')
@@ -97,6 +98,14 @@ elif args.audio_only:
     # Private UD2/TR media entries must never run as native host applications.
     commands = 'for cpus in 1 2 4; do\n    TRAMES_TEST_CPUS="$cpus" ./amd64-session --audio-only session-audio.elf\ndone\n./amd64-session --audio-disabled-only session-audio.elf\n'
     names = ['amd64-session', 'session-audio.elf', 'run-tests.sh']
+elif args.video_only:
+    calls = out / 'video-calls.o'
+    subprocess.run(['clang', '--target=x86_64-linux-gnu', '-c',
+                    root / 'runtime/crates/trames-video/guest/calls-amd64.S', '-o', calls], check=True)
+    build_c('amd64-session-video.c', 'session-video', objects=[calls])
+    # Private UD2/TR media entries must never run as native host applications.
+    commands = 'for cpus in 1 2 4; do\n    TRAMES_TEST_CPUS="$cpus" ./amd64-session --video-only session-video.elf\ndone\n./amd64-session --video-disabled-only session-video.elf\n'
+    names = ['amd64-session', 'session-video.elf', 'run-tests.sh']
 elif args.splice_only:
     build_c('amd64-session-splice.c', 'session-splice')
     commands = 'mkdir -p native-work\n(cd native-work && ../session-splice.elf)\nfor cpus in 1 2 4; do\n    TRAMES_TEST_CPUS="$cpus" ./amd64-session --splice-only session-splice.elf\ndone\n'
@@ -195,6 +204,7 @@ checksums = {name: hashlib.sha256((bundle / name).read_bytes()).hexdigest() for 
     'built_on': host, 'guest_task_profile': 'amd64', 'production_session': True,
     'musl_archive_sha256': hashlib.sha256((musl / 'libc.a').read_bytes()).hexdigest(),
     'audio_only': args.audio_only,
+    'video_only': args.video_only,
     'vulkan_only': args.vulkan_only,
     'splice_only': args.splice_only,
     'xattr_only': args.xattr_only,
