@@ -29,7 +29,7 @@ jobs:
     env:
       TRAMES_GUEST_ARCH: ${{ matrix.os == 'ubuntu-24.04' && 'amd64' || 'aarch64' }}
       TRAMES_GUEST_FEATURES: ${{ matrix.os == 'ubuntu-24.04' && '--features guest-amd64' || '' }}
-    timeout-minutes: ${{ matrix.os == 'macos-15' && 30 || 15 }}
+    timeout-minutes: ${{ matrix.os == 'macos-15' && 30 || 25 }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,7 +48,13 @@ jobs:
         if: runner.os == 'Linux'
         run: cargo test --manifest-path runtime/Cargo.toml -p trames-audio --lib --locked
       - name: Build source-checked guest CLI
-        run: python3 runtime/scripts/build-guest-cli.py --arch "$TRAMES_GUEST_ARCH"
+        shell: bash
+        run: |
+          python3 runtime/scripts/build-guest-cli.py --arch "$TRAMES_GUEST_ARCH"
+          cli=runtime/target/guest-cli/trames
+          if [[ "$TRAMES_GUEST_ARCH" == amd64 ]]; then cli=runtime/target/guest-cli/amd64/trames; fi
+          test -x "$cli"
+          echo "TRAMES_GUEST_CLI=$cli" >> "$GITHUB_ENV"
       - run: python3 -m py_compile scripts/validate-applications.py scripts/validate-desktop-interop.py scripts/validate-xwayland-ime.py scripts/validate-keyboard.py scripts/validate-windows.py scripts/validate-window-parent.py scripts/validate-hidpi.py scripts/validate-environments.py scripts/validate-networks.py scripts/validate-network-services.py scripts/validate-memfd-exec.py scripts/validate-discovery-services.py
       - name: Native reference for sealed executable self-reexec
         if: runner.os == 'Linux'
@@ -64,7 +70,7 @@ jobs:
         run: cargo test --workspace $TRAMES_GUEST_FEATURES --locked
       - run: cargo build --workspace --release $TRAMES_GUEST_FEATURES --locked
       - name: Cold environment registry acceptance (no KVM claim)
-        run: python3 scripts/validate-environments.py --native-only --runner target/release/trames --output target/validation/environments-cold
+        run: python3 scripts/validate-environments.py --native-only --guest-cli "$TRAMES_GUEST_CLI" --runner target/release/trames --output target/validation/environments-cold
       - name: Cold named network and port configuration (no KVM claim)
-        run: python3 scripts/validate-networks.py --native-only --runner target/release/trames --output target/validation/networks-cold
+        run: python3 scripts/validate-networks.py --native-only --guest-cli "$TRAMES_GUEST_CLI" --runner target/release/trames --output target/validation/networks-cold
       - run: target/release/trames doctor --json
