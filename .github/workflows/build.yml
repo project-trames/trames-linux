@@ -38,6 +38,7 @@ jobs:
         with:
           toolchain: nightly-2026-10-16
           components: rustfmt,clippy
+      - uses: ./runtime/.github/actions/cargo-cache
       - name: Install PCM test headers
         if: runner.os == 'Linux'
         run: sudo apt-get update -qq && sudo apt-get install -y libasound2-dev

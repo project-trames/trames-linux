@@ -28,6 +28,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@master
         with:
           toolchain: nightly-2026-10-16
+      - uses: ./runtime/.github/actions/cargo-cache
       - name: Install software display prerequisites
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends openbox libxkbcommon-x11-0 libx11-dev x11-xkb-utils x11-xserver-utils libvulkan-dev mesa-vulkan-drivers libxcb1-dev libxcb-xtest0-dev libwayland-dev libwayland-bin wayland-protocols xvfb weston sway grim
       - name: Compile original XTEST sequence peer
