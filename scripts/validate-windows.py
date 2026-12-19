@@ -152,9 +152,16 @@ def main(a):
      parent_id=int(probe('id'));eventually(lambda:int(d.probe(tools/'probe',env,'Trames window child','parent'))==parent_id,'transient parent missing')
     at=send('d')
     if not wayland:eventually(lambda:int(d.probe(tools/'probe',env,'Trames window child','parent'))==0,'transient parent did not detach')
-    send('x')
+    at=send('x')
     if wayland:eventually(lambda:subprocess.run([tools/'probe',title,'rect-red'],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode!=0,'child pixels did not disappear')
-    probe('focus');x,y,w,h=eventually(geometry,'parent pixels after child close');probe('point',x+w//2,y+h//2);probe('button',1,1);probe('button',1,0);process.expect(b'focus parent',after=at)
+    probe('focus')
+    def restore_parent():
+     events=process.data[at:]
+     focused=events.rfind(b'focus parent')>events.rfind(b'blur parent')
+     if focused and (not wayland or guest=='xwayland' or b'pointer-button 0' in events):return True
+     x,y,w,h=geometry()
+     probe('point',x+w//2,y+h//2);probe('button',1,1);probe('button',1,0)
+    eventually(restore_parent,'parent did not regain focus after child close')
     send('s');eventually(lambda:geometry()[2:]==(pixel_size[0]+60,pixel_size[1]+40),'guest initiated resize did not reach native window')
     send('q');process.expect(b'window-done');process.finish()
     rows.append(dict(id=name,status='passed',maximized_and_fullscreen_distinct=True,restore_size=True,full_over_maximized=True,minimize_restore=True,parent_and_detach=True,focus=True,guest_resize=True,move=move,resize=resize,state_sizes=states,physical_gpu_qualified=False))
