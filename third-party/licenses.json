@@ -23,6 +23,8 @@
     "trames-jit",
     "trames-jit-v2",
     "trames-kernel",
+    "trames-kernel-files",
+    "trames-kernel-net",
     "trames-kvm",
     "trames-linux",
     "trames-linux-app",
