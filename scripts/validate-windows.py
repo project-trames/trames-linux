@@ -110,8 +110,24 @@ def main(a):
     pixel_size=(240,160) if guest=='xwayland' or (guest=='reference' and not wayland) else (272,192)
     eventually(lambda: geometry()[2:]==pixel_size,'floating pixels have not reached the confirmed geometry')
     def drag(command,resize):
-     before=eventually(geometry,'visible pre-gesture geometry');x,y,w,h=before;at=send(command);probe('point',x+w//2,y+h//2);probe('button',1,1);process.expect(('gesture '+command).encode(),after=at)
+     before=eventually(geometry,'visible pre-gesture geometry');x,y,w,h=before;at=send(command)
+     if wayland and guest!='xwayland':
+      # A previous frame can have the same floating size at a different location.
+      motion_start=at
+      # Require fresh input at the client, including when already over the parent.
+      def pointer_ready():
+       nonlocal before,x,y,w,h,motion_start
+       rect=geometry()
+       if rect!=before:
+        motion_start=len(process.data);before=rect;x,y,w,h=rect
+       if rect[2:]!=pixel_size:return False
+       if b'pointer-motion parent' in process.data[motion_start:]:return True
+       probe('point',x+w//2-1,y+h//2);probe('point',x+w//2,y+h//2)
+      eventually(pointer_ready,'missing parent pointer motion before '+command)
+     else:probe('point',x+w//2,y+h//2)
+     probe('button',1,1)
      try:
+      process.expect(('gesture '+command).encode(),after=at)
       deadline=time.monotonic()+4;delta=10
       while True:
        probe('point',x+w//2+delta,y+h//2+delta);process.drain(.04);after=geometry()
