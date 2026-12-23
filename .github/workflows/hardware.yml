@@ -35,12 +35,12 @@ jobs:
         run: python3 scripts/validate-cpu.py --runner target/release/trames --receipt target/validation/cpu-build.json --output target/validation/cpu-extensions
       - name: Require complete core 4KiB memory matrix on real KVM
         run: python3 tests/acceptance/validate-memory.py --runner target/release/trames --receipt target/validation/cpu-build.json --output target/validation/memory-4k
-      - run: cargo test -p trames-kvm --lib --test hardware --locked -- --ignored --test-threads=1
-      - run: TRAMES_KVM_TRANSPORT=mmio cargo test -p trames-kvm --lib --test hardware --locked -- --ignored --test-threads=1
+      - run: cargo test --manifest-path runtime/Cargo.toml -p trames-kvm --lib --test hardware --locked -- --ignored --test-threads=1
+      - run: TRAMES_KVM_TRANSPORT=mmio cargo test --manifest-path runtime/Cargo.toml -p trames-kvm --lib --test hardware --locked -- --ignored --test-threads=1
       - if: inputs.vulkan_host_import
-        run: cargo test -p trames-kvm --test vulkan --locked -- --ignored --test-threads=1
+        run: cargo test --manifest-path runtime/Cargo.toml -p trames-kvm --test vulkan --locked -- --ignored --test-threads=1
       - if: inputs.vulkan_host_import
-        run: TRAMES_KVM_TRANSPORT=mmio cargo test -p trames-kvm --test vulkan --locked -- --ignored --test-threads=1
+        run: TRAMES_KVM_TRANSPORT=mmio cargo test --manifest-path runtime/Cargo.toml -p trames-kvm --test vulkan --locked -- --ignored --test-threads=1
       - run: bash scripts/validate-hardware.sh
       - run: python3 scripts/validate-session.py
       - run: TRAMES_KVM_TRANSPORT=mmio TRAMES_VALIDATION_OUTPUT=target/validation/session-mmio python3 scripts/validate-session.py
