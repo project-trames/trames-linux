@@ -1029,6 +1029,7 @@ dependencies = [
  "trames-memory",
  "trames-platform",
  "trames-vfs",
+ "trames-video",
  "windows-sys 0.61.2",
  "zip",
 ]
@@ -1276,6 +1277,7 @@ dependencies = [
  "trames-graphics",
  "trames-memory",
  "trames-shared",
+ "trames-video",
  "trames-wayland",
 ]
 
