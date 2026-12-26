@@ -37,5 +37,4 @@ overflow-checks = false
 lto = "thin"
 
 [patch.crates-io]
-smoltcp = { path = "runtime/vendor/smoltcp" }
 wayland-backend = { path = "runtime/vendor/wayland-backend" }

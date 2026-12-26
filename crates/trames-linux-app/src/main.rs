@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Shared namespace resources form a recursive Send graph, as in the Mac product.
-#![recursion_limit = "512"]
+#![recursion_limit = "1024"]
 use std::{process::ExitCode, time::Duration};
 use trames_kvm::{Doctor, ProbeOptions};
 #[cfg(target_os = "linux")]
