@@ -117,8 +117,8 @@ that every entry is linked into each product. Project-owned packages are exclude
 | toml_datetime | 1.1.3+spec-1.1.0 | MIT OR Apache-2.0 | MIT | Main |
 | toml_parser | 1.1.5+spec-1.1.0 | MIT OR Apache-2.0 | MIT | Main |
 | toml_writer | 1.2.0+spec-1.1.0 | MIT OR Apache-2.0 | MIT | Main |
-| trames-tcpip-core | 0.5.0 | Apache-2.0 OR MIT | MIT | Main |
-| trames-tcpip-wire | 0.5.0 | Apache-2.0 OR MIT | MIT | Main |
+| trames-tcpip-core | 0.6.0 | Apache-2.0 OR MIT | MIT | Main |
+| trames-tcpip-wire | 0.6.0 | Apache-2.0 OR MIT | MIT | Main |
 | typed-path | 0.13.0 | MIT OR Apache-2.0 | MIT | Main |
 | typenum | 1.20.1 | MIT OR Apache-2.0 | MIT | Main |
 | unicode-ident | 1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0 | MIT AND Unicode-3.0 | Main |
@@ -174,7 +174,7 @@ The `runtime/` submodule supplies shared Linux semantics and native helpers. Its
 
 | Component | Version / source | Terms and distribution |
 | --- | --- | --- |
-| trames-tcpip | 0.5.0, `runtime/vendor/trames-tcpip` ([revision](https://github.com/project-trames/trames-tcpip/commit/489f919d65ee7c9fb0802f32f0d4d42d83fb61bc)) | Apache-2.0 OR MIT. MIT selected. |
+| trames-tcpip | 0.6.0, `runtime/vendor/trames-tcpip` ([revision](https://github.com/project-trames/trames-tcpip/commit/1158577a550fa870b5d5b09c31d35c4541a7527c)) | Apache-2.0 OR MIT. MIT selected. |
 | wayland-backend | 0.3.17, `runtime/vendor/wayland-backend` | MIT; includes documented Trames platform adaptations. |
 | ext4-view | 1.0.0, `runtime/vendor/ext4-view` | MIT OR Apache-2.0; MIT selected. |
 | musl | 1.2.5, `runtime/crates/trames-native/upstream/musl-1.2.5` | MIT and file-level Arm notices; retain `COPYRIGHT`. Trames wrappers have their own GPL terms. |
