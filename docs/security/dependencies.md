@@ -174,7 +174,7 @@ The `runtime/` submodule supplies shared Linux semantics and native helpers. Its
 
 | Component | Version / source | Terms and distribution |
 | --- | --- | --- |
-| trames-tcpip | 0.5.0, `runtime/vendor/trames-tcpip` ([revision](https://github.com/project-trames/trames-tcpip/commit/22c906f9205b452e37d7e3128ae3027df1970474)) | Apache-2.0 OR MIT. MIT selected. |
+| trames-tcpip | 0.5.0, `runtime/vendor/trames-tcpip` ([revision](https://github.com/project-trames/trames-tcpip/commit/489f919d65ee7c9fb0802f32f0d4d42d83fb61bc)) | Apache-2.0 OR MIT. MIT selected. |
 | wayland-backend | 0.3.17, `runtime/vendor/wayland-backend` | MIT; includes documented Trames platform adaptations. |
 | ext4-view | 1.0.0, `runtime/vendor/ext4-view` | MIT OR Apache-2.0; MIT selected. |
 | musl | 1.2.5, `runtime/crates/trames-native/upstream/musl-1.2.5` | MIT and file-level Arm notices; retain `COPYRIGHT`. Trames wrappers have their own GPL terms. |
