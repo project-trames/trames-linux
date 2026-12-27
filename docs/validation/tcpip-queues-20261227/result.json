@@ -1,0 +1,148 @@
+{
+  "host": "aarch64",
+  "kernel": "7.0.0-44-generic",
+  "runner_sha256": "ce187fecd59d639e1c7ced68c4f14c6c04ad502ff98938f9853770363b733d3e",
+  "fixture_sha256": "277c5960a15fe8421eb840c222e4c88ed14060dcda3957d07f0d369f2d43aa3d",
+  "trials": [
+    {
+      "ip": 4,
+      "vcpus_each": 2,
+      "advertised": [
+        6,
+        6
+      ],
+      "connected": [
+        5,
+        5
+      ],
+      "data_queues": 4,
+      "bytes_each_way": 33565696
+    },
+    {
+      "ip": 6,
+      "vcpus_each": 2,
+      "advertised": [
+        6,
+        6
+      ],
+      "connected": [
+        6,
+        6
+      ],
+      "data_queues": 5,
+      "bytes_each_way": 33565696
+    },
+    {
+      "ip": 4,
+      "vcpus_each": 1,
+      "advertised": [
+        1,
+        5
+      ],
+      "connected": [
+        2,
+        2
+      ],
+      "data_queues": 1,
+      "bytes_each_way": 33565696
+    },
+    {
+      "ip": 6,
+      "vcpus_each": 1,
+      "advertised": [
+        1,
+        5
+      ],
+      "connected": [
+        2,
+        2
+      ],
+      "data_queues": 1,
+      "bytes_each_way": 33565696
+    },
+    {
+      "ip": 4,
+      "vcpus_each": 2,
+      "advertised": [
+        4,
+        2
+      ],
+      "connected": [
+        3,
+        3
+      ],
+      "data_queues": 2,
+      "bytes_each_way": 33565696
+    },
+    {
+      "ip": 6,
+      "vcpus_each": 2,
+      "advertised": [
+        4,
+        2
+      ],
+      "connected": [
+        3,
+        3
+      ],
+      "data_queues": 2,
+      "bytes_each_way": 33565696
+    },
+    {
+      "ip": 4,
+      "vcpus_each": 4,
+      "advertised": [
+        4,
+        6
+      ],
+      "connected": [
+        4,
+        4
+      ],
+      "data_queues": 3,
+      "bytes_each_way": 33565696
+    },
+    {
+      "ip": 6,
+      "vcpus_each": 4,
+      "advertised": [
+        4,
+        6
+      ],
+      "connected": [
+        5,
+        5
+      ],
+      "data_queues": 4,
+      "bytes_each_way": 33565696
+    },
+    {
+      "ip": 4,
+      "vcpus_each": 1,
+      "advertised": [
+        6,
+        6
+      ],
+      "connected": [
+        5,
+        5
+      ],
+      "data_queues": 4,
+      "bytes_each_way": 33565696
+    },
+    {
+      "ip": 6,
+      "vcpus_each": 1,
+      "advertised": [
+        6,
+        6
+      ],
+      "connected": [
+        6,
+        6
+      ],
+      "data_queues": 5,
+      "bytes_each_way": 33565696
+    }
+  ]
+}
